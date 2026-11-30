@@ -906,6 +906,8 @@
       ["eink", "EInk"],
       ["liquidcrystaldisplay", "Lcd"],
       ["flytandekristall", "Lcd"],
+      ["led", "Lcd"],
+      ["ledlcd", "Lcd"],
       ["twistednematic", "Tn"],
       ["inplaneswitching", "Ips"],
       ["verticalalignment", "Va"],
@@ -991,9 +993,6 @@
     ],
     "order": ["SinglePhase", "TwoPhase", "ThreePhase"],
     "lookup": [
-      ["1", "SinglePhase"],
-      ["2", "TwoPhase"],
-      ["3", "ThreePhase"],
       ["1phase", "SinglePhase"],
       ["singlephase", "SinglePhase"],
       ["enfas", "SinglePhase"],
@@ -1006,16 +1005,23 @@
       ["1fas", "SinglePhase"],
       ["1p", "SinglePhase"],
       ["1f", "SinglePhase"],
+      ["1n", "SinglePhase"],
+      ["1+n", "SinglePhase"],
       ["230v1fas", "SinglePhase"],
       ["l1", "SinglePhase"],
+      ["1", "SinglePhase"],
       ["2fas", "TwoPhase"],
       ["2p", "TwoPhase"],
       ["2f", "TwoPhase"],
+      ["2", "TwoPhase"],
       ["3fas", "ThreePhase"],
       ["3p", "ThreePhase"],
       ["3f", "ThreePhase"],
       ["400v3fas", "ThreePhase"],
-      ["l1l2l3", "ThreePhase"]
+      ["l1l2l3", "ThreePhase"],
+      ["3", "ThreePhase"],
+      ["3n", "ThreePhase"],
+      ["3+n", "ThreePhase"]
     ]
   },
   {
@@ -1735,7 +1741,8 @@
       ["vatten", "R718"],
       ["h2o", "R718"],
       ["propylene", "R1270"],
-      ["propen", "R1270"]
+      ["propen", "R1270"],
+      ["r404", "R404A"]
     ]
   },
   {

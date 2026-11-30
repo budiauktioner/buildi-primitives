@@ -213,9 +213,24 @@ export class EuroEmissionClass {
   /** Resolves a value from its canonical name, localized name, code or any known alias. */
   static tryParse(input: string | null | undefined): EuroEmissionClass | null {
     if (input == null) return null;
-    const key = normalizeLookupKey(sanitizeInput(input).trim());
+    const trimmed = sanitizeInput(input).trim();
+    const key = normalizeLookupKey(trimmed);
     if (key.length === 0) return null;
-    return LOOKUP.get(key) ?? null;
+    const fromLookup = LOOKUP.get(key);
+    if (fromLookup !== undefined) return fromLookup;
+
+    const token = EURO_TOKEN_PATTERN.exec(trimmed);
+    if (token) {
+      const mapped = mapLevelSub(Number(token[1]), token[2]?.toLowerCase());
+      if (mapped !== null) return mapped;
+    }
+
+    const roman = ROMAN_PATTERN.exec(trimmed);
+    if (roman) {
+      const level = ROMAN_NUMERALS.get(roman[1]!.toUpperCase());
+      if (level !== undefined) return mapLevelSub(level, roman[2]?.toLowerCase());
+    }
+    return null;
   }
 
   static parse(input: string): EuroEmissionClass {
@@ -323,6 +338,22 @@ function fallback(
 }
 
 const KEY_PATTERN = /\s+/g;
+const EURO_TOKEN_PATTERN = /^\s*(?:(?:euro|eu)\s*)?([1-7])\s*([a-z][a-z-]*)?\s*$/i;
+const ROMAN_PATTERN = /^\s*(?:euro\s*)?([IV]{1,4})\s*([a-z][a-z-]*)?\s*$/i;
+const ROMAN_NUMERALS = new Map([
+  ["I", 1],
+  ["II", 2],
+  ["III", 3],
+  ["IV", 4],
+  ["V", 5],
+  ["VI", 6],
+  ["VII", 7],
+]);
+
+function mapLevelSub(level: number, sub: string | undefined): EuroEmissionClass | null {
+  const wanted = sub ?? "";
+  return ALL.find((c) => c.level === level && (c.subLevel ?? "") === wanted) ?? null;
+}
 
 function normalizeLookupKey(value: string): string {
   let folded = value.trim().toLowerCase();

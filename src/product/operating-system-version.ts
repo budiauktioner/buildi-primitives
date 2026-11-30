@@ -7,12 +7,68 @@ export interface OperatingSystemVersionFormatOptions {
   fallbackToTrimmedInputWhenInvalid?: boolean;
 }
 
-const VERSION_PATTERN = /^\s*v?(\d+(?:\.\d+){0,3})\s*$/iu;
+interface Codename {
+  readonly name: string;
+  readonly major: number;
+  readonly minor: number | null;
+}
+
+const CODENAMES: readonly Codename[] = [
+  { name: "Tahoe", major: 26, minor: null },
+  { name: "Sequoia", major: 15, minor: null },
+  { name: "Sonoma", major: 14, minor: null },
+  { name: "Ventura", major: 13, minor: null },
+  { name: "Monterey", major: 12, minor: null },
+  { name: "Big Sur", major: 11, minor: null },
+  { name: "Catalina", major: 10, minor: 15 },
+  { name: "Mojave", major: 10, minor: 14 },
+  { name: "High Sierra", major: 10, minor: 13 },
+  { name: "Sierra", major: 10, minor: 12 },
+  { name: "El Capitan", major: 10, minor: 11 },
+  { name: "Yosemite", major: 10, minor: 10 },
+  { name: "Mavericks", major: 10, minor: 9 },
+];
+
+const EDITIONS: readonly string[] = [
+  "Pro for Workstations",
+  "Home Premium",
+  "Home",
+  "Professional",
+  "Pro",
+  "Enterprise",
+  "Education",
+  "Ultimate",
+  "Starter",
+  "Business",
+  "LTSC",
+  "IoT",
+];
+
+const alternationOf = (values: readonly string[], spacePattern: string): string =>
+  values
+    .map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replaceAll(" ", spacePattern))
+    .join("|");
+
+const EDITION_ALTERNATION = alternationOf(EDITIONS, "\\s+");
+
+const VERSION_PATTERN = new RegExp(
+  `^\\s*(?:(?<codename>${alternationOf(
+    CODENAMES.map((c) => c.name),
+    "\\s*",
+  )})\\s+)?v?(?<ver>[0-9]+(?:\\.[0-9]+){0,3})` +
+    `(?:\\s+(?<edition>(?:${EDITION_ALTERNATION})(?:\\s+(?:${EDITION_ALTERNATION}))?))?\\s*$`,
+  "i",
+);
 const MAX_INT32 = 2_147_483_647;
 
 /**
  * An operating system version, e.g. `11`, `14.5`, `10.15.7` or `22.04`, with up to four numeric
  * parts. A leading `v` is accepted on input and dropped from the value.
+ *
+ * A leading macOS release name (`Tahoe 26.3.1`, also written without spaces as `BigSur 11.7`) and
+ * a trailing Windows edition of one or two words (`11 Home`, `10 Enterprise LTSC`) are accepted
+ * and exposed as {@link codename} and {@link edition}; {@link value} stays the bare version
+ * number. The release name must match the version, so `Sonoma 15` is rejected.
  */
 export class OperatingSystemVersion {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -37,12 +93,25 @@ export class OperatingSystemVersion {
   /** The fourth part when present. */
   readonly build: number | null;
 
-  private constructor(value: string, parts: readonly number[]) {
+  /** macOS release name given with the version, e.g. `Tahoe`, or `null`. */
+  readonly codename: string | null;
+
+  /** Windows edition given with the version, e.g. `Home`, or `null`. */
+  readonly edition: string | null;
+
+  private constructor(
+    value: string,
+    parts: readonly number[],
+    codename: string | null,
+    edition: string | null,
+  ) {
     this.value = value;
     this.major = parts[0]!;
     this.minor = parts[1] ?? null;
     this.patch = parts[2] ?? null;
     this.build = parts[3] ?? null;
+    this.codename = codename;
+    this.edition = edition;
   }
 
   static tryParse(input: string | null | undefined): OperatingSystemVersion | null {
@@ -51,12 +120,16 @@ export class OperatingSystemVersion {
     const match = VERSION_PATTERN.exec(sanitizeInput(input));
     if (match === null) return null;
 
-    const version = match[1]!;
+    const version = match.groups!.ver!;
     const parts = version.split(".").map((part) => Number(part));
     if (!parts.every((part) => Number.isInteger(part) && part >= 0 && part <= MAX_INT32)) {
       return null;
     }
-    return new OperatingSystemVersion(version, parts);
+    const codename = canonicalCodename(match.groups!.codename, parts);
+    if (codename === undefined) return null;
+    const edition = canonicalEdition(match.groups!.edition);
+    if (edition === undefined) return null;
+    return new OperatingSystemVersion(version, parts, codename, edition);
   }
 
   static parse(input: string): OperatingSystemVersion {
@@ -117,6 +190,42 @@ export class OperatingSystemVersion {
     }
     return 0;
   }
+}
+
+/** Returns the canonical release name, `null` when absent, or `undefined` when it does not fit. */
+function canonicalCodename(
+  matched: string | undefined,
+  parts: readonly number[],
+): string | null | undefined {
+  if (matched === undefined) return null;
+  const key = withoutWhitespace(matched).toLowerCase();
+  const codename = CODENAMES.find((c) => withoutWhitespace(c.name).toLowerCase() === key);
+  if (codename === undefined) return undefined;
+  if (codename.major !== parts[0]) return undefined;
+  if (codename.minor !== null && codename.minor !== (parts[1] ?? null)) return undefined;
+  return codename.name;
+}
+
+/** Returns the canonical edition, `null` when absent, or `undefined` when a word is unknown. */
+function canonicalEdition(matched: string | undefined): string | null | undefined {
+  if (matched === undefined) return null;
+  const words: string[] = [];
+  let rest = matched.trim().split(/\s+/).join(" ");
+  while (rest.length > 0) {
+    const lower = rest.toLowerCase();
+    const edition = EDITIONS.find(
+      (e) =>
+        lower.startsWith(e.toLowerCase()) && (rest.length === e.length || rest[e.length] === " "),
+    );
+    if (edition === undefined) return undefined;
+    words.push(edition);
+    rest = rest.slice(edition.length).trimStart();
+  }
+  return words.join(" ");
+}
+
+function withoutWhitespace(text: string): string {
+  return text.replace(/\s+/g, "");
 }
 
 function fallback(

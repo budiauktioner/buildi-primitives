@@ -313,7 +313,7 @@ const ALIASES: readonly (readonly [SuspensionType, readonly string[]])[] = [
     ],
   ],
   [SuspensionType.AirAir, ["airair", "luftluft"]],
-  [SuspensionType.AirLeaf, ["airleaf", "luftblad"]],
+  [SuspensionType.AirLeaf, ["leafair", "bladluft", "airleaf", "luftblad"]],
   [SuspensionType.LeafLeaf, ["bladblad", "leafleaf"]],
   [
     SuspensionType.Parabolic,

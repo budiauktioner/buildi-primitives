@@ -255,11 +255,11 @@ function normalizeLookupKey(value: string): string {
 const ALIASES: readonly (readonly [SwedishEcoVehicleClassification, readonly string[]])[] = [
   [
     SwedishEcoVehicleClassification.Miljobil2007,
-    ["eco vehicle 2007", "mb2007", "miljobil 2007", "miljobil2007"],
+    ["2007", "eco vehicle 2007", "mb2007", "miljobil 2007", "miljobil2007"],
   ],
   [
     SwedishEcoVehicleClassification.Miljobil2013,
-    ["eco vehicle 2013", "mb2013", "miljobil 2013", "miljobil2013"],
+    ["2013", "eco vehicle 2013", "mb2013", "miljobil 2013", "miljobil2013"],
   ],
   [SwedishEcoVehicleClassification.Supermiljobil, ["super eco vehicle", "supermiljobil"]],
   [

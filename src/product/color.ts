@@ -108,6 +108,10 @@ const SCAN_PATTERN = /(?<![0-9A-Fa-f#])#[0-9A-Fa-f]{3,6}(?![0-9A-Fa-f])/gu;
 /**
  * An sRGB color (`färg`) parsed from hex, `rgb(...)`, `hsl(...)` or a CSS-style English or
  * Swedish name, including brightness-modified names such as `ljusblå` or `dark green`.
+ *
+ * A combination of colors such as `Svart/Vit` or `Svart och vit` parses as its first color when
+ * every part is a valid color. `Flerfärgad` (multicolored) and `Okänd` (unknown) are
+ * intentionally rejected because a `Color` is a single sRGB value.
  */
 export class Color {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -205,9 +209,11 @@ export class Color {
     }
 
     const shaded = tryShadeNamedColor(text);
-    return shaded === null
-      ? null
-      : new Color(shaded.r, shaded.g, shaded.b, shaded.english, shaded.swedish);
+    if (shaded !== null) {
+      return new Color(shaded.r, shaded.g, shaded.b, shaded.english, shaded.swedish);
+    }
+
+    return tryParseFirstOfCombination(text);
   }
 
   /** Builds a color, attaching the known names when the channels match a named one. */
@@ -310,6 +316,18 @@ function expandHex(hex: string): [number, number, number] {
 function expandNibble(character: string): number {
   const value = Number.parseInt(character, 16);
   return (value << 4) | value;
+}
+
+const COMBINATION_SEPARATOR = /\s*\/\s*|\s+(?:och|and)\s+/i;
+
+/** Reads a combination such as `Svart/Vit` as its first color when every part is a color. */
+function tryParseFirstOfCombination(text: string): Color | null {
+  const parts = text.split(COMBINATION_SEPARATOR);
+  if (parts.length < 2) return null;
+  for (const part of parts) {
+    if (part.length === 0 || Color.tryParse(part) === null) return null;
+  }
+  return Color.tryParse(parts[0]);
 }
 
 /** Resolves names such as `ljusblå` or `dark green` by shading the base color. */

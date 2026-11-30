@@ -27,6 +27,9 @@ interface RefrigerantDef {
 /**
  * A refrigerant designation (`köldmedium`) following the ASHRAE Standard 34 numbering system,
  * with associated GWP (Global Warming Potential) metadata.
+ *
+ * A trailing charge in parentheses, e.g. `R600a(20g)`, is ignored, and `R404` without the
+ * blend letter is read as `R-404A`.
  */
 export class Refrigerant {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -311,7 +314,8 @@ export class Refrigerant {
   /** Resolves a value from its canonical name, localized name, code or any known alias. */
   static tryParse(input: string | null | undefined): Refrigerant | null {
     if (input == null) return null;
-    const key = normalizeLookupKey(sanitizeInput(input).trim());
+    const trimmed = sanitizeInput(input).trim().replace(TRAILING_CHARGE_PATTERN, "");
+    const key = normalizeLookupKey(trimmed);
     if (key.length === 0) return null;
     return LOOKUP.get(key) ?? null;
   }
@@ -429,6 +433,8 @@ function fallback(
 
 const KEY_PATTERN = /[\s\-_]+/g;
 
+const TRAILING_CHARGE_PATTERN = /\s*\([^()]*\)\s*$/;
+
 function normalizeLookupKey(value: string): string {
   let folded = value.trim().toLowerCase();
   folded = folded.replace(KEY_PATTERN, "");
@@ -441,7 +447,7 @@ const ALIASES: readonly (readonly [Refrigerant, readonly string[]])[] = [
   [Refrigerant.R32, ["r32"]],
   [Refrigerant.R134a, ["r134a"]],
   [Refrigerant.R290, ["propan", "propane", "r290"]],
-  [Refrigerant.R404A, ["r404a"]],
+  [Refrigerant.R404A, ["r404", "r404a"]],
   [Refrigerant.R407C, ["r407c"]],
   [Refrigerant.R407F, ["r407f"]],
   [Refrigerant.R410A, ["r410a"]],

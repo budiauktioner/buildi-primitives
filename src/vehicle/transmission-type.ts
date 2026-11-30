@@ -200,6 +200,7 @@ const ALIASES: readonly (readonly [TransmissionType, readonly string[]])[] = [
   [
     TransmissionType.Manual,
     [
+      "manuell tillsats",
       "handvaxel",
       "handvaxlad",
       "m t",
@@ -214,6 +215,7 @@ const ALIASES: readonly (readonly [TransmissionType, readonly string[]])[] = [
   [
     TransmissionType.Automatic,
     [
+      "automat tillsats",
       "a t",
       "auto",
       "automat",

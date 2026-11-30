@@ -16904,6 +16904,19 @@
         "isNormalized": false,
         "toStringEn": null,
         "toStringSv": null
+      },
+      {
+        "input": "LED",
+        "valid": true,
+        "member": "Lcd",
+        "formatEn": "LCD",
+        "formatFallbackEn": "LCD",
+        "formatSv": "LCD",
+        "normalize": "LCD",
+        "normalizeFallback": "LCD",
+        "isNormalized": false,
+        "toStringEn": "LCD",
+        "toStringSv": "LCD"
       }
     ],
     "memberViews": [
@@ -19686,6 +19699,71 @@
         "isNormalized": false,
         "toStringEn": null,
         "toStringSv": null
+      },
+      {
+        "input": "1N",
+        "valid": true,
+        "member": "SinglePhase",
+        "formatEn": "Single-phase",
+        "formatFallbackEn": "Single-phase",
+        "formatSv": "Enfas",
+        "normalize": "1-phase",
+        "normalizeFallback": "1-phase",
+        "isNormalized": false,
+        "toStringEn": "Single-phase",
+        "toStringSv": "Enfas"
+      },
+      {
+        "input": "1+N",
+        "valid": true,
+        "member": "SinglePhase",
+        "formatEn": "Single-phase",
+        "formatFallbackEn": "Single-phase",
+        "formatSv": "Enfas",
+        "normalize": "1-phase",
+        "normalizeFallback": "1-phase",
+        "isNormalized": false,
+        "toStringEn": "Single-phase",
+        "toStringSv": "Enfas"
+      },
+      {
+        "input": "3N",
+        "valid": true,
+        "member": "ThreePhase",
+        "formatEn": "Three-phase",
+        "formatFallbackEn": "Three-phase",
+        "formatSv": "Trefas",
+        "normalize": "3-phase",
+        "normalizeFallback": "3-phase",
+        "isNormalized": false,
+        "toStringEn": "Three-phase",
+        "toStringSv": "Trefas"
+      },
+      {
+        "input": "3+N",
+        "valid": true,
+        "member": "ThreePhase",
+        "formatEn": "Three-phase",
+        "formatFallbackEn": "Three-phase",
+        "formatSv": "Trefas",
+        "normalize": "3-phase",
+        "normalizeFallback": "3-phase",
+        "isNormalized": false,
+        "toStringEn": "Three-phase",
+        "toStringSv": "Trefas"
+      },
+      {
+        "input": "3N~",
+        "valid": true,
+        "member": "ThreePhase",
+        "formatEn": "Three-phase",
+        "formatFallbackEn": "Three-phase",
+        "formatSv": "Trefas",
+        "normalize": "3-phase",
+        "normalizeFallback": "3-phase",
+        "isNormalized": false,
+        "toStringEn": "Three-phase",
+        "toStringSv": "Trefas"
       }
     ],
     "memberViews": [
@@ -20806,6 +20884,123 @@
         "isNormalized": false,
         "toStringEn": null,
         "toStringSv": null
+      },
+      {
+        "input": "OLD:A+",
+        "valid": true,
+        "member": "APlus",
+        "formatEn": "A+",
+        "formatFallbackEn": "A+",
+        "formatSv": "A+",
+        "normalize": "A+",
+        "normalizeFallback": "A+",
+        "isNormalized": false,
+        "toStringEn": "A+",
+        "toStringSv": "A+"
+      },
+      {
+        "input": "old: A+++",
+        "valid": true,
+        "member": "APlusPlusPlus",
+        "formatEn": "A+++",
+        "formatFallbackEn": "A+++",
+        "formatSv": "A+++",
+        "normalize": "A+++",
+        "normalizeFallback": "A+++",
+        "isNormalized": false,
+        "toStringEn": "A+++",
+        "toStringSv": "A+++"
+      },
+      {
+        "input": "NEW:B",
+        "valid": true,
+        "member": "NewB",
+        "formatEn": "B",
+        "formatFallbackEn": "B",
+        "formatSv": "B",
+        "normalize": "NEW:B",
+        "normalizeFallback": "NEW:B",
+        "isNormalized": true,
+        "toStringEn": "B",
+        "toStringSv": "B"
+      },
+      {
+        "input": "new-a",
+        "valid": true,
+        "member": "NewA",
+        "formatEn": "A",
+        "formatFallbackEn": "A",
+        "formatSv": "A",
+        "normalize": "NEW:A",
+        "normalizeFallback": "NEW:A",
+        "isNormalized": false,
+        "toStringEn": "A",
+        "toStringSv": "A"
+      },
+      {
+        "input": "NEW:A+",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "NEW:A+",
+        "formatSv": null,
+        "normalize": null,
+        "normalizeFallback": "NEW:A+",
+        "isNormalized": false,
+        "toStringEn": null,
+        "toStringSv": null
+      },
+      {
+        "input": "OLD:",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "OLD:",
+        "formatSv": null,
+        "normalize": null,
+        "normalizeFallback": "OLD:",
+        "isNormalized": false,
+        "toStringEn": null,
+        "toStringSv": null
+      },
+      {
+        "input": "OLD:H",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "OLD:H",
+        "formatSv": null,
+        "normalize": null,
+        "normalizeFallback": "OLD:H",
+        "isNormalized": false,
+        "toStringEn": null,
+        "toStringSv": null
+      },
+      {
+        "input": "new a",
+        "valid": true,
+        "member": "NewA",
+        "formatEn": "A",
+        "formatFallbackEn": "A",
+        "formatSv": "A",
+        "normalize": "NEW:A",
+        "normalizeFallback": "NEW:A",
+        "isNormalized": false,
+        "toStringEn": "A",
+        "toStringSv": "A"
+      },
+      {
+        "input": "NEW:A",
+        "valid": true,
+        "member": "NewA",
+        "formatEn": "A",
+        "formatFallbackEn": "A",
+        "formatSv": "A",
+        "normalize": "NEW:A",
+        "normalizeFallback": "NEW:A",
+        "isNormalized": true,
+        "toStringEn": "A",
+        "toStringSv": "A"
       }
     ],
     "memberViews": [
@@ -29135,6 +29330,45 @@
         "isNormalized": false,
         "toStringEn": null,
         "toStringSv": null
+      },
+      {
+        "input": "R404",
+        "valid": true,
+        "member": "R404A",
+        "formatEn": "R-404A",
+        "formatFallbackEn": "R-404A",
+        "formatSv": "R-404A",
+        "normalize": "R-404A",
+        "normalizeFallback": "R-404A",
+        "isNormalized": false,
+        "toStringEn": "R-404A",
+        "toStringSv": "R-404A"
+      },
+      {
+        "input": "R600a(20g)",
+        "valid": true,
+        "member": "R600a",
+        "formatEn": "R-600a",
+        "formatFallbackEn": "R-600a",
+        "formatSv": "R-600a",
+        "normalize": "R-600a",
+        "normalizeFallback": "R-600a",
+        "isNormalized": false,
+        "toStringEn": "R-600a",
+        "toStringSv": "R-600a"
+      },
+      {
+        "input": "R134a (0,5 kg)",
+        "valid": true,
+        "member": "R134a",
+        "formatEn": "R-134a",
+        "formatFallbackEn": "R-134a",
+        "formatSv": "R-134a",
+        "normalize": "R-134a",
+        "normalizeFallback": "R-134a",
+        "isNormalized": false,
+        "toStringEn": "R-134a",
+        "toStringSv": "R-134a"
       }
     ],
     "memberViews": [

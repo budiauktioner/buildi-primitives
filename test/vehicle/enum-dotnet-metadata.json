@@ -11,13 +11,34 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "MaxSignificantWaveHeightM", "type": "Decimal" },
-      { "name": "MaxBeaufortWindForce", "type": "Int32" },
-      { "name": "EnglishDescription", "type": "String" },
-      { "name": "LocalizedDescription", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "MaxSignificantWaveHeightM",
+        "type": "Decimal"
+      },
+      {
+        "name": "MaxBeaufortWindForce",
+        "type": "Int32"
+      },
+      {
+        "name": "EnglishDescription",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedDescription",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -111,10 +132,22 @@
       "sources": ["https://www.transportstyrelsen.se/sv/sjofart/Fritidsbatar/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -252,10 +285,22 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -425,6 +470,90 @@
         "EnglishName": "Off-road vehicle",
         "LocalizedName": "Terrängbil",
         "DisplayName": "Off-road vehicle"
+      },
+      {
+        "member": "Caravan",
+        "Value": "Caravan",
+        "EnglishName": "Caravan",
+        "LocalizedName": "Husvagn",
+        "DisplayName": "Caravan"
+      },
+      {
+        "member": "Motorcycle",
+        "Value": "Motorcycle",
+        "EnglishName": "Motorcycle",
+        "LocalizedName": "Motorcykel",
+        "DisplayName": "Motorcycle"
+      },
+      {
+        "member": "RecoveryVehicle",
+        "Value": "Recovery vehicle",
+        "EnglishName": "Recovery vehicle",
+        "LocalizedName": "Bärgningsfordon",
+        "DisplayName": "Recovery vehicle"
+      },
+      {
+        "member": "Forwarder",
+        "Value": "Forwarder",
+        "EnglishName": "Forwarder",
+        "LocalizedName": "Skotare",
+        "DisplayName": "Forwarder"
+      },
+      {
+        "member": "WorkPlatform",
+        "Value": "Work platform",
+        "EnglishName": "Work platform",
+        "LocalizedName": "Arbetsplattform",
+        "DisplayName": "Work platform"
+      },
+      {
+        "member": "TractorUnit",
+        "Value": "Tractor unit",
+        "EnglishName": "Tractor unit",
+        "LocalizedName": "Dragbil",
+        "DisplayName": "Tractor unit"
+      },
+      {
+        "member": "Flatbed",
+        "Value": "Flatbed",
+        "EnglishName": "Flatbed",
+        "LocalizedName": "Flak",
+        "DisplayName": "Flatbed"
+      },
+      {
+        "member": "HookLift",
+        "Value": "Hook lift",
+        "EnglishName": "Hook lift",
+        "LocalizedName": "Lastväxlare",
+        "DisplayName": "Hook lift"
+      },
+      {
+        "member": "ContainerChassis",
+        "Value": "Container chassis",
+        "EnglishName": "Container chassis",
+        "LocalizedName": "Containerchassi",
+        "DisplayName": "Container chassis"
+      },
+      {
+        "member": "Tank",
+        "Value": "Tank",
+        "EnglishName": "Tank",
+        "LocalizedName": "Tank",
+        "DisplayName": "Tank"
+      },
+      {
+        "member": "Closed",
+        "Value": "Closed",
+        "EnglishName": "Closed body",
+        "LocalizedName": "Täckt",
+        "DisplayName": "Closed body"
+      },
+      {
+        "member": "Other",
+        "Value": "Other",
+        "EnglishName": "Other",
+        "LocalizedName": "Övrigt",
+        "DisplayName": "Other"
       }
     ],
     "order": [
@@ -451,7 +580,19 @@
       "Tractor",
       "Tipper",
       "Dumper",
-      "OffRoad"
+      "OffRoad",
+      "Caravan",
+      "Motorcycle",
+      "RecoveryVehicle",
+      "Forwarder",
+      "WorkPlatform",
+      "TractorUnit",
+      "Flatbed",
+      "HookLift",
+      "ContainerChassis",
+      "Tank",
+      "Closed",
+      "Other"
     ],
     "lookup": [
       ["sedan", "Sedan"],
@@ -495,6 +636,30 @@
       ["offroad", "OffRoad"],
       ["offroadvehicle", "OffRoad"],
       ["terrangbil", "OffRoad"],
+      ["caravan", "Caravan"],
+      ["husvagn", "Caravan"],
+      ["motorcycle", "Motorcycle"],
+      ["motorcykel", "Motorcycle"],
+      ["recoveryvehicle", "RecoveryVehicle"],
+      ["bargningsfordon", "RecoveryVehicle"],
+      ["forwarder", "Forwarder"],
+      ["skotare", "Forwarder"],
+      ["workplatform", "WorkPlatform"],
+      ["arbetsplattform", "WorkPlatform"],
+      ["tractorunit", "TractorUnit"],
+      ["dragbil", "TractorUnit"],
+      ["flatbed", "Flatbed"],
+      ["flak", "Flatbed"],
+      ["hooklift", "HookLift"],
+      ["lastvaxlare", "HookLift"],
+      ["containerchassis", "ContainerChassis"],
+      ["containerchassi", "ContainerChassis"],
+      ["tank", "Tank"],
+      ["closed", "Closed"],
+      ["closedbody", "Closed"],
+      ["tackt", "Closed"],
+      ["other", "Other"],
+      ["ovrigt", "Other"],
       ["saloon", "Sedan"],
       ["hatch", "Hatchback"],
       ["5dorrars", "Hatchback"],
@@ -555,7 +720,38 @@
       ["n1", "LightTruck"],
       ["terrangfordon", "OffRoad"],
       ["offroader", "OffRoad"],
-      ["orv", "OffRoad"]
+      ["orv", "OffRoad"],
+      ["stationsvagn", "Stationwagon"],
+      ["stationsvagnkombivagn", "Stationwagon"],
+      ["kombivagn", "Stationwagon"],
+      ["oppet", "Convertible"],
+      ["oppen", "Convertible"],
+      ["skap", "Van"],
+      ["campingbil", "Motorhome"],
+      ["bostadsinredning", "Motorhome"],
+      ["kupe", "Coupe"],
+      ["slapvagnmeddragstang", "Trailer"],
+      ["fordonavsettforflerandamal", "Mpv"],
+      ["fordonavsettforfleraandamal", "Mpv"],
+      ["envaningslaggolvsbuss", "Bus"],
+      ["bergsdumpertippbil", "Tipper"],
+      ["mc", "Motorcycle"],
+      ["bargningsbil", "RecoveryVehicle"],
+      ["towtruck", "RecoveryVehicle"],
+      ["skogsskotare", "Forwarder"],
+      ["skylift", "WorkPlatform"],
+      ["aerialworkplatform", "WorkPlatform"],
+      ["dragfordonforpahangsvagn", "TractorUnit"],
+      ["semitractor", "TractorUnit"],
+      ["flakbil", "Flatbed"],
+      ["rullflaksvaxlarekrokarm", "HookLift"],
+      ["rullflaksvaxlare", "HookLift"],
+      ["krokarm", "HookLift"],
+      ["rullflaksfasten", "HookLift"],
+      ["underredeforisocontainer", "ContainerChassis"],
+      ["containerunderrede", "ContainerChassis"],
+      ["tankbil", "Tank"],
+      ["ovriga", "Other"]
     ],
     "scanPattern": null,
     "scanIgnoreCase": null,
@@ -573,11 +769,26 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DrivenAxleCount", "type": "Int32" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DrivenAxleCount",
+        "type": "Int32"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -617,6 +828,7 @@
       ["rearwheeldrive", "Rwd"],
       ["bakhjulsdrift", "Rwd"],
       ["awdsystem", "Awd"],
+      ["flerhjulsdrift", "Awd"],
       ["fyrhjulsdriven", "Awd"],
       ["fyrhjulsdrivet", "Awd"],
       ["fyrhjul", "Awd"],
@@ -660,12 +872,30 @@
       ]
     },
     "properties": [
-      { "name": "EuroClass", "type": "String" },
-      { "name": "Level", "type": "Int32" },
-      { "name": "SubLevel", "type": "String" },
-      { "name": "SwedishMiljoklass", "type": "String" },
-      { "name": "IntroductionYear", "type": "Int32" },
-      { "name": "Value", "type": "String" }
+      {
+        "name": "EuroClass",
+        "type": "String"
+      },
+      {
+        "name": "Level",
+        "type": "Int32"
+      },
+      {
+        "name": "SubLevel",
+        "type": "String"
+      },
+      {
+        "name": "SwedishMiljoklass",
+        "type": "String"
+      },
+      {
+        "name": "IntroductionYear",
+        "type": "Int32"
+      },
+      {
+        "name": "Value",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -888,11 +1118,26 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "Region", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "Region",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -995,10 +1240,22 @@
       "sources": ["https://www.transportstyrelsen.se/", "https://www.energimyndigheten.se/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "Code", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "Code",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -1194,6 +1451,9 @@
       ["ffv", "Ethanol"],
       ["compressed natural gas", "NaturalGas"],
       ["fordonsgas", "NaturalGas"],
+      ["lng", "NaturalGas"],
+      ["flytande naturgas", "NaturalGas"],
+      ["liquefied natural gas", "NaturalGas"],
       ["komprimerad naturgas", "NaturalGas"],
       ["ngv", "NaturalGas"],
       ["liquefied petroleum gas", "Lpg"],
@@ -1242,10 +1502,22 @@
       "sources": ["https://en.wikipedia.org/wiki/Car_suspension"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -1456,6 +1728,8 @@
       ["balg", "Air"],
       ["bellow", "Air"],
       ["luft", "Air"],
+      ["bladluft", "AirLeaf"],
+      ["leafair", "AirLeaf"],
       ["parabolicspring", "Parabolic"],
       ["parabolicleaf", "Parabolic"],
       ["parabol", "Parabolic"],
@@ -1499,16 +1773,46 @@
       ]
     },
     "properties": [
-      { "name": "Code", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "Description", "type": "String" },
-      { "name": "MinimumAge", "type": "Int32" },
-      { "name": "VehicleGroup", "type": "SwedishDrivingLicenseVehicleGroup" },
-      { "name": "IsTrailerCategory", "type": "Boolean" },
-      { "name": "ValidityYears", "type": "Int32" },
-      { "name": "Value", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Code",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "Description",
+        "type": "String"
+      },
+      {
+        "name": "MinimumAge",
+        "type": "Int32"
+      },
+      {
+        "name": "VehicleGroup",
+        "type": "SwedishDrivingLicenseVehicleGroup"
+      },
+      {
+        "name": "IsTrailerCategory",
+        "type": "Boolean"
+      },
+      {
+        "name": "ValidityYears",
+        "type": "Int32"
+      },
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -1799,12 +2103,24 @@
     "typeInfo": null,
     "properties": [],
     "members": [
-      { "member": "Unknown" },
-      { "member": "Moped" },
-      { "member": "Motorcycle" },
-      { "member": "Car" },
-      { "member": "Truck" },
-      { "member": "Bus" }
+      {
+        "member": "Unknown"
+      },
+      {
+        "member": "Moped"
+      },
+      {
+        "member": "Motorcycle"
+      },
+      {
+        "member": "Car"
+      },
+      {
+        "member": "Truck"
+      },
+      {
+        "member": "Bus"
+      }
     ],
     "order": [],
     "lookup": [],
@@ -1821,13 +2137,34 @@
       "sources": ["https://www.transportstyrelsen.se/", "https://www.skatteverket.se/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "IntroductionYear", "type": "Int32" },
-      { "name": "EndYear", "type": "Int32" },
-      { "name": "EnglishDescription", "type": "String" },
-      { "name": "LocalizedDescription", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "IntroductionYear",
+        "type": "Int32"
+      },
+      {
+        "name": "EndYear",
+        "type": "Int32"
+      },
+      {
+        "name": "EnglishDescription",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedDescription",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -1916,6 +2253,8 @@
       ["mb2007", "Miljobil2007"],
       ["miljobil2013", "Miljobil2013"],
       ["mb2013", "Miljobil2013"],
+      ["2007", "Miljobil2007"],
+      ["2013", "Miljobil2013"],
       ["climate bonus car", "Klimatbonusbil"],
       ["klimatbonus", "Klimatbonusbil"],
       ["bonus car", "Bonusbil"],
@@ -1944,10 +2283,22 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "Code", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "Code",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -2034,6 +2385,7 @@
       ["active", "InService"],
       ["registered", "InService"],
       ["in traffic", "InService"],
+      ["avstald", "Deregistered"],
       ["off road", "Deregistered"],
       ["off-road", "Deregistered"],
       ["avstallning", "Deregistered"],
@@ -2053,10 +2405,22 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "Code", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "Code",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -2177,6 +2541,20 @@
         "Code": "LL",
         "EnglishName": "Light truck",
         "LocalizedName": "Lätt lastbil"
+      },
+      {
+        "member": "Tractor",
+        "Value": "TR",
+        "Code": "TR",
+        "EnglishName": "Tractor",
+        "LocalizedName": "Traktor"
+      },
+      {
+        "member": "PowerVehicle",
+        "Value": "MRED",
+        "Code": "MRED",
+        "EnglishName": "Power vehicle",
+        "LocalizedName": "Motorredskap"
       }
     ],
     "order": [
@@ -2196,7 +2574,9 @@
       "ATractor",
       "PowerVehicleI",
       "PowerVehicleII",
-      "LightTruck"
+      "LightTruck",
+      "Tractor",
+      "PowerVehicle"
     ],
     "lookup": [
       ["pb", "PassengerCar"],
@@ -2250,6 +2630,12 @@
       ["ll", "LightTruck"],
       ["light truck", "LightTruck"],
       ["latt lastbil", "LightTruck"],
+      ["tr", "Tractor"],
+      ["tractor", "Tractor"],
+      ["traktor", "Tractor"],
+      ["mred", "PowerVehicle"],
+      ["power vehicle", "PowerVehicle"],
+      ["motorredskap", "PowerVehicle"],
       ["car", "PassengerCar"],
       ["bil", "PassengerCar"],
       ["lorry", "Truck"],
@@ -2286,7 +2672,12 @@
       ["motorredskap i", "PowerVehicleI"],
       ["motorredskap klass 2", "PowerVehicleII"],
       ["motorredskap ii", "PowerVehicleII"],
-      ["skapbil", "LightTruck"]
+      ["skapbil", "LightTruck"],
+      ["moped", "MopedClassI"],
+      ["tghjul", "Atv"],
+      ["tgsk", "Snowmobile"],
+      ["tgsno", "Snowmobile"],
+      ["tgv", "AllTerrainVehicle"]
     ],
     "scanPattern": null,
     "scanIgnoreCase": null,
@@ -2301,10 +2692,22 @@
       "sources": ["https://www.transportstyrelsen.se/sv/vagtrafik/Fordon/Fordonsregler/Vinterdack/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -2457,10 +2860,22 @@
       "sources": ["https://en.wikipedia.org/wiki/Continuous_track"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -2551,10 +2966,22 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      { "name": "Value", "type": "String" },
-      { "name": "EnglishName", "type": "String" },
-      { "name": "LocalizedName", "type": "String" },
-      { "name": "DisplayName", "type": "String" }
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
     ],
     "members": [
       {
@@ -2624,6 +3051,8 @@
       ["m t", "Manual"],
       ["manuell vaxellada", "Manual"],
       ["handvaxlad", "Manual"],
+      ["manuell tillsats", "Manual"],
+      ["automat tillsats", "Automatic"],
       ["handvaxel", "Manual"],
       ["manuell manual", "Manual"],
       ["stick", "Manual"],
@@ -2669,5 +3098,278 @@
     "scanPattern": null,
     "scanIgnoreCase": null,
     "statics": ["TryParse", "Parse", "IsValid", "Format", "Normalize", "IsNormalized"]
+  },
+  {
+    "type": "SwedishEnvironmentalClass",
+    "typeInfo": {
+      "englishName": "Swedish Environmental Class",
+      "localizedName": "Miljöklass",
+      "emoji": "🍃",
+      "sources": [
+        "https://www.transportstyrelsen.se/sv/vagtrafik/miljo/luftkvaliet-i-tatorter/avgaser/",
+        "https://www.transportstyrelsen.se/TSFS/TSFS%202009_59k.pdf",
+        "https://www.transportstyrelsen.se/globalassets/global/vag/fordon/for-fordonsbranschen/filbeskrivning---standardiserade-informationspaket.pdf"
+      ]
+    },
+    "properties": [
+      {
+        "name": "Value",
+        "type": "String"
+      },
+      {
+        "name": "EnglishName",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedName",
+        "type": "String"
+      },
+      {
+        "name": "EnglishDescription",
+        "type": "String"
+      },
+      {
+        "name": "LocalizedDescription",
+        "type": "String"
+      },
+      {
+        "name": "IsElectrified",
+        "type": "Boolean"
+      },
+      {
+        "name": "DisplayName",
+        "type": "String"
+      }
+    ],
+    "members": [
+      {
+        "member": "Mk1",
+        "Value": "MK1",
+        "EnglishName": "Environmental class 1",
+        "LocalizedName": "Miljöklass 1",
+        "EnglishDescription": "Earliest Swedish environmental class, from the 1993 model year.",
+        "LocalizedDescription": "Äldre miljöklassning, från 1993 års modell.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 1"
+      },
+      {
+        "member": "Mk2",
+        "Value": "MK2",
+        "EnglishName": "Environmental class 2",
+        "LocalizedName": "Miljöklass 2",
+        "EnglishDescription": "Older Swedish environmental class, from the 1993 model year.",
+        "LocalizedDescription": "Äldre miljöklassning, från 1993 års modell.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 2"
+      },
+      {
+        "member": "Mk3",
+        "Value": "MK3",
+        "EnglishName": "Environmental class 3",
+        "LocalizedName": "Miljöklass 3",
+        "EnglishDescription": "Older Swedish environmental class, from the 1993 model year.",
+        "LocalizedDescription": "Äldre miljöklassning, från 1993 års modell.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 3"
+      },
+      {
+        "member": "Electric2001",
+        "Value": "1E",
+        "EnglishName": "Electric (until 2001)",
+        "LocalizedName": "Miljöklass el (t.o.m. 2001)",
+        "EnglishDescription": "Electric vehicles registered up to 2001.",
+        "LocalizedDescription": "Bilar som drivs med el (t.o.m. 2001).",
+        "IsElectrified": true,
+        "DisplayName": "Electric (until 2001)"
+      },
+      {
+        "member": "Hybrid2001",
+        "Value": "1H",
+        "EnglishName": "Hybrid (until 2001)",
+        "LocalizedName": "Miljöklass hybrid (t.o.m. 2001)",
+        "EnglishDescription": "Vehicles with an electric and a combustion engine registered up to 2001.",
+        "LocalizedDescription": "Bilar som drivs med el och förbränningsmotor, s.k. hybrid (t.o.m. 2001).",
+        "IsElectrified": true,
+        "DisplayName": "Hybrid (until 2001)"
+      },
+      {
+        "member": "Class2000",
+        "Value": "2000",
+        "EnglishName": "Environmental class 2000",
+        "LocalizedName": "Miljöklass 2000",
+        "EnglishDescription": "Older vehicles and a few end-of-series vehicles.",
+        "LocalizedDescription": "Äldre bilar samt ett fåtal bilar i slutserier.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 2000"
+      },
+      {
+        "member": "Class2005",
+        "Value": "2005",
+        "EnglishName": "Environmental class 2005",
+        "LocalizedName": "Miljöklass 2005",
+        "EnglishDescription": "Vehicles meeting the requirements mandatory in the EU since 2006.",
+        "LocalizedDescription": "Bilar som uppfyller de krav som är obligatoriska i EU sedan 2006.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 2005"
+      },
+      {
+        "member": "Class2005Pm",
+        "Value": "2005PM",
+        "EnglishName": "Environmental class 2005 PM",
+        "LocalizedName": "Miljöklass 2005PM",
+        "EnglishDescription": "Diesel vehicles meeting class 2005 with a particulate filter.",
+        "LocalizedDescription": "Bilar med dieselmotor som klarar kraven i MK 2005 och har partikelfilter.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 2005 PM"
+      },
+      {
+        "member": "Class2008",
+        "Value": "2008",
+        "EnglishName": "Environmental class 2008",
+        "LocalizedName": "Miljöklass 2008",
+        "EnglishDescription": "Vehicles meeting the then decided upcoming requirements.",
+        "LocalizedDescription": "Bilar som uppfyller beslutade kommande krav.",
+        "IsElectrified": false,
+        "DisplayName": "Environmental class 2008"
+      },
+      {
+        "member": "Eev",
+        "Value": "EEV",
+        "EnglishName": "Enhanced environmentally friendly vehicle",
+        "LocalizedName": "EEV",
+        "EnglishDescription": "Vehicles meeting the voluntary requirements for enhanced environmentally friendly vehicles.",
+        "LocalizedDescription": "Bilar som uppfyller krav för särskilt miljövänliga fordon (frivillig).",
+        "IsElectrified": false,
+        "DisplayName": "Enhanced environmentally friendly vehicle"
+      },
+      {
+        "member": "Electric",
+        "Value": "El",
+        "EnglishName": "Electric",
+        "LocalizedName": "El",
+        "EnglishDescription": "Electric vehicles (from 2002).",
+        "LocalizedDescription": "Bilar som drivs med el (fr.o.m. 2002).",
+        "IsElectrified": true,
+        "DisplayName": "Electric"
+      },
+      {
+        "member": "Hybrid",
+        "Value": "Hybrid",
+        "EnglishName": "Hybrid",
+        "LocalizedName": "Hybrid",
+        "EnglishDescription": "Vehicles with an electric and a combustion engine (from 2002).",
+        "LocalizedDescription": "Bilar som drivs med el och förbränningsmotor (fr.o.m. 2002).",
+        "IsElectrified": true,
+        "DisplayName": "Hybrid"
+      },
+      {
+        "member": "ElectricHybrid",
+        "Value": "Elhybrid",
+        "EnglishName": "Hybrid electric",
+        "LocalizedName": "Elhybrid",
+        "EnglishDescription": "Hybrid electric vehicles that cannot be charged externally.",
+        "LocalizedDescription": "Hybridelfordon som inte är externt laddbara.",
+        "IsElectrified": true,
+        "DisplayName": "Hybrid electric"
+      },
+      {
+        "member": "PlugInHybrid",
+        "Value": "Laddhybrid",
+        "EnglishName": "Plug-in hybrid",
+        "LocalizedName": "Laddhybrid",
+        "EnglishDescription": "Hybrid electric vehicles that can be charged externally.",
+        "LocalizedDescription": "Hybridelfordon som är externt laddbara.",
+        "IsElectrified": true,
+        "DisplayName": "Plug-in hybrid"
+      }
+    ],
+    "order": [
+      "Mk1",
+      "Mk2",
+      "Mk3",
+      "Electric2001",
+      "Hybrid2001",
+      "Class2000",
+      "Class2005",
+      "Class2005Pm",
+      "Class2008",
+      "Eev",
+      "Electric",
+      "Hybrid",
+      "ElectricHybrid",
+      "PlugInHybrid"
+    ],
+    "lookup": [
+      ["mk1", "Mk1"],
+      ["environmentalclass1", "Mk1"],
+      ["miljoklass1", "Mk1"],
+      ["miljoklassmk1", "Mk1"],
+      ["mkmk1", "Mk1"],
+      ["mk2", "Mk2"],
+      ["environmentalclass2", "Mk2"],
+      ["miljoklass2", "Mk2"],
+      ["miljoklassmk2", "Mk2"],
+      ["mkmk2", "Mk2"],
+      ["mk3", "Mk3"],
+      ["environmentalclass3", "Mk3"],
+      ["miljoklass3", "Mk3"],
+      ["miljoklassmk3", "Mk3"],
+      ["mkmk3", "Mk3"],
+      ["1e", "Electric2001"],
+      ["electric(until2001)", "Electric2001"],
+      ["miljoklassel(tom2001)", "Electric2001"],
+      ["miljoklass1e", "Electric2001"],
+      ["mk1e", "Electric2001"],
+      ["1h", "Hybrid2001"],
+      ["hybrid(until2001)", "Hybrid2001"],
+      ["miljoklasshybrid(tom2001)", "Hybrid2001"],
+      ["miljoklass1h", "Hybrid2001"],
+      ["mk1h", "Hybrid2001"],
+      ["2000", "Class2000"],
+      ["environmentalclass2000", "Class2000"],
+      ["miljoklass2000", "Class2000"],
+      ["mk2000", "Class2000"],
+      ["2005", "Class2005"],
+      ["environmentalclass2005", "Class2005"],
+      ["miljoklass2005", "Class2005"],
+      ["mk2005", "Class2005"],
+      ["2005pm", "Class2005Pm"],
+      ["environmentalclass2005pm", "Class2005Pm"],
+      ["miljoklass2005pm", "Class2005Pm"],
+      ["mk2005pm", "Class2005Pm"],
+      ["2008", "Class2008"],
+      ["environmentalclass2008", "Class2008"],
+      ["miljoklass2008", "Class2008"],
+      ["mk2008", "Class2008"],
+      ["eev", "Eev"],
+      ["enhancedenvironmentallyfriendlyvehicle", "Eev"],
+      ["miljoklasseev", "Eev"],
+      ["mkeev", "Eev"],
+      ["el", "Electric"],
+      ["electric", "Electric"],
+      ["miljoklassel", "Electric"],
+      ["mkel", "Electric"],
+      ["hybrid", "Hybrid"],
+      ["miljoklasshybrid", "Hybrid"],
+      ["mkhybrid", "Hybrid"],
+      ["elhybrid", "ElectricHybrid"],
+      ["hybridelectric", "ElectricHybrid"],
+      ["miljoklasselhybrid", "ElectricHybrid"],
+      ["mkelhybrid", "ElectricHybrid"],
+      ["laddhybrid", "PlugInHybrid"],
+      ["pluginhybrid", "PlugInHybrid"],
+      ["miljoklassladdhybrid", "PlugInHybrid"],
+      ["mkladdhybrid", "PlugInHybrid"],
+      ["miljoklassi", "Mk1"],
+      ["miljoklassii", "Mk2"],
+      ["miljoklassiii", "Mk3"],
+      ["electricvehicle", "Electric"],
+      ["elbil", "Electric"],
+      ["hev", "ElectricHybrid"],
+      ["hybridelectricvehicle", "ElectricHybrid"],
+      ["phev", "PlugInHybrid"],
+      ["pluginhybridelectricvehicle", "PlugInHybrid"],
+      ["laddbarhybrid", "PlugInHybrid"]
+    ]
   }
 ]

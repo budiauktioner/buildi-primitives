@@ -5,6 +5,7 @@ import { DrivetrainType } from "./drivetrain-type.js";
 import { FuelConsumptionNorm } from "./fuel-consumption-norm.js";
 import { SuspensionType } from "./suspension-type.js";
 import { SwedishEcoVehicleClassification } from "./swedish-eco-vehicle-classification.js";
+import { SwedishEnvironmentalClass } from "./swedish-environmental-class.js";
 import { TireType } from "./tire-type.js";
 import { TrackType } from "./track-type.js";
 
@@ -54,6 +55,13 @@ export function maskSwedishEcoVehicleClassification(
   const space = value.indexOf(" ");
   if (space < 0) return MASK_CHAR.repeat(value.length);
   return `${value.slice(0, space)} ${MASK_CHAR.repeat(value.length - space - 1)}`;
+}
+
+/** Mask a Swedish environmental class, e.g. `2005PM` becomes `******`. */
+export function maskSwedishEnvironmentalClass(
+  environmentalClass: SwedishEnvironmentalClass,
+): string {
+  return MASK_CHAR.repeat(environmentalClass.value.length);
 }
 
 /**

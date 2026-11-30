@@ -11,11 +11,13 @@ const MAX_VALUE = 1_000_000_000;
 const MAX_INPUT_LENGTH = 50;
 
 const INPUT_PATTERN =
-  /^(?<number>[0-9](?:[0-9 .,\u00A0]*[0-9])?)\s*(?<suffix>st\.?|stk\.?|stycken|stycke|pcs\.?|pc\.?|pieces|piece|ea\.?|x)?$/iu;
+  /^(?<number>[0-9](?:[0-9 .,\u00A0]*[0-9])?)\s*(?<suffix>st\.?|stk\.?|stycken|stycke|pcs\.?|pc\.?|pieces|piece|ea\.?|x)?(?:\s*\+\s*(?:förare|driver))?$/i;
 
 /**
  * A whole number of items, from 0 to one billion, written with or without a
- * piece suffix — `5`, `5 st`, `1 345 stycken`, `3 x`.
+ * piece suffix — `5`, `5 st`, `1 345 stycken`, `3 x`. The vehicle register's
+ * passenger-count wording `1 st + förare` (plus driver) parses as `1`. Quantity
+ * words without a number, such as `flera` (several), are intentionally rejected.
  *
  * Separators are treated as thousands grouping, so `1.345` is one thousand
  * three hundred and forty-five. A group of one or two digits after the last

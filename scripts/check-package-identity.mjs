@@ -63,6 +63,7 @@ const expectedRegisteredTypeNames = [
   "SwedishCounty",
   "SwedishDrivingLicenseCategory",
   "SwedishEcoVehicleClassification",
+  "SwedishEnvironmentalClass",
   "SwedishMunicipality",
   "SwedishOcrReferenceNumber",
   "SwedishOrganizationNumber",

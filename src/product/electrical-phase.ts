@@ -208,12 +208,12 @@ function normalizeLookupKey(value: string): string {
 const ALIASES: readonly (readonly [ElectricalPhase, readonly string[]])[] = [
   [
     ElectricalPhase.SinglePhase,
-    ["1", "1f", "1fas", "1p", "1phase", "230v1fas", "enfas", "l1", "singlephase"],
+    ["1+n", "1n", "1", "1f", "1fas", "1p", "1phase", "230v1fas", "enfas", "l1", "singlephase"],
   ],
   [ElectricalPhase.TwoPhase, ["2", "2f", "2fas", "2p", "2phase", "tvafas", "twophase"]],
   [
     ElectricalPhase.ThreePhase,
-    ["3", "3f", "3fas", "3p", "3phase", "400v3fas", "l1l2l3", "threephase", "trefas"],
+    ["3+n", "3n", "3", "3f", "3fas", "3p", "3phase", "400v3fas", "l1l2l3", "threephase", "trefas"],
   ],
 ];
 

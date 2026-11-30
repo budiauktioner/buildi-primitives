@@ -14,6 +14,158 @@ not here.
   **Migration**, **Examples**, etc.
 - Order versions from newest to oldest.
 
+## Breaking changes 0.5.0 - 0.6.0
+
+What is new in this version is listed in [CHANGELOG.md](CHANGELOG.md#060---2026-11-30).
+
+### `TireDimension.widthMm` and `aspectRatio` are nullable
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+`TireDimension` also parses the non-metric notations used in the Swedish vehicle
+register, reported by the new `notation` property (`TireSizeNotation`):
+
+- `widthMm` is now `number | null`. It is `null` for inch (`11.00-28`, `12R22.5`)
+  and flotation (`25x8-12`) sizes, which expose `widthInches` instead.
+- `aspectRatio` is now `number | null`. It is `null` for sizes without an aspect
+  ratio (`155R13`) and for inch sizes.
+- `equals` compares the normalized size without the load suffix and the
+  commercial `C`, so two tires are equal exactly when their size is written the
+  same way (`11.0-28` and `11.00-28` differ, as do `8.5-14` and `8.5D14`).
+  Metric sizes compare as before, except that `205/55R16C` now equals `205/55R16`.
+- `compareTo` orders by `notation` first, then `widthMm`, `widthInches` and
+  `overallDiameterInches`.
+- `maskTireDimension` masks every digit of the size, so the masked length follows
+  the input (`11.00-28` masks to five stars, a hyphen and two stars).
+
+**Why**
+
+Mirrors `Buildi.Primitives` 0.25.0 (issue #13): register and catalogue data use
+these notations for older, agricultural, ATV and motorcycle tires.
+
+**Migration**
+
+Code that reads `widthMm` or `aspectRatio` must handle `null`. Check `notation`
+when only metric sizes are expected.
+
+```ts
+if (tire.notation === TireSizeNotation.Metric) {
+  const width = tire.widthMm!;
+  const aspect = tire.aspectRatio!;
+}
+```
+
+### `EuTypeApprovalNumber.directive` and `extension` are nullable
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+`EuTypeApprovalNumber` also parses legacy EEC approvals (`e1-74/150-1234`) and
+Swedish national approvals (`VV-LB-1234-56`), reported by the new `scheme`
+property (`TypeApprovalScheme`):
+
+- `directive` is now `string | null`. It is `null` for Swedish national approvals.
+- `extension` is now `string | null`. It is `null` for legacy EEC approvals.
+- `maskEuTypeApprovalNumber` returns `VV-LB-` followed by seven stars for Swedish
+  national approvals.
+
+**Why**
+
+Mirrors `Buildi.Primitives` 0.25.0 (issue #13).
+
+**Migration**
+
+Code that reads `directive` or `extension` must handle `null`. Check `scheme`
+when only EU whole-vehicle approvals (`TypeApprovalScheme.EuWholeVehicle`) are
+expected.
+
+### `EuTypeApprovalNumber` no longer case-folds the long s or Kelvin sign
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+The Swedish national category used to be matched with Unicode case folding, so
+`VV-ſB-1234-56` (long s) parsed. Only ASCII letters are accepted now, matching
+`Buildi.Primitives` 0.25.0, which also restricts approval digits to `0`–`9`.
+
+**Migration**
+
+None for real approval numbers.
+
+### `EuEnergyEfficiencyClass` keeps the label scale in equality, ordering and normalized form
+
+**Area:** `@budiauktioner/buildi-primitives/product`
+
+**What changed**
+
+- `equals` compares `scale` as well as `numericRank`. Before, the rescaled `NewA`
+  was equal to the pre-2021 `APlusPlusPlus` because both have rank 0.
+- `compareTo` orders the pre-2021 scale before the rescaled scale, then by rank.
+- `toNormalizedString()` and `normalize` return `NEW:B` for rescaled values, so
+  `parse(normalize(x))` gives the same scale back. `toString()`, `format` and
+  `label` still return the bare label (`B`). Pre-2021 values are unchanged.
+
+**Migration**
+
+Compare `numericRank` directly if you relied on rank-only equality between the
+two scales. Store `toNormalizedString()` rather than `label` when the scale
+matters.
+
+```ts
+EuEnergyEfficiencyClass.NewA.equals(EuEnergyEfficiencyClass.APlusPlusPlus); // was true, now false
+EuEnergyEfficiencyClass.NewB.toNormalizedString(); // was "B", now "NEW:B"
+```
+
+### `ClothingSize.format` with fallback formats valid child sizes
+
+**Area:** `@budiauktioner/buildi-primitives/product`
+
+**What changed**
+
+`ClothingSize.format(input, { fallbackToTrimmedInputWhenInvalid: true })` returned
+the trimmed input for every valid child size, e.g. `128` instead of `EU 128`,
+because the adult formatter's fallback answered first. It now returns the same
+value as without the fallback, and only falls back for invalid input.
+
+**Migration**
+
+None, unless you depended on getting the raw child size back; use the input
+directly in that case.
+
+### The default text scanner finds more in the same text
+
+**Area:** `@budiauktioner/buildi-primitives/text-scanning`
+
+**What changed**
+
+`defaultTextScanner.scan` reports candidates it did not find in 0.5.0, so
+`TextScanResult.all` and the mask, redact and replace helpers cover more of the
+same text:
+
+- Environmental classes written with the `Miljöklass` label, e.g.
+  `Miljöklass 2005PM`, reported as `SwedishEnvironmentalClass`. The whole span,
+  label included, is replaced by the masked code.
+- Tire sizes without an aspect ratio and flotation sizes, e.g. `155R13` and
+  `31x10.50R15`.
+- Rim offsets, so `15x6J ET44` is one candidate instead of `15x6J` followed by
+  plain text.
+
+**Migration**
+
+None if you scan to find or hide data. If you compare scan output against stored
+results, regenerate them. Pass `excludeCategories` with
+`TextCandidateCategory.Vehicle` to skip vehicle types entirely.
+
+```ts
+const result = defaultTextScanner.scan("Miljöklass 2005PM, däck 155R13");
+// 0.5.0: no candidates
+// 0.6.0: SwedishEnvironmentalClass "Miljöklass 2005PM", TireDimension "155R13"
+```
+
 ## Breaking changes 0.4.0 - 0.5.0
 
 ### `WatercraftIdentificationNumber` rejects the user-assigned country code `XK`

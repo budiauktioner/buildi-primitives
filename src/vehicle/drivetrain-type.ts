@@ -177,6 +177,7 @@ const ALIASES: readonly (readonly [DrivetrainType, readonly string[]])[] = [
   [
     DrivetrainType.Awd,
     [
+      "flerhjulsdrift",
       "4matic",
       "4motion",
       "4wd",

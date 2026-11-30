@@ -102,7 +102,7 @@ afterEach(() => {
 const typeNames = Object.keys(allVectors);
 
 it("covers every enum-like Vehicle type", () => {
-  expect(typeNames.length).toBe(15);
+  expect(typeNames.length).toBe(16);
 });
 
 describe.each(typeNames)("%s against .NET vectors", (typeName) => {
@@ -207,6 +207,13 @@ describe.each(typeNames)("%s against .NET vectors", (typeName) => {
       expect((a.equals as (o: unknown) => boolean).call(a, b)).toBe(equal);
       const compareTo = a.compareTo as ((o: unknown) => number) | undefined;
       if (compareTo) expect(Math.sign(compareTo.call(a, b))).toBe(sign);
+    }
+  });
+
+  it("resolves every .NET lookup key to the same member", () => {
+    const statics = type as unknown as Record<string, unknown>;
+    for (const [key, member] of meta.lookup) {
+      expect(type.tryParse(key), key).toBe(statics[member]);
     }
   });
 
