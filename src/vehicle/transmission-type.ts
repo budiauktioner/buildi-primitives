@@ -266,6 +266,7 @@ const ALIASES: readonly (readonly [TransmissionType, readonly string[]])[] = [
     TransmissionType.SemiAutomatic,
     [
       "automated manual",
+      "halvautomat",
       "halvautomatisk",
       "halvautomatvaxlad",
       "semi automat",

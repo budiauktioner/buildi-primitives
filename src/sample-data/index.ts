@@ -11,7 +11,7 @@ import {
 import { EmailAddress, Url } from "../web/index.js";
 import { Currency, Isin, MoneyAmount } from "../finance/index.js";
 import { SwedishPropertyDesignation, SwedishPropertyTaxationCode } from "../property/index.js";
-import { WatercraftIdentificationNumber } from "../vehicle/index.js";
+import { VehicleMake, WatercraftIdentificationNumber } from "../vehicle/index.js";
 import {
   Bic,
   Iban,
@@ -269,7 +269,18 @@ export const PropertySampleData = Object.freeze({
   }),
 });
 
+const VehicleMakeSamples = Object.freeze({
+  volvo: VehicleMake.parse("VOLVO"),
+  scania: VehicleMake.parse("SCANIA"),
+  mercedesBenz: VehicleMake.parse("MERCEDES-BENZ"),
+  bmw: VehicleMake.parse("BMW"),
+});
+
 export const VehicleSampleData = Object.freeze({
+  VehicleMake: Object.freeze({
+    ...VehicleMakeSamples,
+    all: Object.freeze(Object.values(VehicleMakeSamples)),
+  }),
   WatercraftIdentificationNumber: Object.freeze({
     ...WatercraftIdentificationNumberSamples,
     all: Object.freeze(Object.values(WatercraftIdentificationNumberSamples)),

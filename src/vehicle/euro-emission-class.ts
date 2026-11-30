@@ -10,6 +10,12 @@ export interface EuroEmissionClassFormatOptions {
   fallbackToTrimmedInputWhenInvalid?: boolean;
 }
 
+/** Options for {@link EuroEmissionClass.tryParse} and {@link EuroEmissionClass.isValid}. */
+export interface EuroEmissionClassParseOptions {
+  /** Reject Swedish miljöklass wording and accept only Euro stage notation. */
+  strict?: boolean;
+}
+
 interface EuroEmissionClassDef {
   readonly euroClass: string;
   readonly level: number;
@@ -210,14 +216,26 @@ export class EuroEmissionClass {
     return ALL;
   }
 
-  /** Resolves a value from its canonical name, localized name, code or any known alias. */
-  static tryParse(input: string | null | undefined): EuroEmissionClass | null {
+  /**
+   * Resolves a value from its canonical name, localized name, code or any known alias.
+   *
+   * With `{ strict: true }` only Euro stage notation is accepted (`Euro 6d`, `EU6`, `Euro VI`,
+   * `5b`), and Swedish miljöklass wording such as `2005`, `2005PM`, `2008`, `EEV`, `El` or
+   * `Miljöklass 2005` is rejected, so a Euro class can be told apart from a
+   * `SwedishEnvironmentalClass` value.
+   */
+  static tryParse(
+    input: string | null | undefined,
+    options?: EuroEmissionClassParseOptions,
+  ): EuroEmissionClass | null {
     if (input == null) return null;
     const trimmed = sanitizeInput(input).trim();
     const key = normalizeLookupKey(trimmed);
     if (key.length === 0) return null;
-    const fromLookup = LOOKUP.get(key);
-    if (fromLookup !== undefined) return fromLookup;
+    if (options?.strict !== true) {
+      const fromLookup = LOOKUP.get(key);
+      if (fromLookup !== undefined) return fromLookup;
+    }
 
     const token = EURO_TOKEN_PATTERN.exec(trimmed);
     if (token) {
@@ -239,8 +257,12 @@ export class EuroEmissionClass {
     return result;
   }
 
-  static isValid(input: string | null | undefined): boolean {
-    return EuroEmissionClass.tryParse(input) !== null;
+  /** Returns `true` if the input is a valid emission class; see {@link EuroEmissionClass.tryParse} for `strict`. */
+  static isValid(
+    input: string | null | undefined,
+    options?: EuroEmissionClassParseOptions,
+  ): boolean {
+    return EuroEmissionClass.tryParse(input, options) !== null;
   }
 
   static format(

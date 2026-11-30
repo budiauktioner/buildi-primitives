@@ -4,13 +4,20 @@ export {
 } from "./boat-ce-design-category.js";
 export { BoatHullMaterial, type BoatHullMaterialFormatOptions } from "./boat-hull-material.js";
 export { BodyType, type BodyTypeFormatOptions } from "./body-type.js";
+export { AxleConfiguration, type AxleConfigurationFormatOptions } from "./axle-configuration.js";
+export { ChassisNumber, type ChassisNumberFormatOptions } from "./chassis-number.js";
 export { DrivetrainType, type DrivetrainTypeFormatOptions } from "./drivetrain-type.js";
-export { EuroEmissionClass, type EuroEmissionClassFormatOptions } from "./euro-emission-class.js";
+export {
+  EuroEmissionClass,
+  type EuroEmissionClassFormatOptions,
+  type EuroEmissionClassParseOptions,
+} from "./euro-emission-class.js";
 export {
   FuelConsumptionNorm,
   type FuelConsumptionNormFormatOptions,
 } from "./fuel-consumption-norm.js";
 export { FuelType, type FuelTypeFormatOptions } from "./fuel-type.js";
+export { FuelCombination, type FuelCombinationFormatOptions } from "./fuel-combination.js";
 export { SuspensionType, type SuspensionTypeFormatOptions } from "./suspension-type.js";
 export {
   SwedishDrivingLicenseCategory,
@@ -25,6 +32,10 @@ export {
   SwedishEnvironmentalClass,
   type SwedishEnvironmentalClassFormatOptions,
 } from "./swedish-environmental-class.js";
+export {
+  SwedishInspectionOutcome,
+  type SwedishInspectionOutcomeFormatOptions,
+} from "./swedish-inspection-outcome.js";
 export {
   SwedishVehicleStatus,
   type SwedishVehicleStatusFormatOptions,
@@ -74,8 +85,10 @@ export {
   TireDimension,
   maskTireDimension,
   TireSizeNotation,
+  TireServiceType,
   type TireDimensionFormatOptions,
 } from "./tire-dimension.js";
+export { VehicleMake, type VehicleMakeFormatOptions } from "./vehicle-make.js";
 export {
   VehicleIdentificationNumber,
   maskVehicleIdentificationNumber,
@@ -96,14 +109,19 @@ export {
 export { getBiluppgifterUrl, getCarInfoUrl, toBiluppgifterUrl } from "./vehicle-extensions.js";
 
 export {
+  maskAxleConfiguration,
   maskBoatCeDesignCategory,
   maskBoatHullMaterial,
   maskBodyType,
+  maskChassisNumber,
   maskDrivetrainType,
+  maskFuelCombination,
   maskFuelConsumptionNorm,
   maskSuspensionType,
   maskSwedishEcoVehicleClassification,
   maskSwedishEnvironmentalClass,
+  maskSwedishInspectionOutcome,
   maskTireType,
   maskTrackType,
+  maskVehicleMake,
 } from "./vehicle-masking.js";

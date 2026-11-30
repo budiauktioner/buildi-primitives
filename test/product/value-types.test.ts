@@ -73,6 +73,7 @@ const PROPERTY_ALIASES: Record<string, Record<string, string>> = {
 
 /** Properties that hold another primitive rather than a scalar are checked via its string form. */
 const NESTED_PROPERTY_TYPES = new Set([
+  "Color",
   "DataSize",
   "ElectricCharge",
   "Energy",
@@ -81,6 +82,8 @@ const NESTED_PROPERTY_TYPES = new Set([
   "OperatingSystemName",
   "OperatingSystemVersion",
 ]);
+
+const DOTNET_TYPE_NAME = /^<>z__|^System\./u;
 
 /** Types the probe writes as strings but TypeScript exposes as plain numbers. */
 const NUMERIC_STRING_TYPES = new Set(["Byte", "Decimal", "Int64"]);
@@ -172,6 +175,10 @@ describe.each(ported)("%s against .NET vectors", (typeName) => {
 
         if (Array.isArray(expected)) {
           expect(actual).toEqual(expected);
+        } else if (typeof expected === "string" && DOTNET_TYPE_NAME.test(expected)) {
+          // The probe rendered collection properties through ToString, which yields a
+          // .NET type name instead of the elements; only the shape survives.
+          expect(Array.isArray(actual)).toBe(true);
         } else if (expected === null) {
           expect(actual ?? null).toBeNull();
         } else if (NESTED_PROPERTY_TYPES.has(prop.type)) {

@@ -14,6 +14,139 @@ not here.
   **Migration**, **Examples**, etc.
 - Order versions from newest to oldest.
 
+## Breaking changes 0.6.0 - 0.7.0
+
+What is new in this version is listed in [CHANGELOG.md](CHANGELOG.md#070---2026-11-30).
+
+### `FuelType` reads `Gas` as natural gas
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+`FuelType.parse("Gas")` returns `FuelType.NaturalGas` (`CNG`). Before, it returned
+`FuelType.Petrol`, which followed the US meaning of "gas" but not how Swedish sources
+use the word.
+
+**Migration**
+
+Write `Bensin`, `Petrol` or `BE` for petrol. Data stored as `BE` after parsing `Gas`
+should be checked and corrected to `CNG`.
+
+### `Color` rejects colour combinations
+
+**Area:** `@budiauktioner/buildi-primitives/product`
+
+**What changed**
+
+`Color.tryParse` returns `null` for combinations such as `Svart/Vit`, `Röd och vit` or
+`#000000/#FFFFFF`. In 0.6.0 it returned the first colour. The new `ColorCombination`
+type keeps every colour.
+
+**Migration**
+
+Use `ColorCombination` where values may hold more than one colour, and `primary` when
+only the first colour is needed:
+
+```ts
+const combination = ColorCombination.tryParse(input);
+const color = combination?.primary ?? Color.tryParse(input);
+```
+
+### `Color.format` and `toString` follow the UI culture, and more colours are named
+
+**Area:** `@budiauktioner/buildi-primitives/product`
+
+**What changed**
+
+- `Color.toString()` and `Color.format()` return the Swedish name (`röd`, `mörkgrå`)
+  when `PrimitivesDefaults.uiCulture` is Swedish, and the English name otherwise.
+  Before, they always returned the English name. `normalize()` still returns the hex
+  code.
+- The new named colours `pearl white` (`#EAE6CA`), `anthracite` (`#293133`), `graphite`
+  (`#474A51`), `champagne` (`#F7E7CE`) and `bronze` (`#CD7F32`) mean that these hex
+  codes now format as names instead of as hex, and `nameEnglish` / `nameSwedish` are
+  set for them.
+
+**Migration**
+
+Set `PrimitivesDefaults.uiCulture` to an English culture, or read `nameEnglish`, when an
+English name is needed regardless of culture. Use `normalize()` or `hex` for a stable,
+culture-independent value.
+
+### `WheelRimDimension.widthInches` is nullable
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+A rim diameter written on its own (`R17`, `17"`, `17 tum`) parses, with `widthInches`
+set to `null`. `widthInches` is now `number | null`. Such a value normalizes to `R17`,
+displays as `17"`, masks as `R**` and sorts before sizes with a width.
+
+**Migration**
+
+Code that reads `widthInches` must handle `null`:
+
+```ts
+const width = rim.widthInches ?? 0;
+```
+
+### `MOPED` and `EU-moped` map to different vehicle types
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+- The register code `MOPED` (and `Moped`) maps to the new `SwedishVehicleType.Moped`,
+  which does not claim a class. Before, it mapped to `MopedClassI`.
+- `EU-moped` and `EU moped` map to `MopedClassI`, because an EU moped is a class I
+  moped. Before, they mapped to `MopedClassII`.
+- `MopedClassII.localizedName` is `Moped klass II` instead of `EU-moped`.
+- `SwedishVehicleType.all` has two more members (`TerrainTrailer` and `Moped`).
+
+**Migration**
+
+Treat `SwedishVehicleType.Moped` as "moped, class unknown". Stored `MR` codes that came
+from `MOPED` input are better re-parsed from the source value. `EU-M` is still
+`MopedClassII`.
+
+### `Twincharger` is no longer a drivetrain
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`
+
+**What changed**
+
+`DrivetrainType.tryParse("Twincharger")` returns `null`. In 0.6.0 it returned
+`AllWheelDrive`. Twincharger is a Volkswagen engine type, not a drivetrain.
+
+**Migration**
+
+None, unless input relied on this alias. Read the drivetrain from another field.
+
+### `TireDimension` text scanning matches more of the text
+
+**Area:** `@budiauktioner/buildi-primitives/vehicle`, `@budiauktioner/buildi-primitives/text-scanning`
+
+**What changed**
+
+`TireDimension` parses `ZR` sizes (`245/40ZR18`), the `P` and `LT` prefixes and
+trailing markings (`XL`, `RF`, `M+S`, `3PMSF`). The normalized and formatted forms of
+sizes that parsed in 0.6.0 are unchanged, but `findCandidatesInText` and `TextScanner`
+now return:
+
+- longer candidates that include the markings (`205/55R16 91V XL` instead of
+  `205/55R16 91V`) and the prefix (`LT265/70R17` instead of `265/70R17`);
+- new candidates for `ZR` sizes, which were not found before.
+
+`maskAll`, `redactAll` and `replaceAll` therefore cover the markings and prefixes too.
+
+**Migration**
+
+Code that relies on candidate `startIndex`, `length` or `normalizedForm` should expect
+the longer spans. Use `TireDimension.equals`, which ignores the markings, the `Z` in
+`ZR` and the `P`/`LT` prefixes, to compare sizes.
+
 ## Breaking changes 0.5.0 - 0.6.0
 
 What is new in this version is listed in [CHANGELOG.md](CHANGELOG.md#060---2026-11-30).

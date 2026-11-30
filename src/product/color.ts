@@ -1,6 +1,7 @@
 import { foldOrdinalIgnoreCase } from "../internal/case-folding.js";
 import { sanitizeInput } from "../internal/input-sanitization.js";
 import type { PrimitiveTypeInfo } from "../primitive-type-info.js";
+import { PrimitivesDefaults } from "../primitives-defaults.js";
 import { TextCandidateCategory } from "../text-scanning/text-candidate-category.js";
 import { TextCandidate } from "../text-scanning/text-candidate.js";
 import { TextMatchConfidence } from "../text-scanning/text-match-confidence.js";
@@ -11,6 +12,20 @@ export interface ColorFormatOptions {
   /** Return the trimmed original input instead of `null` when the input is invalid. */
   fallbackToTrimmedInputWhenInvalid?: boolean;
 }
+
+/** Paint finish given after a {@link Color}, e.g. `metallic` in `Mörkgrå metallic`. */
+export const ColorFinish = {
+  /** No finish was given. */
+  Unknown: 0,
+  /** Metallic paint (`metallic`, `metallik`). */
+  Metallic: 1,
+  /** Pearlescent paint (`pärlemor`, `pearl`). */
+  Pearl: 2,
+  /** Matte paint (`matt`, `matte`). */
+  Matte: 3,
+} as const;
+
+export type ColorFinish = (typeof ColorFinish)[keyof typeof ColorFinish];
 
 interface NamedColor {
   readonly r: number;
@@ -56,18 +71,25 @@ const NAMED_COLORS: readonly NamedColor[] = [
   { r: 0xff, g: 0x63, b: 0x47, english: "tomato", swedish: "tomat" },
   { r: 0xdd, g: 0xa0, b: 0xdd, english: "plum", swedish: "plommon" },
   { r: 0x80, g: 0x00, b: 0x20, english: "burgundy", swedish: "vinröd" },
+  { r: 0xea, g: 0xe6, b: 0xca, english: "pearl white", swedish: "pärlvit" },
+  { r: 0x29, g: 0x31, b: 0x33, english: "anthracite", swedish: "antracit" },
+  { r: 0x47, g: 0x4a, b: 0x51, english: "graphite", swedish: "grafit" },
+  { r: 0xf7, g: 0xe7, b: 0xce, english: "champagne", swedish: "champagne" },
+  { r: 0xcd, g: 0x7f, b: 0x32, english: "bronze", swedish: "brons" },
 ];
 
 /**
  * Brightness modifiers, longest first so that `ljusblå` takes the full `ljus` prefix before the
  * single-letter `l` abbreviation gets a chance. The one-letter `m` and `l` forms show up in
- * Swedish auction and inventory feeds, e.g. `Mgrå` or `Lgrön`.
+ * Swedish auction and inventory feeds, e.g. `Mgrå` or `Lgrön`, and the vehicle register
+ * abbreviates `ljus` as `lj`, e.g. `Ljgrå`.
  */
 const COLOR_MODIFIERS: readonly (readonly [string, string, string, number])[] = [
   ["ljus", "ljus", "light", 0.4],
   ["mörk", "mörk", "dark", -0.4],
   ["blek", "blek", "pale", 0.55],
   ["light", "ljus", "light", 0.4],
+  ["lj", "ljus", "light", 0.4],
   ["dark", "mörk", "dark", -0.4],
   ["pale", "blek", "pale", 0.55],
   ["l", "ljus", "light", 0.4],
@@ -103,15 +125,24 @@ function addByRgb(entry: NamedColor): void {
 const HEX_PATTERN = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/u;
 const RGB_PATTERN = /^\s*rgb\s*\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)\s*$/iu;
 const HSL_PATTERN = /^\s*hsl\s*\(\s*(\d{1,3})\s*,\s*(\d{1,3})%\s*,\s*(\d{1,3})%\s*\)\s*$/iu;
+const FINISH_SUFFIX_PATTERN =
+  /^(?<color>.+?)[\s\u0085-]+(?<finish>metallic|metallik|metallack|metall|pärlemor|pärlemo|pärleffekt|pearl|pearlescent|matt|matte|mattlack)$/i;
 const SCAN_PATTERN = /(?<![0-9A-Fa-f#])#[0-9A-Fa-f]{3,6}(?![0-9A-Fa-f])/gu;
 
 /**
  * An sRGB color (`färg`) parsed from hex, `rgb(...)`, `hsl(...)` or a CSS-style English or
  * Swedish name, including brightness-modified names such as `ljusblå` or `dark green`.
  *
- * A combination of colors such as `Svart/Vit` or `Svart och vit` parses as its first color when
- * every part is a valid color. `Flerfärgad` (multicolored) and `Okänd` (unknown) are
- * intentionally rejected because a `Color` is a single sRGB value.
+ * A combination of colors such as `Svart/Vit` or `Svart och vit` is rejected; parse it with
+ * {@link ColorCombination} to keep every color. `Flerfärgad` (multicolored) and `Okänd`
+ * (unknown) are rejected too, because a `Color` is a single sRGB value.
+ *
+ * A trailing finish such as `metallic`, `pärlemor` or `matt` is accepted and reported as
+ * {@link Color.finish}, so `Mörkgrå metallic` parses as dark grey. The vehicle color names
+ * `pärlvit`, `antracit` and `grafit` use the RAL Classic values for RAL 1013, 7016 and 7024.
+ *
+ * {@link Color.format} and {@link Color.toString} return the Swedish name when
+ * {@link PrimitivesDefaults.uiCulture} is Swedish, and the English name otherwise.
  */
 export class Color {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -121,6 +152,7 @@ export class Color {
     sources: Object.freeze([
       "https://www.w3.org/TR/css-color-4/#named-colors",
       "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value",
+      "https://en.wikipedia.org/wiki/List_of_RAL_colours",
     ]),
   });
 
@@ -145,18 +177,27 @@ export class Color {
    */
   readonly nameSwedish: string | null;
 
+  /**
+   * Paint finish given after the color, e.g. {@link ColorFinish.Metallic} for `Mörkgrå metallic`;
+   * {@link ColorFinish.Unknown} when none was given. The finish does not affect {@link Color.hex}
+   * or equality.
+   */
+  readonly finish: ColorFinish;
+
   private constructor(
     r: number,
     g: number,
     b: number,
     nameEnglish: string | null,
     nameSwedish: string | null,
+    finish: ColorFinish = ColorFinish.Unknown,
   ) {
     this.r = r;
     this.g = g;
     this.b = b;
     this.nameEnglish = nameEnglish;
     this.nameSwedish = nameSwedish;
+    this.finish = finish;
   }
 
   /** Uppercase hexadecimal sRGB, e.g. `#FF0000`. */
@@ -213,7 +254,24 @@ export class Color {
       return new Color(shaded.r, shaded.g, shaded.b, shaded.english, shaded.swedish);
     }
 
-    return tryParseFirstOfCombination(text);
+    return Color.tryParseWithFinish(text);
+  }
+
+  private static tryParseWithFinish(text: string): Color | null {
+    const match = FINISH_SUFFIX_PATTERN.exec(text);
+    if (match === null) return null;
+    const colorText = match.groups!.color!;
+    if (FINISH_SUFFIX_PATTERN.test(colorText)) return null;
+    const color = Color.tryParse(colorText);
+    if (color === null) return null;
+    return new Color(
+      color.r,
+      color.g,
+      color.b,
+      color.nameEnglish,
+      color.nameSwedish,
+      parseFinish(match.groups!.finish!),
+    );
   }
 
   /** Builds a color, attaching the known names when the channels match a named one. */
@@ -232,10 +290,14 @@ export class Color {
     return Color.tryParse(input) !== null;
   }
 
-  /** Returns the English name when known, otherwise the uppercase hex, e.g. `red` or `#1A2B3C`. */
+  /**
+   * Returns the name in the current UI language when known, otherwise the uppercase hex, e.g.
+   * `red`, `röd` under a Swedish {@link PrimitivesDefaults.uiCulture}, `dark grey metallic` or
+   * `#1A2B3C`.
+   */
   static format(input: string | null | undefined, options?: ColorFormatOptions): string | null {
     const c = Color.tryParse(input);
-    if (c !== null) return c.nameEnglish ?? c.hex;
+    if (c !== null) return c.toString();
     return fallback(input, options);
   }
 
@@ -284,8 +346,14 @@ export class Color {
     return this.hex;
   }
 
+  /**
+   * Returns the name in the current UI language when known, followed by the finish, otherwise
+   * the uppercase hex, e.g. `blue`, `blå`, `mörkgrå metallic` or `#102030`.
+   */
   toString(): string {
-    return this.nameEnglish ?? this.hex;
+    const swedish = PrimitivesDefaults.useLocalizedDisplayNames;
+    const name = swedish ? this.nameSwedish : this.nameEnglish;
+    return name === null ? this.hex : name + finishSuffix(this.finish, swedish);
   }
 
   equals(other: Color | null | undefined): boolean {
@@ -318,16 +386,34 @@ function expandNibble(character: string): number {
   return (value << 4) | value;
 }
 
-const COMBINATION_SEPARATOR = /\s*\/\s*|\s+(?:och|and)\s+/i;
-
-/** Reads a combination such as `Svart/Vit` as its first color when every part is a color. */
-function tryParseFirstOfCombination(text: string): Color | null {
-  const parts = text.split(COMBINATION_SEPARATOR);
-  if (parts.length < 2) return null;
-  for (const part of parts) {
-    if (part.length === 0 || Color.tryParse(part) === null) return null;
+function parseFinish(finish: string): ColorFinish {
+  switch (finish.toLowerCase()) {
+    case "matt":
+    case "matte":
+    case "mattlack":
+      return ColorFinish.Matte;
+    case "pärlemor":
+    case "pärlemo":
+    case "pärleffekt":
+    case "pearl":
+    case "pearlescent":
+      return ColorFinish.Pearl;
+    default:
+      return ColorFinish.Metallic;
   }
-  return Color.tryParse(parts[0]);
+}
+
+function finishSuffix(finish: ColorFinish, swedish: boolean): string {
+  switch (finish) {
+    case ColorFinish.Metallic:
+      return " metallic";
+    case ColorFinish.Pearl:
+      return swedish ? " pärlemor" : " pearl";
+    case ColorFinish.Matte:
+      return swedish ? " matt" : " matte";
+    default:
+      return "";
+  }
 }
 
 /** Resolves names such as `ljusblå` or `dark green` by shading the base color. */

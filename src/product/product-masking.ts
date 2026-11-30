@@ -4,6 +4,7 @@ import { CameraResolution } from "./camera-resolution.js";
 import { ClothingFit } from "./clothing-fit.js";
 import { ClothingSeason } from "./clothing-season.js";
 import { Color } from "./color.js";
+import type { ColorCombination } from "./color-combination.js";
 import { DisplayPanelType } from "./display-panel-type.js";
 import { ElectricalPhase } from "./electrical-phase.js";
 import { Gtin8 } from "./gtin8.js";
@@ -49,6 +50,11 @@ export function maskClothingSeason(season: ClothingSeason): string {
 /** Mask a color, e.g. `#FF0000` becomes `#******`. */
 export function maskColor(_color: Color): string {
   return `#${MASK_CHAR.repeat(6)}`;
+}
+
+/** Mask a color combination as one masked hex per color joined by `/`, e.g. for `#000000/#FFFFFF`. */
+export function maskColorCombination(combination: ColorCombination): string {
+  return combination.colors.map((c) => maskColor(c)).join("/");
 }
 
 /** Mask a display panel type, e.g. `OLED` becomes `****`. */

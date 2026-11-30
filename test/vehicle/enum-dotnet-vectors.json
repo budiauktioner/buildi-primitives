@@ -8826,6 +8826,71 @@
         "toStringEn": null,
         "formatSv": null,
         "toStringSv": null
+      },
+      {
+        "input": "Tipp",
+        "valid": true,
+        "member": "Tipper",
+        "formatEn": "Tipper",
+        "formatFallbackEn": "Tipper",
+        "normalize": "Tipper",
+        "normalizeFallback": "Tipper",
+        "isNormalized": false,
+        "toStringEn": "Tipper",
+        "formatSv": "Tippbil",
+        "toStringSv": "Tippbil"
+      },
+      {
+        "input": "Kran",
+        "valid": true,
+        "member": "Crane",
+        "formatEn": "Crane truck",
+        "formatFallbackEn": "Crane truck",
+        "normalize": "Crane",
+        "normalizeFallback": "Crane",
+        "isNormalized": false,
+        "toStringEn": "Crane truck",
+        "formatSv": "Kranbil",
+        "toStringSv": "Kranbil"
+      },
+      {
+        "input": "Kranbil",
+        "valid": true,
+        "member": "Crane",
+        "formatEn": "Crane truck",
+        "formatFallbackEn": "Crane truck",
+        "normalize": "Crane",
+        "normalizeFallback": "Crane",
+        "isNormalized": false,
+        "toStringEn": "Crane truck",
+        "formatSv": "Kranbil",
+        "toStringSv": "Kranbil"
+      },
+      {
+        "input": "KRANLASTBIL",
+        "valid": true,
+        "member": "Crane",
+        "formatEn": "Crane truck",
+        "formatFallbackEn": "Crane truck",
+        "normalize": "Crane",
+        "normalizeFallback": "Crane",
+        "isNormalized": false,
+        "toStringEn": "Crane truck",
+        "formatSv": "Kranbil",
+        "toStringSv": "Kranbil"
+      },
+      {
+        "input": "Crane truck",
+        "valid": true,
+        "member": "Crane",
+        "formatEn": "Crane truck",
+        "formatFallbackEn": "Crane truck",
+        "normalize": "Crane",
+        "normalizeFallback": "Crane",
+        "isNormalized": false,
+        "toStringEn": "Crane truck",
+        "formatSv": "Kranbil",
+        "toStringSv": "Kranbil"
       }
     ],
     "memberViews": [
@@ -9296,6 +9361,19 @@
         "LocalizedNameSv": "Övrigt",
         "DisplayNameSv": "Övrigt",
         "toStringSv": "Övrigt"
+      },
+      {
+        "member": "Crane",
+        "ValueEn": "Crane",
+        "EnglishNameEn": "Crane truck",
+        "LocalizedNameEn": "Kranbil",
+        "DisplayNameEn": "Crane truck",
+        "toStringEn": "Crane truck",
+        "ValueSv": "Crane",
+        "EnglishNameSv": "Crane truck",
+        "LocalizedNameSv": "Kranbil",
+        "DisplayNameSv": "Kranbil",
+        "toStringSv": "Kranbil"
       }
     ],
     "scans": []
@@ -10279,42 +10357,42 @@
       },
       {
         "input": "twincharger",
-        "valid": true,
-        "member": "Awd",
-        "formatEn": "All-wheel drive",
-        "formatFallbackEn": "All-wheel drive",
-        "normalize": "AWD",
-        "normalizeFallback": "AWD",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "twincharger",
+        "normalize": null,
+        "normalizeFallback": "twincharger",
         "isNormalized": false,
-        "toStringEn": "All-wheel drive",
-        "formatSv": "Fyrhjulsdrift",
-        "toStringSv": "Fyrhjulsdrift"
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
       },
       {
         "input": "TWINCHARGER",
-        "valid": true,
-        "member": "Awd",
-        "formatEn": "All-wheel drive",
-        "formatFallbackEn": "All-wheel drive",
-        "normalize": "AWD",
-        "normalizeFallback": "AWD",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "TWINCHARGER",
+        "normalize": null,
+        "normalizeFallback": "TWINCHARGER",
         "isNormalized": false,
-        "toStringEn": "All-wheel drive",
-        "formatSv": "Fyrhjulsdrift",
-        "toStringSv": "Fyrhjulsdrift"
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
       },
       {
         "input": "  twincharger  ",
-        "valid": true,
-        "member": "Awd",
-        "formatEn": "All-wheel drive",
-        "formatFallbackEn": "All-wheel drive",
-        "normalize": "AWD",
-        "normalizeFallback": "AWD",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "twincharger",
+        "normalize": null,
+        "normalizeFallback": "twincharger",
         "isNormalized": false,
-        "toStringEn": "All-wheel drive",
-        "formatSv": "Fyrhjulsdrift",
-        "toStringSv": "Fyrhjulsdrift"
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
       },
       {
         "input": "framhjulsdriven",
@@ -10874,6 +10952,136 @@
         "toStringEn": "All-wheel drive",
         "formatSv": "Fyrhjulsdrift",
         "toStringSv": "Fyrhjulsdrift"
+      },
+      {
+        "input": "2WD",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": true,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "2-WD",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "4x2",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "4 X 2",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "Tvåhjulsdrift",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "Tvåhjulsdriven",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "Two-wheel drive",
+        "valid": true,
+        "member": "TwoWheelDrive",
+        "formatEn": "Two-wheel drive",
+        "formatFallbackEn": "Two-wheel drive",
+        "normalize": "2WD",
+        "normalizeFallback": "2WD",
+        "isNormalized": false,
+        "toStringEn": "Two-wheel drive",
+        "formatSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
+      },
+      {
+        "input": "2WD front",
+        "valid": true,
+        "member": "Fwd",
+        "formatEn": "Front-wheel drive",
+        "formatFallbackEn": "Front-wheel drive",
+        "normalize": "FWD",
+        "normalizeFallback": "FWD",
+        "isNormalized": false,
+        "toStringEn": "Front-wheel drive",
+        "formatSv": "Framhjulsdrift",
+        "toStringSv": "Framhjulsdrift"
+      },
+      {
+        "input": "2WD rear",
+        "valid": true,
+        "member": "Rwd",
+        "formatEn": "Rear-wheel drive",
+        "formatFallbackEn": "Rear-wheel drive",
+        "normalize": "RWD",
+        "normalizeFallback": "RWD",
+        "isNormalized": false,
+        "toStringEn": "Rear-wheel drive",
+        "formatSv": "Bakhjulsdrift",
+        "toStringSv": "Bakhjulsdrift"
+      },
+      {
+        "input": "Twincharger",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "Twincharger",
+        "normalize": null,
+        "normalizeFallback": "Twincharger",
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
       }
     ],
     "memberViews": [
@@ -10921,6 +11129,21 @@
         "DrivenAxleCountSv": 1,
         "DisplayNameSv": "Bakhjulsdrift",
         "toStringSv": "Bakhjulsdrift"
+      },
+      {
+        "member": "TwoWheelDrive",
+        "ValueEn": "2WD",
+        "EnglishNameEn": "Two-wheel drive",
+        "LocalizedNameEn": "Tvåhjulsdrift",
+        "DrivenAxleCountEn": 1,
+        "DisplayNameEn": "Two-wheel drive",
+        "toStringEn": "Two-wheel drive",
+        "ValueSv": "2WD",
+        "EnglishNameSv": "Two-wheel drive",
+        "LocalizedNameSv": "Tvåhjulsdrift",
+        "DrivenAxleCountSv": 1,
+        "DisplayNameSv": "Tvåhjulsdrift",
+        "toStringSv": "Tvåhjulsdrift"
       }
     ],
     "scans": []
@@ -13006,6 +13229,71 @@
         "toStringEn": null,
         "formatSv": null,
         "toStringSv": null
+      },
+      {
+        "input": "EU5",
+        "valid": true,
+        "member": "Euro5",
+        "formatEn": "Euro 5",
+        "formatFallbackEn": "Euro 5",
+        "normalize": "Euro 5",
+        "normalizeFallback": "Euro 5",
+        "isNormalized": false,
+        "toStringEn": "Euro 5",
+        "formatSv": "Euro 5",
+        "toStringSv": "Euro 5"
+      },
+      {
+        "input": "Euro VI",
+        "valid": true,
+        "member": "Euro6",
+        "formatEn": "Euro 6",
+        "formatFallbackEn": "Euro 6",
+        "normalize": "Euro 6",
+        "normalizeFallback": "Euro 6",
+        "isNormalized": false,
+        "toStringEn": "Euro 6",
+        "formatSv": "Euro 6",
+        "toStringSv": "Euro 6"
+      },
+      {
+        "input": "5b",
+        "valid": true,
+        "member": "Euro5b",
+        "formatEn": "Euro 5b",
+        "formatFallbackEn": "Euro 5b",
+        "normalize": "Euro 5b",
+        "normalizeFallback": "Euro 5b",
+        "isNormalized": false,
+        "toStringEn": "Euro 5b",
+        "formatSv": "Euro 5b",
+        "toStringSv": "Euro 5b"
+      },
+      {
+        "input": "2005",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "2005",
+        "normalize": null,
+        "normalizeFallback": "2005",
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": "Elbil",
+        "valid": true,
+        "member": "El",
+        "formatEn": "El",
+        "formatFallbackEn": "El",
+        "normalize": "El",
+        "normalizeFallback": "El",
+        "isNormalized": false,
+        "toStringEn": "El",
+        "formatSv": "El",
+        "toStringSv": "El"
       }
     ],
     "memberViews": [
@@ -13266,10 +13554,7 @@
       }
     ],
     "scans": [
-      {
-        "text": "Bilen uppfyller Euro 6 och miljöklass 2005.",
-        "candidates": []
-      },
+      { "text": "Bilen uppfyller Euro 6 och miljöklass 2005.", "candidates": [] },
       {
         "text": "Engine meets Euro 5 standard, previously Euro 4.",
         "candidates": [
@@ -13302,10 +13587,7 @@
           }
         ]
       },
-      {
-        "text": "No emission class mentioned here.",
-        "candidates": []
-      }
+      { "text": "No emission class mentioned here.", "candidates": [] }
     ]
   },
   "FuelConsumptionNorm": {
@@ -16857,41 +17139,41 @@
       {
         "input": "gas",
         "valid": true,
-        "member": "Petrol",
-        "formatEn": "Petrol",
-        "formatFallbackEn": "Petrol",
-        "normalize": "Petrol",
-        "normalizeFallback": "Petrol",
+        "member": "NaturalGas",
+        "formatEn": "Natural gas",
+        "formatFallbackEn": "Natural gas",
+        "normalize": "Natural gas",
+        "normalizeFallback": "Natural gas",
         "isNormalized": false,
-        "toStringEn": "Petrol",
-        "formatSv": "Bensin",
-        "toStringSv": "Bensin"
+        "toStringEn": "Natural gas",
+        "formatSv": "Naturgas",
+        "toStringSv": "Naturgas"
       },
       {
         "input": "GAS",
         "valid": true,
-        "member": "Petrol",
-        "formatEn": "Petrol",
-        "formatFallbackEn": "Petrol",
-        "normalize": "Petrol",
-        "normalizeFallback": "Petrol",
+        "member": "NaturalGas",
+        "formatEn": "Natural gas",
+        "formatFallbackEn": "Natural gas",
+        "normalize": "Natural gas",
+        "normalizeFallback": "Natural gas",
         "isNormalized": false,
-        "toStringEn": "Petrol",
-        "formatSv": "Bensin",
-        "toStringSv": "Bensin"
+        "toStringEn": "Natural gas",
+        "formatSv": "Naturgas",
+        "toStringSv": "Naturgas"
       },
       {
         "input": "  gas  ",
         "valid": true,
-        "member": "Petrol",
-        "formatEn": "Petrol",
-        "formatFallbackEn": "Petrol",
-        "normalize": "Petrol",
-        "normalizeFallback": "Petrol",
+        "member": "NaturalGas",
+        "formatEn": "Natural gas",
+        "formatFallbackEn": "Natural gas",
+        "normalize": "Natural gas",
+        "normalizeFallback": "Natural gas",
         "isNormalized": false,
-        "toStringEn": "Petrol",
-        "formatSv": "Bensin",
-        "toStringSv": "Bensin"
+        "toStringEn": "Natural gas",
+        "formatSv": "Naturgas",
+        "toStringSv": "Naturgas"
       },
       {
         "input": "blyfri",
@@ -18949,6 +19231,32 @@
       },
       {
         "input": "lng",
+        "valid": true,
+        "member": "NaturalGas",
+        "formatEn": "Natural gas",
+        "formatFallbackEn": "Natural gas",
+        "normalize": "Natural gas",
+        "normalizeFallback": "Natural gas",
+        "isNormalized": false,
+        "toStringEn": "Natural gas",
+        "formatSv": "Naturgas",
+        "toStringSv": "Naturgas"
+      },
+      {
+        "input": "Gas",
+        "valid": true,
+        "member": "NaturalGas",
+        "formatEn": "Natural gas",
+        "formatFallbackEn": "Natural gas",
+        "normalize": "Natural gas",
+        "normalizeFallback": "Natural gas",
+        "isNormalized": false,
+        "toStringEn": "Natural gas",
+        "formatSv": "Naturgas",
+        "toStringSv": "Naturgas"
+      },
+      {
+        "input": "Fordonsgas",
         "valid": true,
         "member": "NaturalGas",
         "formatEn": "Natural gas",
@@ -22866,6 +23174,32 @@
         "toStringEn": "Air/Leaf",
         "formatSv": "Luft/Blad",
         "toStringSv": "Luft/Blad"
+      },
+      {
+        "input": "Bladfjädring",
+        "valid": true,
+        "member": "LeafSpring",
+        "formatEn": "Leaf spring",
+        "formatFallbackEn": "Leaf spring",
+        "normalize": "Leaf spring",
+        "normalizeFallback": "Leaf spring",
+        "isNormalized": false,
+        "toStringEn": "Leaf spring",
+        "formatSv": "Bladfjäder",
+        "toStringSv": "Bladfjäder"
+      },
+      {
+        "input": "bladfjädrar",
+        "valid": true,
+        "member": "LeafSpring",
+        "formatEn": "Leaf spring",
+        "formatFallbackEn": "Leaf spring",
+        "normalize": "Leaf spring",
+        "normalizeFallback": "Leaf spring",
+        "isNormalized": false,
+        "toStringEn": "Leaf spring",
+        "formatSv": "Bladfjäder",
+        "toStringSv": "Bladfjäder"
       }
     ],
     "memberViews": [
@@ -26417,10 +26751,7 @@
           }
         ]
       },
-      {
-        "text": "Ingen behörighet nämns.",
-        "candidates": []
-      }
+      { "text": "Ingen behörighet nämns.", "candidates": [] }
     ]
   },
   "SwedishEcoVehicleClassification": {
@@ -27817,10 +28148,7 @@
       }
     ],
     "scans": [
-      {
-        "text": "Fordonet är en miljöbil enligt 2013 års definition.",
-        "candidates": []
-      },
+      { "text": "Fordonet är en miljöbil enligt 2013 års definition.", "candidates": [] },
       {
         "text": "Klassad som supermiljöbil och klimatbonusbil.",
         "candidates": [
@@ -27848,10 +28176,7 @@
           }
         ]
       },
-      {
-        "text": "Inget om miljöklassning.",
-        "candidates": []
-      }
+      { "text": "Inget om miljöklassning.", "candidates": [] }
     ]
   },
   "SwedishVehicleStatus": {
@@ -29576,8 +29901,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": true,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "Moped class II",
@@ -29589,21 +29914,21 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "EU-moped",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "SL",
@@ -30564,8 +30889,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  eu-m  ",
@@ -30577,8 +30902,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "moped class ii",
@@ -30590,8 +30915,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "MOPED CLASS II",
@@ -30603,8 +30928,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  moped class ii  ",
@@ -30616,47 +30941,47 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "eu-moped",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "EU-MOPED",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "  eu-moped  ",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "sl",
@@ -32267,8 +32592,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "EUM",
@@ -32280,8 +32605,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  eum  ",
@@ -32293,47 +32618,47 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "eu moped",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "EU MOPED",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "  eu moped  ",
         "valid": true,
-        "member": "MopedClassII",
-        "formatEn": "Moped class II",
-        "formatFallbackEn": "Moped class II",
-        "normalize": "EU-M",
-        "normalizeFallback": "EU-M",
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
         "isNormalized": false,
-        "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
       },
       {
         "input": "moped klass ii",
@@ -32345,8 +32670,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "MOPED KLASS II",
@@ -32358,8 +32683,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  moped klass ii  ",
@@ -32371,8 +32696,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "moped klass 2",
@@ -32384,8 +32709,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "MOPED KLASS 2",
@@ -32397,8 +32722,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  moped klass 2  ",
@@ -32410,8 +32735,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "moped ii",
@@ -32423,8 +32748,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "MOPED II",
@@ -32436,8 +32761,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  moped ii  ",
@@ -32449,8 +32774,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "moped 2",
@@ -32462,8 +32787,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "MOPED 2",
@@ -32475,8 +32800,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "  moped 2  ",
@@ -32488,8 +32813,8 @@
         "normalizeFallback": "EU-M",
         "isNormalized": false,
         "toStringEn": "Moped class II",
-        "formatSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "input": "slap",
@@ -33352,15 +33677,15 @@
       {
         "input": "MOPED",
         "valid": true,
-        "member": "MopedClassI",
-        "formatEn": "Moped class I",
-        "formatFallbackEn": "Moped class I",
-        "normalize": "MR",
-        "normalizeFallback": "MR",
-        "isNormalized": false,
-        "toStringEn": "Moped class I",
-        "formatSv": "Moped klass I",
-        "toStringSv": "Moped klass I"
+        "member": "Moped",
+        "formatEn": "Moped",
+        "formatFallbackEn": "Moped",
+        "normalize": "MOPED",
+        "normalizeFallback": "MOPED",
+        "isNormalized": true,
+        "toStringEn": "Moped",
+        "formatSv": "Moped",
+        "toStringSv": "Moped"
       },
       {
         "input": "Motorredskap",
@@ -33426,6 +33751,110 @@
         "toStringEn": "All-terrain vehicle",
         "formatSv": "Terrängvagn",
         "toStringSv": "Terrängvagn"
+      },
+      {
+        "input": "TGSL",
+        "valid": true,
+        "member": "TerrainTrailer",
+        "formatEn": "Terrain trailer",
+        "formatFallbackEn": "Terrain trailer",
+        "normalize": "TGSL",
+        "normalizeFallback": "TGSL",
+        "isNormalized": true,
+        "toStringEn": "Terrain trailer",
+        "formatSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
+      },
+      {
+        "input": "EU moped",
+        "valid": true,
+        "member": "MopedClassI",
+        "formatEn": "Moped class I",
+        "formatFallbackEn": "Moped class I",
+        "normalize": "MR",
+        "normalizeFallback": "MR",
+        "isNormalized": false,
+        "toStringEn": "Moped class I",
+        "formatSv": "Moped klass I",
+        "toStringSv": "Moped klass I"
+      },
+      {
+        "input": "Moped klass II",
+        "valid": true,
+        "member": "MopedClassII",
+        "formatEn": "Moped class II",
+        "formatFallbackEn": "Moped class II",
+        "normalize": "EU-M",
+        "normalizeFallback": "EU-M",
+        "isNormalized": false,
+        "toStringEn": "Moped class II",
+        "formatSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
+      },
+      {
+        "input": "Moped",
+        "valid": true,
+        "member": "Moped",
+        "formatEn": "Moped",
+        "formatFallbackEn": "Moped",
+        "normalize": "MOPED",
+        "normalizeFallback": "MOPED",
+        "isNormalized": false,
+        "toStringEn": "Moped",
+        "formatSv": "Moped",
+        "toStringSv": "Moped"
+      },
+      {
+        "input": "Terrängsläp",
+        "valid": true,
+        "member": "TerrainTrailer",
+        "formatEn": "Terrain trailer",
+        "formatFallbackEn": "Terrain trailer",
+        "normalize": "TGSL",
+        "normalizeFallback": "TGSL",
+        "isNormalized": false,
+        "toStringEn": "Terrain trailer",
+        "formatSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
+      },
+      {
+        "input": "terrangslap",
+        "valid": true,
+        "member": "TerrainTrailer",
+        "formatEn": "Terrain trailer",
+        "formatFallbackEn": "Terrain trailer",
+        "normalize": "TGSL",
+        "normalizeFallback": "TGSL",
+        "isNormalized": false,
+        "toStringEn": "Terrain trailer",
+        "formatSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
+      },
+      {
+        "input": "Terrängsläpvagn",
+        "valid": true,
+        "member": "TerrainTrailer",
+        "formatEn": "Terrain trailer",
+        "formatFallbackEn": "Terrain trailer",
+        "normalize": "TGSL",
+        "normalizeFallback": "TGSL",
+        "isNormalized": false,
+        "toStringEn": "Terrain trailer",
+        "formatSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
+      },
+      {
+        "input": "Terrain trailer",
+        "valid": true,
+        "member": "TerrainTrailer",
+        "formatEn": "Terrain trailer",
+        "formatFallbackEn": "Terrain trailer",
+        "normalize": "TGSL",
+        "normalizeFallback": "TGSL",
+        "isNormalized": false,
+        "toStringEn": "Terrain trailer",
+        "formatSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
       }
     ],
     "memberViews": [
@@ -33499,13 +33928,13 @@
         "ValueEn": "EU-M",
         "CodeEn": "EU-M",
         "EnglishNameEn": "Moped class II",
-        "LocalizedNameEn": "EU-moped",
+        "LocalizedNameEn": "Moped klass II",
         "toStringEn": "Moped class II",
         "ValueSv": "EU-M",
         "CodeSv": "EU-M",
         "EnglishNameSv": "Moped class II",
-        "LocalizedNameSv": "EU-moped",
-        "toStringSv": "EU-moped"
+        "LocalizedNameSv": "Moped klass II",
+        "toStringSv": "Moped klass II"
       },
       {
         "member": "Trailer",
@@ -33675,6 +34104,32 @@
         "EnglishNameSv": "Power vehicle",
         "LocalizedNameSv": "Motorredskap",
         "toStringSv": "Motorredskap"
+      },
+      {
+        "member": "TerrainTrailer",
+        "ValueEn": "TGSL",
+        "CodeEn": "TGSL",
+        "EnglishNameEn": "Terrain trailer",
+        "LocalizedNameEn": "Terrängsläp",
+        "toStringEn": "Terrain trailer",
+        "ValueSv": "TGSL",
+        "CodeSv": "TGSL",
+        "EnglishNameSv": "Terrain trailer",
+        "LocalizedNameSv": "Terrängsläp",
+        "toStringSv": "Terrängsläp"
+      },
+      {
+        "member": "Moped",
+        "ValueEn": "MOPED",
+        "CodeEn": "MOPED",
+        "EnglishNameEn": "Moped",
+        "LocalizedNameEn": "Moped",
+        "toStringEn": "Moped",
+        "ValueSv": "MOPED",
+        "CodeSv": "MOPED",
+        "EnglishNameSv": "Moped",
+        "LocalizedNameSv": "Moped",
+        "toStringSv": "Moped"
       }
     ],
     "scans": []
@@ -40142,6 +40597,32 @@
         "toStringEn": "Automatic",
         "formatSv": "Automat",
         "toStringSv": "Automat"
+      },
+      {
+        "input": "Halvautomat",
+        "valid": true,
+        "member": "SemiAutomatic",
+        "formatEn": "Semi-automatic",
+        "formatFallbackEn": "Semi-automatic",
+        "normalize": "Semi-automatic",
+        "normalizeFallback": "Semi-automatic",
+        "isNormalized": false,
+        "toStringEn": "Semi-automatic",
+        "formatSv": "Halvautomatisk",
+        "toStringSv": "Halvautomatisk"
+      },
+      {
+        "input": "HALVAUTOMAT",
+        "valid": true,
+        "member": "SemiAutomatic",
+        "formatEn": "Semi-automatic",
+        "formatFallbackEn": "Semi-automatic",
+        "normalize": "Semi-automatic",
+        "normalizeFallback": "Semi-automatic",
+        "isNormalized": false,
+        "toStringEn": "Semi-automatic",
+        "formatSv": "Halvautomatisk",
+        "toStringSv": "Halvautomatisk"
       }
     ],
     "memberViews": [
@@ -41016,6 +41497,491 @@
         "IsElectrifiedSv": true,
         "DisplayNameSv": "Laddhybrid",
         "toStringSv": "Laddhybrid"
+      }
+    ]
+  },
+  "SwedishInspectionOutcome": {
+    "cases": [
+      {
+        "input": "GODK",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": true,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "input": "godk",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": false,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "input": "PÅPEK",
+        "valid": true,
+        "member": "ApprovedWithRemarks",
+        "formatEn": "Approved with remarks",
+        "formatFallbackEn": "Approved with remarks",
+        "normalize": "PÅPEK",
+        "normalizeFallback": "PÅPEK",
+        "isNormalized": true,
+        "toStringEn": "Approved with remarks",
+        "formatSv": "Godkänd med anmärkning",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "input": "PAPEK",
+        "valid": true,
+        "member": "ApprovedWithRemarks",
+        "formatEn": "Approved with remarks",
+        "formatFallbackEn": "Approved with remarks",
+        "normalize": "PÅPEK",
+        "normalizeFallback": "PÅPEK",
+        "isNormalized": false,
+        "toStringEn": "Approved with remarks",
+        "formatSv": "Godkänd med anmärkning",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "input": "UAG",
+        "valid": true,
+        "member": "Rejected",
+        "formatEn": "Rejected, re-inspection required",
+        "formatFallbackEn": "Rejected, re-inspection required",
+        "normalize": "UAG",
+        "normalizeFallback": "UAG",
+        "isNormalized": true,
+        "toStringEn": "Rejected, re-inspection required",
+        "formatSv": "Underkänd med krav på efterkontroll",
+        "toStringSv": "Underkänd med krav på efterkontroll"
+      },
+      {
+        "input": "UGK",
+        "valid": true,
+        "member": "RejectedWithoutReinspection",
+        "formatEn": "Rejected, no re-inspection required",
+        "formatFallbackEn": "Rejected, no re-inspection required",
+        "normalize": "UGK",
+        "normalizeFallback": "UGK",
+        "isNormalized": true,
+        "toStringEn": "Rejected, no re-inspection required",
+        "formatSv": "Underkänd utan krav på efterkontroll",
+        "toStringSv": "Underkänd utan krav på efterkontroll"
+      },
+      {
+        "input": "KBES",
+        "valid": true,
+        "member": "DrivingBan",
+        "formatEn": "Driving ban",
+        "formatFallbackEn": "Driving ban",
+        "normalize": "KBES",
+        "normalizeFallback": "KBES",
+        "isNormalized": true,
+        "toStringEn": "Driving ban",
+        "formatSv": "Körförbud",
+        "toStringSv": "Körförbud"
+      },
+      {
+        "input": "AVBR",
+        "valid": true,
+        "member": "Aborted",
+        "formatEn": "Inspection aborted",
+        "formatFallbackEn": "Inspection aborted",
+        "normalize": "AVBR",
+        "normalizeFallback": "AVBR",
+        "isNormalized": true,
+        "toStringEn": "Inspection aborted",
+        "formatSv": "Avbruten besiktning",
+        "toStringSv": "Avbruten besiktning"
+      },
+      {
+        "input": "Godkänd",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": false,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "input": "Godkänd med anmärkning",
+        "valid": true,
+        "member": "ApprovedWithRemarks",
+        "formatEn": "Approved with remarks",
+        "formatFallbackEn": "Approved with remarks",
+        "normalize": "PÅPEK",
+        "normalizeFallback": "PÅPEK",
+        "isNormalized": false,
+        "toStringEn": "Approved with remarks",
+        "formatSv": "Godkänd med anmärkning",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "input": "Underkänd",
+        "valid": true,
+        "member": "Rejected",
+        "formatEn": "Rejected, re-inspection required",
+        "formatFallbackEn": "Rejected, re-inspection required",
+        "normalize": "UAG",
+        "normalizeFallback": "UAG",
+        "isNormalized": false,
+        "toStringEn": "Rejected, re-inspection required",
+        "formatSv": "Underkänd med krav på efterkontroll",
+        "toStringSv": "Underkänd med krav på efterkontroll"
+      },
+      {
+        "input": "Körförbud",
+        "valid": true,
+        "member": "DrivingBan",
+        "formatEn": "Driving ban",
+        "formatFallbackEn": "Driving ban",
+        "normalize": "KBES",
+        "normalizeFallback": "KBES",
+        "isNormalized": false,
+        "toStringEn": "Driving ban",
+        "formatSv": "Körförbud",
+        "toStringSv": "Körförbud"
+      },
+      {
+        "input": "Avbruten besiktning",
+        "valid": true,
+        "member": "Aborted",
+        "formatEn": "Inspection aborted",
+        "formatFallbackEn": "Inspection aborted",
+        "normalize": "AVBR",
+        "normalizeFallback": "AVBR",
+        "isNormalized": false,
+        "toStringEn": "Inspection aborted",
+        "formatSv": "Avbruten besiktning",
+        "toStringSv": "Avbruten besiktning"
+      },
+      {
+        "input": "Approved",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": false,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "input": "",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": null,
+        "normalize": null,
+        "normalizeFallback": null,
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": " ",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": null,
+        "normalize": null,
+        "normalizeFallback": null,
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": "GOD",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "GOD",
+        "normalize": null,
+        "normalizeFallback": "GOD",
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": "Besiktigad",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "Besiktigad",
+        "normalize": null,
+        "normalizeFallback": "Besiktigad",
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": "Påpekande",
+        "valid": true,
+        "member": "ApprovedWithRemarks",
+        "formatEn": "Approved with remarks",
+        "formatFallbackEn": "Approved with remarks",
+        "normalize": "PÅPEK",
+        "normalizeFallback": "PÅPEK",
+        "isNormalized": false,
+        "toStringEn": "Approved with remarks",
+        "formatSv": "Godkänd med anmärkning",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "input": "Underkänd med efterkontroll",
+        "valid": true,
+        "member": "Rejected",
+        "formatEn": "Rejected, re-inspection required",
+        "formatFallbackEn": "Rejected, re-inspection required",
+        "normalize": "UAG",
+        "normalizeFallback": "UAG",
+        "isNormalized": false,
+        "toStringEn": "Rejected, re-inspection required",
+        "formatSv": "Underkänd med krav på efterkontroll",
+        "toStringSv": "Underkänd med krav på efterkontroll"
+      },
+      {
+        "input": "Underkänd utan efterkontroll",
+        "valid": true,
+        "member": "RejectedWithoutReinspection",
+        "formatEn": "Rejected, no re-inspection required",
+        "formatFallbackEn": "Rejected, no re-inspection required",
+        "normalize": "UGK",
+        "normalizeFallback": "UGK",
+        "isNormalized": false,
+        "toStringEn": "Rejected, no re-inspection required",
+        "formatSv": "Underkänd utan krav på efterkontroll",
+        "toStringSv": "Underkänd utan krav på efterkontroll"
+      },
+      {
+        "input": "körförbud",
+        "valid": true,
+        "member": "DrivingBan",
+        "formatEn": "Driving ban",
+        "formatFallbackEn": "Driving ban",
+        "normalize": "KBES",
+        "normalizeFallback": "KBES",
+        "isNormalized": false,
+        "toStringEn": "Driving ban",
+        "formatSv": "Körförbud",
+        "toStringSv": "Körförbud"
+      },
+      {
+        "input": "Avbruten",
+        "valid": true,
+        "member": "Aborted",
+        "formatEn": "Inspection aborted",
+        "formatFallbackEn": "Inspection aborted",
+        "normalize": "AVBR",
+        "normalizeFallback": "AVBR",
+        "isNormalized": false,
+        "toStringEn": "Inspection aborted",
+        "formatSv": "Avbruten besiktning",
+        "toStringSv": "Avbruten besiktning"
+      },
+      {
+        "input": "godkänd",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": false,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "input": "papek",
+        "valid": true,
+        "member": "ApprovedWithRemarks",
+        "formatEn": "Approved with remarks",
+        "formatFallbackEn": "Approved with remarks",
+        "normalize": "PÅPEK",
+        "normalizeFallback": "PÅPEK",
+        "isNormalized": false,
+        "toStringEn": "Approved with remarks",
+        "formatSv": "Godkänd med anmärkning",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "input": "Driving ban",
+        "valid": true,
+        "member": "DrivingBan",
+        "formatEn": "Driving ban",
+        "formatFallbackEn": "Driving ban",
+        "normalize": "KBES",
+        "normalizeFallback": "KBES",
+        "isNormalized": false,
+        "toStringEn": "Driving ban",
+        "formatSv": "Körförbud",
+        "toStringSv": "Körförbud"
+      },
+      {
+        "input": " GOD ",
+        "valid": false,
+        "member": null,
+        "formatEn": null,
+        "formatFallbackEn": "GOD",
+        "normalize": null,
+        "normalizeFallback": "GOD",
+        "isNormalized": false,
+        "toStringEn": null,
+        "formatSv": null,
+        "toStringSv": null
+      },
+      {
+        "input": "godkänt",
+        "valid": true,
+        "member": "Approved",
+        "formatEn": "Approved",
+        "formatFallbackEn": "Approved",
+        "normalize": "GODK",
+        "normalizeFallback": "GODK",
+        "isNormalized": false,
+        "toStringEn": "Approved",
+        "formatSv": "Godkänd",
+        "toStringSv": "Godkänd"
+      }
+    ],
+    "scans": [],
+    "memberViews": [
+      {
+        "member": "Approved",
+        "CodeEn": "GODK",
+        "EnglishNameEn": "Approved",
+        "LocalizedNameEn": "Godkänd",
+        "IsApprovedEn": true,
+        "IsDrivingBanEn": false,
+        "RequiresReinspectionEn": false,
+        "ValueEn": "GODK",
+        "toStringEn": "Approved",
+        "CodeSv": "GODK",
+        "EnglishNameSv": "Approved",
+        "LocalizedNameSv": "Godkänd",
+        "IsApprovedSv": true,
+        "IsDrivingBanSv": false,
+        "RequiresReinspectionSv": false,
+        "ValueSv": "GODK",
+        "toStringSv": "Godkänd"
+      },
+      {
+        "member": "ApprovedWithRemarks",
+        "CodeEn": "PÅPEK",
+        "EnglishNameEn": "Approved with remarks",
+        "LocalizedNameEn": "Godkänd med anmärkning",
+        "IsApprovedEn": true,
+        "IsDrivingBanEn": false,
+        "RequiresReinspectionEn": false,
+        "ValueEn": "PÅPEK",
+        "toStringEn": "Approved with remarks",
+        "CodeSv": "PÅPEK",
+        "EnglishNameSv": "Approved with remarks",
+        "LocalizedNameSv": "Godkänd med anmärkning",
+        "IsApprovedSv": true,
+        "IsDrivingBanSv": false,
+        "RequiresReinspectionSv": false,
+        "ValueSv": "PÅPEK",
+        "toStringSv": "Godkänd med anmärkning"
+      },
+      {
+        "member": "Rejected",
+        "CodeEn": "UAG",
+        "EnglishNameEn": "Rejected, re-inspection required",
+        "LocalizedNameEn": "Underkänd med krav på efterkontroll",
+        "IsApprovedEn": false,
+        "IsDrivingBanEn": false,
+        "RequiresReinspectionEn": true,
+        "ValueEn": "UAG",
+        "toStringEn": "Rejected, re-inspection required",
+        "CodeSv": "UAG",
+        "EnglishNameSv": "Rejected, re-inspection required",
+        "LocalizedNameSv": "Underkänd med krav på efterkontroll",
+        "IsApprovedSv": false,
+        "IsDrivingBanSv": false,
+        "RequiresReinspectionSv": true,
+        "ValueSv": "UAG",
+        "toStringSv": "Underkänd med krav på efterkontroll"
+      },
+      {
+        "member": "RejectedWithoutReinspection",
+        "CodeEn": "UGK",
+        "EnglishNameEn": "Rejected, no re-inspection required",
+        "LocalizedNameEn": "Underkänd utan krav på efterkontroll",
+        "IsApprovedEn": false,
+        "IsDrivingBanEn": false,
+        "RequiresReinspectionEn": false,
+        "ValueEn": "UGK",
+        "toStringEn": "Rejected, no re-inspection required",
+        "CodeSv": "UGK",
+        "EnglishNameSv": "Rejected, no re-inspection required",
+        "LocalizedNameSv": "Underkänd utan krav på efterkontroll",
+        "IsApprovedSv": false,
+        "IsDrivingBanSv": false,
+        "RequiresReinspectionSv": false,
+        "ValueSv": "UGK",
+        "toStringSv": "Underkänd utan krav på efterkontroll"
+      },
+      {
+        "member": "DrivingBan",
+        "CodeEn": "KBES",
+        "EnglishNameEn": "Driving ban",
+        "LocalizedNameEn": "Körförbud",
+        "IsApprovedEn": false,
+        "IsDrivingBanEn": true,
+        "RequiresReinspectionEn": true,
+        "ValueEn": "KBES",
+        "toStringEn": "Driving ban",
+        "CodeSv": "KBES",
+        "EnglishNameSv": "Driving ban",
+        "LocalizedNameSv": "Körförbud",
+        "IsApprovedSv": false,
+        "IsDrivingBanSv": true,
+        "RequiresReinspectionSv": true,
+        "ValueSv": "KBES",
+        "toStringSv": "Körförbud"
+      },
+      {
+        "member": "Aborted",
+        "CodeEn": "AVBR",
+        "EnglishNameEn": "Inspection aborted",
+        "LocalizedNameEn": "Avbruten besiktning",
+        "IsApprovedEn": false,
+        "IsDrivingBanEn": false,
+        "RequiresReinspectionEn": true,
+        "ValueEn": "AVBR",
+        "toStringEn": "Inspection aborted",
+        "CodeSv": "AVBR",
+        "EnglishNameSv": "Inspection aborted",
+        "LocalizedNameSv": "Avbruten besiktning",
+        "IsApprovedSv": false,
+        "IsDrivingBanSv": false,
+        "RequiresReinspectionSv": true,
+        "ValueSv": "AVBR",
+        "toStringSv": "Avbruten besiktning"
       }
     ]
   }

@@ -19,7 +19,8 @@ interface DrivetrainTypeDef {
 /**
  * Drivetrain layout (`drivning`) of a road vehicle, e.g. `AWD` (all-wheel drive,
  * `fyrhjulsdrift`), `FWD` (front-wheel drive, `framhjulsdrift`), or `RWD` (rear-wheel drive,
- * `bakhjulsdrift`).
+ * `bakhjulsdrift`). `2WD`, `Tvåhjulsdrift` and `4x2` parse as
+ * {@link DrivetrainType.TwoWheelDrive}, since they don't say which axle is driven.
  */
 export class DrivetrainType {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -72,7 +73,16 @@ export class DrivetrainType {
     rank: 2,
   });
 
-  /** All 3 values, in canonical order. */
+  /** Two-wheel drive where the driven axle is not stated, e.g. `2WD` or `4x2`. */
+  static readonly TwoWheelDrive = new DrivetrainType({
+    value: "2WD",
+    englishName: "Two-wheel drive",
+    localizedName: "Tvåhjulsdrift",
+    drivenAxleCount: 1,
+    rank: 3,
+  });
+
+  /** All 4 values, in canonical order. */
   static get all(): readonly DrivetrainType[] {
     return ALL;
   }
@@ -153,7 +163,12 @@ export class DrivetrainType {
   }
 }
 
-const ALL: readonly DrivetrainType[] = [DrivetrainType.Awd, DrivetrainType.Fwd, DrivetrainType.Rwd];
+const ALL: readonly DrivetrainType[] = [
+  DrivetrainType.Awd,
+  DrivetrainType.Fwd,
+  DrivetrainType.Rwd,
+  DrivetrainType.TwoWheelDrive,
+];
 
 function fallback(
   input: string | null | undefined,
@@ -194,7 +209,6 @@ const ALIASES: readonly (readonly [DrivetrainType, readonly string[]])[] = [
       "quattro",
       "sawc",
       "symmetricalawd",
-      "twincharger",
       "xdrive",
     ],
   ],
@@ -225,6 +239,10 @@ const ALIASES: readonly (readonly [DrivetrainType, readonly string[]])[] = [
       "rearwheeldrive",
       "rwd",
     ],
+  ],
+  [
+    DrivetrainType.TwoWheelDrive,
+    ["2wd", "4x2", "tvahjulsdrift", "tvahjulsdriven", "tvahjulsdrivet", "twowheeldrive"],
   ],
 ];
 

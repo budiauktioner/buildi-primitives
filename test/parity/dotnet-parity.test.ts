@@ -13,6 +13,7 @@ import type {
   ClothingGenderFormatOptions,
   ClothingSeasonFormatOptions,
   ClothingSizeFormatOptions,
+  ColorCombinationFormatOptions,
   ColorFormatOptions,
   DisplayPanelTypeFormatOptions,
   ElectricalPhaseFormatOptions,
@@ -41,8 +42,13 @@ import type {
 import type {
   BoatCeDesignCategoryFormatOptions,
   BoatHullMaterialFormatOptions,
+  AxleConfigurationFormatOptions,
   BodyTypeFormatOptions,
   BoltPatternFormatOptions,
+  ChassisNumberFormatOptions,
+  FuelCombinationFormatOptions,
+  SwedishInspectionOutcomeFormatOptions,
+  VehicleMakeFormatOptions,
   DrivetrainTypeFormatOptions,
   EmissionRateFormatOptions,
   EnergyConsumptionFormatOptions,
@@ -100,6 +106,7 @@ type ProductFormatOptions =
   | ClothingGenderFormatOptions
   | ClothingSeasonFormatOptions
   | ClothingSizeFormatOptions
+  | ColorCombinationFormatOptions
   | ColorFormatOptions
   | DisplayPanelTypeFormatOptions
   | ElectricalPhaseFormatOptions
@@ -128,8 +135,13 @@ type ProductFormatOptions =
 type VehicleFormatOptions =
   | BoatCeDesignCategoryFormatOptions
   | BoatHullMaterialFormatOptions
+  | AxleConfigurationFormatOptions
   | BodyTypeFormatOptions
   | BoltPatternFormatOptions
+  | ChassisNumberFormatOptions
+  | FuelCombinationFormatOptions
+  | SwedishInspectionOutcomeFormatOptions
+  | VehicleMakeFormatOptions
   | DrivetrainTypeFormatOptions
   | EmissionRateFormatOptions
   | EnergyConsumptionFormatOptions
@@ -255,10 +267,9 @@ const EXPECTED_TYPES: Readonly<Record<string, readonly string[]>> = {
     "SwedishPropertyTaxationCategory",
     "SwedishPropertyTaxationCode",
   ],
-  // Partially ported — see PARITY.md. The standalone types (Count, Percentage,
-  // SoundLevel, Year, YearMonth) remain.
   Measurement: [
     "Area",
+    "CalendarDate",
     "AreaUnit",
     "DataSize",
     "DataSizeUnit",
@@ -372,6 +383,7 @@ const EXPECTED_MASKING_FUNCTIONS = [
   "maskWeight",
   "maskYear",
   "maskYearMonth",
+  "maskCalendarDate",
   "maskLeiCode",
   "maskMoneyAmount",
   "maskCount",
@@ -399,6 +411,8 @@ const EXPECTED_MASKING_FUNCTIONS = [
 /** .NET types exposing `static ValidationResult Validate(string?)`, ported namespaces only. */
 const EXPECTED_VALIDATE_TYPES = [
   "Bic",
+  "CalendarDate",
+  "ChassisNumber",
   "EmailAddress",
   "EuVatNumber",
   "Iban",

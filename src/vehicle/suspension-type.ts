@@ -297,7 +297,10 @@ function normalizeLookupKey(value: string): string {
 
 const ALIASES: readonly (readonly [SuspensionType, readonly string[]])[] = [
   [SuspensionType.CoilSpring, ["coil", "coilspring", "fjader", "skruvfjader", "spiralfjader"]],
-  [SuspensionType.LeafSpring, ["blad", "bladfjader", "leaf", "leafspring"]],
+  [
+    SuspensionType.LeafSpring,
+    ["blad", "bladfjader", "bladfjadrar", "bladfjadring", "leaf", "leafspring"],
+  ],
   [
     SuspensionType.Air,
     [
