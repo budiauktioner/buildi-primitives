@@ -67,12 +67,12 @@ export class EmissionRate {
   }
 
   static fromGramsPerKm(value: number | Decimal): EmissionRate {
-    const amount = positive(value);
+    const amount = nonNegative(value);
     return new EmissionRate(amount, `${formatQuantityDecimal(amount)} g/km`);
   }
 
   static fromMilligramsPerKm(value: number | Decimal): EmissionRate {
-    const amount = positive(value);
+    const amount = nonNegative(value);
     return new EmissionRate(amount.dividedBy(THOUSAND), `${formatQuantityDecimal(amount)} mg/km`);
   }
 
@@ -108,12 +108,12 @@ export class EmissionRate {
     const match = PATTERN.exec(trimmed);
     if (match !== null) {
       const amount = tryParseNumberOnly(match[1]!);
-      if (amount === null || amount.compareTo(Decimal.zero) <= 0) return null;
+      if (amount === null || isNegative(match[1]!, amount)) return null;
       return EmissionRate.fromUnit(amount, match[2]!);
     }
 
     const bare = tryParseNumberOnly(trimmed);
-    if (bare === null || bare.compareTo(Decimal.zero) <= 0) return null;
+    if (bare === null || isNegative(trimmed, bare)) return null;
     return new EmissionRate(bare, `${formatQuantityDecimal(bare)} g/km`);
   }
 
@@ -211,10 +211,10 @@ function round(value: Decimal): Decimal {
   return value.round(CONVERSION_PRECISION, "half-even");
 }
 
-function positive(value: number | Decimal): Decimal {
+function nonNegative(value: number | Decimal): Decimal {
   const amount = value instanceof Decimal ? value : Decimal.fromNumber(value);
   if (amount === null) throw new Error(`Value cannot be represented as an emission rate: ${value}`);
-  if (amount.compareTo(Decimal.zero) <= 0) throw new Error("Value must be positive.");
+  if (amount.compareTo(Decimal.zero) < 0) throw new Error("Value must not be negative.");
   return amount;
 }
 
@@ -225,4 +225,9 @@ function fallback(
   if (options?.fallbackToTrimmedInputWhenInvalid !== true || input == null) return null;
   const trimmed = input.trim();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+function isNegative(text: string, value: Decimal): boolean {
+  const start = text.trimStart();
+  return value.compareTo(Decimal.zero) < 0 || start.startsWith("-") || start.startsWith("\u2212");
 }

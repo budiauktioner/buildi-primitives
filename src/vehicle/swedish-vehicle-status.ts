@@ -184,7 +184,7 @@ const ALIASES: readonly (readonly [SwedishVehicleStatus, readonly string[]])[] =
   ],
   [
     SwedishVehicleStatus.Deregistered,
-    ["avst", "avstalld", "avstallning", "deregistered", "off road", "off-road"],
+    ["avstald", "avst", "avstalld", "avstallning", "deregistered", "off road", "off-road"],
   ],
   [
     SwedishVehicleStatus.Unregistered,

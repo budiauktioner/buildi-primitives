@@ -286,6 +286,9 @@ const ALIASES: readonly (readonly [FuelType, readonly string[]])[] = [
   [
     FuelType.NaturalGas,
     [
+      "liquefied natural gas",
+      "flytande naturgas",
+      "lng",
       "cng",
       "compressed natural gas",
       "fordonsgas",

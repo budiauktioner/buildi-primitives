@@ -6716,7 +6716,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 128",
-        "formatFallback": "128",
+        "formatFallback": "EU 128",
         "normalize": "EU 128",
         "normalizeFallback": "EU 128",
         "isNormalized": false,
@@ -6734,7 +6734,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 128",
-        "formatFallback": "128",
+        "formatFallback": "EU 128",
         "normalize": "EU 128",
         "normalizeFallback": "EU 128",
         "isNormalized": false,
@@ -6770,7 +6770,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 128",
-        "formatFallback": "eu 128",
+        "formatFallback": "EU 128",
         "normalize": "EU 128",
         "normalizeFallback": "EU 128",
         "isNormalized": false,
@@ -6806,7 +6806,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 128",
-        "formatFallback": "EU128",
+        "formatFallback": "EU 128",
         "normalize": "EU 128",
         "normalizeFallback": "EU 128",
         "isNormalized": false,
@@ -6950,7 +6950,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 122",
-        "formatFallback": "120/130",
+        "formatFallback": "EU 122",
         "normalize": "EU 122",
         "normalizeFallback": "EU 122",
         "isNormalized": false,
@@ -6968,7 +6968,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 122",
-        "formatFallback": "120/130",
+        "formatFallback": "EU 122",
         "normalize": "EU 122",
         "normalizeFallback": "EU 122",
         "isNormalized": false,
@@ -6986,7 +6986,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 122",
-        "formatFallback": "120 / 130",
+        "formatFallback": "EU 122",
         "normalize": "EU 122",
         "normalizeFallback": "EU 122",
         "isNormalized": false,
@@ -7022,7 +7022,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 122",
-        "formatFallback": "eu 122",
+        "formatFallback": "EU 122",
         "normalize": "EU 122",
         "normalizeFallback": "EU 122",
         "isNormalized": false,
@@ -7058,7 +7058,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 122",
-        "formatFallback": "EU122",
+        "formatFallback": "EU 122",
         "normalize": "EU 122",
         "normalizeFallback": "EU 122",
         "isNormalized": false,
@@ -7076,7 +7076,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "110-116",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -7094,7 +7094,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "110-116",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -7140,7 +7140,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "eu 110",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -7176,7 +7176,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "EU110",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -8434,7 +8434,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "110",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -8452,7 +8452,7 @@
         "valid": true,
         "isValid": true,
         "format": "EU 110",
-        "formatFallback": "110",
+        "formatFallback": "EU 110",
         "normalize": "EU 110",
         "normalizeFallback": "EU 110",
         "isNormalized": false,
@@ -8464,6 +8464,120 @@
           "IsChild": true,
           "Value": "EU 110"
         }
+      },
+      {
+        "input": "XS/34",
+        "valid": true,
+        "isValid": true,
+        "format": "XS",
+        "formatFallback": "XS",
+        "normalize": "EU 34",
+        "normalizeFallback": "EU 34",
+        "isNormalized": false,
+        "toString": "XS",
+        "toNormalizedString": "EU 34",
+        "toStringSv": "XS",
+        "properties": {
+          "IsAdult": true,
+          "IsChild": false,
+          "Value": "XS"
+        }
+      },
+      {
+        "input": "XS/S",
+        "valid": true,
+        "isValid": true,
+        "format": "XS",
+        "formatFallback": "XS",
+        "normalize": "EU 34",
+        "normalizeFallback": "EU 34",
+        "isNormalized": false,
+        "toString": "XS",
+        "toNormalizedString": "EU 34",
+        "toStringSv": "XS",
+        "properties": {
+          "IsAdult": true,
+          "IsChild": false,
+          "Value": "XS"
+        }
+      },
+      {
+        "input": "M / L",
+        "valid": true,
+        "isValid": true,
+        "format": "M",
+        "formatFallback": "M",
+        "normalize": "EU 38",
+        "normalizeFallback": "EU 38",
+        "isNormalized": false,
+        "toString": "M",
+        "toNormalizedString": "EU 38",
+        "toStringSv": "M",
+        "properties": {
+          "IsAdult": true,
+          "IsChild": false,
+          "Value": "M"
+        }
+      },
+      {
+        "input": "XS/",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "XS/",
+        "normalize": null,
+        "normalizeFallback": "XS/",
+        "isNormalized": false
+      },
+      {
+        "input": "XS/foo",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "XS/foo",
+        "normalize": null,
+        "normalizeFallback": "XS/foo",
+        "isNormalized": false
+      },
+      {
+        "input": "XS/S/M",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "XS/S/M",
+        "normalize": null,
+        "normalizeFallback": "XS/S/M",
+        "isNormalized": false
+      },
+      {
+        "input": "32/34",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "32/34",
+        "normalize": null,
+        "normalizeFallback": "32/34",
+        "isNormalized": false
+      },
+      {
+        "input": "34/32",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "34/32",
+        "normalize": null,
+        "normalizeFallback": "34/32",
+        "isNormalized": false
+      },
+      {
+        "input": "EU 34/S",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "EU 34/S",
+        "normalize": null,
+        "normalizeFallback": "EU 34/S",
+        "isNormalized": false
       }
     ],
     "scans": []
@@ -32572,6 +32686,142 @@
           "NameEnglish": "white",
           "NameSwedish": "vit"
         }
+      },
+      {
+        "input": "Svart/Vit",
+        "valid": true,
+        "isValid": true,
+        "format": "black",
+        "formatFallback": "black",
+        "normalize": "#000000",
+        "normalizeFallback": "#000000",
+        "isNormalized": false,
+        "toString": "black",
+        "toNormalizedString": "#000000",
+        "toStringSv": "black",
+        "properties": {
+          "R": "0",
+          "G": "0",
+          "B": "0",
+          "Hex": "#000000",
+          "H": 0,
+          "S": 0,
+          "L": 0,
+          "NameEnglish": "black",
+          "NameSwedish": "svart"
+        }
+      },
+      {
+        "input": "Svart och vit",
+        "valid": true,
+        "isValid": true,
+        "format": "black",
+        "formatFallback": "black",
+        "normalize": "#000000",
+        "normalizeFallback": "#000000",
+        "isNormalized": false,
+        "toString": "black",
+        "toNormalizedString": "#000000",
+        "toStringSv": "black",
+        "properties": {
+          "R": "0",
+          "G": "0",
+          "B": "0",
+          "Hex": "#000000",
+          "H": 0,
+          "S": 0,
+          "L": 0,
+          "NameEnglish": "black",
+          "NameSwedish": "svart"
+        }
+      },
+      {
+        "input": "blue and white",
+        "valid": true,
+        "isValid": true,
+        "format": "blue",
+        "formatFallback": "blue",
+        "normalize": "#0000FF",
+        "normalizeFallback": "#0000FF",
+        "isNormalized": false,
+        "toString": "blue",
+        "toNormalizedString": "#0000FF",
+        "toStringSv": "blue",
+        "properties": {
+          "R": "0",
+          "G": "0",
+          "B": "255",
+          "Hex": "#0000FF",
+          "H": 240,
+          "S": 100,
+          "L": 50,
+          "NameEnglish": "blue",
+          "NameSwedish": "blå"
+        }
+      },
+      {
+        "input": "Röd / Svart",
+        "valid": true,
+        "isValid": true,
+        "format": "red",
+        "formatFallback": "red",
+        "normalize": "#FF0000",
+        "normalizeFallback": "#FF0000",
+        "isNormalized": false,
+        "toString": "red",
+        "toNormalizedString": "#FF0000",
+        "toStringSv": "red",
+        "properties": {
+          "R": "255",
+          "G": "0",
+          "B": "0",
+          "Hex": "#FF0000",
+          "H": 0,
+          "S": 100,
+          "L": 50,
+          "NameEnglish": "red",
+          "NameSwedish": "röd"
+        }
+      },
+      {
+        "input": "Flerfärgad",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Flerfärgad",
+        "normalize": null,
+        "normalizeFallback": "Flerfärgad",
+        "isNormalized": false
+      },
+      {
+        "input": "Okänd",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Okänd",
+        "normalize": null,
+        "normalizeFallback": "Okänd",
+        "isNormalized": false
+      },
+      {
+        "input": "Svart/Okänd",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Svart/Okänd",
+        "normalize": null,
+        "normalizeFallback": "Svart/Okänd",
+        "isNormalized": false
+      },
+      {
+        "input": "Svart/",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Svart/",
+        "normalize": null,
+        "normalizeFallback": "Svart/",
+        "isNormalized": false
       }
     ],
     "scans": [
@@ -35613,6 +35863,37 @@
         "formatFallback": "***x***",
         "normalize": null,
         "normalizeFallback": "***x***",
+        "isNormalized": false
+      },
+      {
+        "input": "WQXGA+",
+        "valid": true,
+        "isValid": true,
+        "format": "3200 x 1800",
+        "formatFallback": "3200 x 1800",
+        "normalize": "3200x1800",
+        "normalizeFallback": "3200x1800",
+        "isNormalized": false,
+        "toString": "3200 x 1800",
+        "toNormalizedString": "3200x1800",
+        "toStringSv": "3200 x 1800",
+        "properties": {
+          "Width": 3200,
+          "Height": 1800,
+          "Name": null,
+          "AspectRatio": "16:9",
+          "TotalPixels": "5760000",
+          "Value": "3200x1800"
+        }
+      },
+      {
+        "input": "QHD+",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "QHD+",
+        "normalize": null,
+        "normalizeFallback": "QHD+",
         "isNormalized": false
       }
     ],
@@ -44964,6 +45245,24 @@
           "Version": "11",
           "Value": "Windows 11"
         }
+      },
+      {
+        "input": "Windows 11 Home",
+        "valid": true,
+        "isValid": true,
+        "format": "Windows 11",
+        "formatFallback": "Windows 11",
+        "normalize": "Windows 11",
+        "normalizeFallback": "Windows 11",
+        "isNormalized": false,
+        "toString": "Windows 11",
+        "toNormalizedString": "Windows 11",
+        "toStringSv": "Windows 11",
+        "properties": {
+          "Name": "Windows",
+          "Version": "11",
+          "Value": "Windows 11"
+        }
       }
     ],
     "scans": []
@@ -46674,6 +46973,16 @@
         "name": "Build",
         "type": "Int32",
         "nullable": true
+      },
+      {
+        "name": "Codename",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Edition",
+        "type": "String",
+        "nullable": true
       }
     ],
     "statics": [
@@ -46743,7 +47052,9 @@
           "Major": 0,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46773,7 +47084,9 @@
           "Major": 10,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46793,7 +47106,9 @@
           "Major": 10,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46813,7 +47128,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46833,7 +47150,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46853,7 +47172,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46873,7 +47194,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46903,7 +47226,9 @@
           "Major": 10,
           "Minor": 15,
           "Patch": 7,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46923,7 +47248,9 @@
           "Major": 10,
           "Minor": 15,
           "Patch": 7,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46953,7 +47280,9 @@
           "Major": 22,
           "Minor": 4,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -46973,7 +47302,9 @@
           "Major": 22,
           "Minor": 4,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47003,7 +47334,9 @@
           "Major": 10,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47023,7 +47356,9 @@
           "Major": 10,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47043,7 +47378,9 @@
           "Major": 10,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47063,7 +47400,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47083,7 +47422,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47103,7 +47444,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47133,7 +47476,9 @@
           "Major": 17,
           "Minor": 4,
           "Patch": 1,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47153,7 +47498,9 @@
           "Major": 17,
           "Minor": 4,
           "Patch": 1,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47283,7 +47630,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47303,7 +47652,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47323,7 +47674,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47343,7 +47696,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47363,7 +47718,9 @@
           "Major": 11,
           "Minor": null,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47383,7 +47740,9 @@
           "Major": 10,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47403,7 +47762,9 @@
           "Major": 10,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47433,7 +47794,9 @@
           "Major": 14,
           "Minor": 5,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47463,7 +47826,9 @@
           "Major": 10,
           "Minor": 0,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47483,7 +47848,9 @@
           "Major": 10,
           "Minor": 0,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47513,7 +47880,9 @@
           "Major": 11,
           "Minor": 0,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47533,7 +47902,9 @@
           "Major": 11,
           "Minor": 0,
           "Patch": null,
-          "Build": null
+          "Build": null,
+          "Codename": null,
+          "Edition": null
         }
       },
       {
@@ -47544,6 +47915,304 @@
         "formatFallback": "11,0",
         "normalize": null,
         "normalizeFallback": "11,0",
+        "isNormalized": false
+      },
+      {
+        "input": "11 Home",
+        "valid": true,
+        "isValid": true,
+        "format": "11",
+        "formatFallback": "11",
+        "normalize": "11",
+        "normalizeFallback": "11",
+        "isNormalized": false,
+        "toString": "11",
+        "toNormalizedString": "11",
+        "toStringSv": "11",
+        "properties": {
+          "Value": "11",
+          "Major": 11,
+          "Minor": null,
+          "Patch": null,
+          "Build": null,
+          "Codename": null,
+          "Edition": "Home"
+        }
+      },
+      {
+        "input": "11 pro",
+        "valid": true,
+        "isValid": true,
+        "format": "11",
+        "formatFallback": "11",
+        "normalize": "11",
+        "normalizeFallback": "11",
+        "isNormalized": false,
+        "toString": "11",
+        "toNormalizedString": "11",
+        "toStringSv": "11",
+        "properties": {
+          "Value": "11",
+          "Major": 11,
+          "Minor": null,
+          "Patch": null,
+          "Build": null,
+          "Codename": null,
+          "Edition": "Pro"
+        }
+      },
+      {
+        "input": "10 Pro for Workstations",
+        "valid": true,
+        "isValid": true,
+        "format": "10",
+        "formatFallback": "10",
+        "normalize": "10",
+        "normalizeFallback": "10",
+        "isNormalized": false,
+        "toString": "10",
+        "toNormalizedString": "10",
+        "toStringSv": "10",
+        "properties": {
+          "Value": "10",
+          "Major": 10,
+          "Minor": null,
+          "Patch": null,
+          "Build": null,
+          "Codename": null,
+          "Edition": "Pro for Workstations"
+        }
+      },
+      {
+        "input": "Tahoe 26.3.1",
+        "valid": true,
+        "isValid": true,
+        "format": "26.3.1",
+        "formatFallback": "26.3.1",
+        "normalize": "26.3.1",
+        "normalizeFallback": "26.3.1",
+        "isNormalized": false,
+        "toString": "26.3.1",
+        "toNormalizedString": "26.3.1",
+        "toStringSv": "26.3.1",
+        "properties": {
+          "Value": "26.3.1",
+          "Major": 26,
+          "Minor": 3,
+          "Patch": 1,
+          "Build": null,
+          "Codename": "Tahoe",
+          "Edition": null
+        }
+      },
+      {
+        "input": "big sur 11.7",
+        "valid": true,
+        "isValid": true,
+        "format": "11.7",
+        "formatFallback": "11.7",
+        "normalize": "11.7",
+        "normalizeFallback": "11.7",
+        "isNormalized": false,
+        "toString": "11.7",
+        "toNormalizedString": "11.7",
+        "toStringSv": "11.7",
+        "properties": {
+          "Value": "11.7",
+          "Major": 11,
+          "Minor": 7,
+          "Patch": null,
+          "Build": null,
+          "Codename": "Big Sur",
+          "Edition": null
+        }
+      },
+      {
+        "input": "11 Deluxe",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "11 Deluxe",
+        "normalize": null,
+        "normalizeFallback": "11 Deluxe",
+        "isNormalized": false
+      },
+      {
+        "input": "Tahoe",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Tahoe",
+        "normalize": null,
+        "normalizeFallback": "Tahoe",
+        "isNormalized": false
+      },
+      {
+        "input": "Panther 10.3",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Panther 10.3",
+        "normalize": null,
+        "normalizeFallback": "Panther 10.3",
+        "isNormalized": false
+      },
+      {
+        "input": "BigSur 11.7",
+        "valid": true,
+        "isValid": true,
+        "format": "11.7",
+        "formatFallback": "11.7",
+        "normalize": "11.7",
+        "normalizeFallback": "11.7",
+        "isNormalized": false,
+        "toString": "11.7",
+        "toNormalizedString": "11.7",
+        "toStringSv": "11.7",
+        "properties": {
+          "Value": "11.7",
+          "Major": 11,
+          "Minor": 7,
+          "Patch": null,
+          "Build": null,
+          "Codename": "Big Sur",
+          "Edition": null
+        }
+      },
+      {
+        "input": "Catalina 10.15.7",
+        "valid": true,
+        "isValid": true,
+        "format": "10.15.7",
+        "formatFallback": "10.15.7",
+        "normalize": "10.15.7",
+        "normalizeFallback": "10.15.7",
+        "isNormalized": false,
+        "toString": "10.15.7",
+        "toNormalizedString": "10.15.7",
+        "toStringSv": "10.15.7",
+        "properties": {
+          "Value": "10.15.7",
+          "Major": 10,
+          "Minor": 15,
+          "Patch": 7,
+          "Build": null,
+          "Codename": "Catalina",
+          "Edition": null
+        }
+      },
+      {
+        "input": "10 Enterprise LTSC",
+        "valid": true,
+        "isValid": true,
+        "format": "10",
+        "formatFallback": "10",
+        "normalize": "10",
+        "normalizeFallback": "10",
+        "isNormalized": false,
+        "toString": "10",
+        "toNormalizedString": "10",
+        "toStringSv": "10",
+        "properties": {
+          "Value": "10",
+          "Major": 10,
+          "Minor": null,
+          "Patch": null,
+          "Build": null,
+          "Codename": null,
+          "Edition": "Enterprise LTSC"
+        }
+      },
+      {
+        "input": "11 IoT Enterprise",
+        "valid": true,
+        "isValid": true,
+        "format": "11",
+        "formatFallback": "11",
+        "normalize": "11",
+        "normalizeFallback": "11",
+        "isNormalized": false,
+        "toString": "11",
+        "toNormalizedString": "11",
+        "toStringSv": "11",
+        "properties": {
+          "Value": "11",
+          "Major": 11,
+          "Minor": null,
+          "Patch": null,
+          "Build": null,
+          "Codename": null,
+          "Edition": "IoT Enterprise"
+        }
+      },
+      {
+        "input": "Tahoe 10.3",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Tahoe 10.3",
+        "normalize": null,
+        "normalizeFallback": "Tahoe 10.3",
+        "isNormalized": false
+      },
+      {
+        "input": "Sonoma 15",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Sonoma 15",
+        "normalize": null,
+        "normalizeFallback": "Sonoma 15",
+        "isNormalized": false
+      },
+      {
+        "input": "Catalina 10.14",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Catalina 10.14",
+        "normalize": null,
+        "normalizeFallback": "Catalina 10.14",
+        "isNormalized": false
+      },
+      {
+        "input": "11 Home Deluxe",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "11 Home Deluxe",
+        "normalize": null,
+        "normalizeFallback": "11 Home Deluxe",
+        "isNormalized": false
+      },
+      {
+        "input": "10 Pro Home Enterprise",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "10 Pro Home Enterprise",
+        "normalize": null,
+        "normalizeFallback": "10 Pro Home Enterprise",
+        "isNormalized": false
+      },
+      {
+        "input": "MaKvericks 10.9",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "MaKvericks 10.9",
+        "normalize": null,
+        "normalizeFallback": "MaKvericks 10.9",
+        "isNormalized": false
+      },
+      {
+        "input": "ſonoma 14",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "ſonoma 14",
+        "normalize": null,
+        "normalizeFallback": "ſonoma 14",
         "isNormalized": false
       }
     ],

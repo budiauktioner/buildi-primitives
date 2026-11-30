@@ -15,7 +15,12 @@ interface SwedishVehicleTypeDef {
   readonly localizedName: string;
 }
 
-/** Swedish vehicle type classification (`fordonsslag`) as used by Transportstyrelsen. */
+/**
+ * Swedish vehicle type classification (`fordonsslag`) as used by Transportstyrelsen.
+ *
+ * Also accepts the vehicle register's long codes, e.g. `TR`, `MOPED`, `MRED`, `TGHJUL`,
+ * `TGSK`, `TGSNÖ` and `TGV`.
+ */
 export class SwedishVehicleType {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
     englishName: "Vehicle Type",
@@ -155,7 +160,21 @@ export class SwedishVehicleType {
     localizedName: "Lätt lastbil",
   });
 
-  /** All 17 values, in canonical order. */
+  static readonly Tractor = new SwedishVehicleType({
+    value: "TR",
+    code: "TR",
+    englishName: "Tractor",
+    localizedName: "Traktor",
+  });
+
+  static readonly PowerVehicle = new SwedishVehicleType({
+    value: "MRED",
+    code: "MRED",
+    englishName: "Power vehicle",
+    localizedName: "Motorredskap",
+  });
+
+  /** All 19 values, in canonical order. */
   static get all(): readonly SwedishVehicleType[] {
     return ALL;
   }
@@ -232,6 +251,8 @@ const ALL: readonly SwedishVehicleType[] = [
   SwedishVehicleType.PowerVehicleI,
   SwedishVehicleType.PowerVehicleII,
   SwedishVehicleType.LightTruck,
+  SwedishVehicleType.Tractor,
+  SwedishVehicleType.PowerVehicle,
 ];
 
 function fallback(
@@ -265,6 +286,8 @@ const ALIASES: readonly (readonly [SwedishVehicleType, readonly string[]])[] = [
   [
     SwedishVehicleType.MopedClassI,
     [
+      // Only class I mopeds are registered, so the register's bare MOPED code is class I.
+      "moped",
       "eu-moped klass i",
       "moped 1",
       "moped class i",
@@ -292,9 +315,15 @@ const ALIASES: readonly (readonly [SwedishVehicleType, readonly string[]])[] = [
   [SwedishVehicleType.SemiTrailer, ["pahangsvagn", "sa", "semi-trailer", "semitrailer"]],
   [SwedishVehicleType.Caravan, ["campingvagn", "caravan", "husvagn", "hv"]],
   [SwedishVehicleType.Motorhome, ["camper", "campingbil", "hb", "husbil", "motorhome"]],
-  [SwedishVehicleType.AllTerrainVehicle, ["all-terrain vehicle", "terrangvagn", "tk"]],
-  [SwedishVehicleType.Snowmobile, ["skoter", "snoskoter", "snowmobile", "terrangskoter", "tm"]],
-  [SwedishVehicleType.Atv, ["atv", "fyrhjuling", "quad", "quadbike", "terranghjuling", "th"]],
+  [SwedishVehicleType.AllTerrainVehicle, ["tgv", "all-terrain vehicle", "terrangvagn", "tk"]],
+  [
+    SwedishVehicleType.Snowmobile,
+    ["tgsno", "tgsk", "skoter", "snoskoter", "snowmobile", "terrangskoter", "tm"],
+  ],
+  [
+    SwedishVehicleType.Atv,
+    ["tghjul", "atv", "fyrhjuling", "quad", "quadbike", "terranghjuling", "th"],
+  ],
   [
     SwedishVehicleType.ATractor,
     ["a tractor", "a-tractor", "a-traktor", "at", "atraktor", "epa", "epa-traktor"],
@@ -314,6 +343,8 @@ const ALIASES: readonly (readonly [SwedishVehicleType, readonly string[]])[] = [
     ],
   ],
   [SwedishVehicleType.LightTruck, ["latt lastbil", "light truck", "ll", "skapbil"]],
+  [SwedishVehicleType.Tractor, ["tr", "tractor", "traktor"]],
+  [SwedishVehicleType.PowerVehicle, ["mred", "motorredskap", "power vehicle"]],
 ];
 
 const LOOKUP = new Map<string, SwedishVehicleType>();

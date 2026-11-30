@@ -14,7 +14,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "1 345",
@@ -29,7 +31,9 @@
         "normalized": "1345",
         "masked": "*** st",
         "natural": "1 345",
-        "properties": { "Value": "1345" }
+        "properties": {
+          "Value": "1345"
+        }
       },
       {
         "input": "1345",
@@ -44,7 +48,9 @@
         "normalized": "1345",
         "masked": "*** st",
         "natural": "1 345",
-        "properties": { "Value": "1345" }
+        "properties": {
+          "Value": "1345"
+        }
       },
       {
         "input": "5 st",
@@ -59,7 +65,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 st.",
@@ -74,7 +82,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 stk",
@@ -89,7 +99,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 stk.",
@@ -104,7 +116,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 stycken",
@@ -119,7 +133,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 stycke",
@@ -134,7 +150,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 pcs",
@@ -149,7 +167,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 pc",
@@ -164,7 +184,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 pieces",
@@ -179,7 +201,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 piece",
@@ -194,7 +218,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "5 ea",
@@ -209,7 +235,9 @@
         "normalized": "5",
         "masked": "*** st",
         "natural": "5",
-        "properties": { "Value": "5" }
+        "properties": {
+          "Value": "5"
+        }
       },
       {
         "input": "3 x",
@@ -224,7 +252,9 @@
         "normalized": "3",
         "masked": "*** st",
         "natural": "3",
-        "properties": { "Value": "3" }
+        "properties": {
+          "Value": "3"
+        }
       },
       {
         "input": "3X",
@@ -239,7 +269,9 @@
         "normalized": "3",
         "masked": "*** st",
         "natural": "3",
-        "properties": { "Value": "3" }
+        "properties": {
+          "Value": "3"
+        }
       },
       {
         "input": "1.345",
@@ -254,7 +286,9 @@
         "normalized": "1345",
         "masked": "*** st",
         "natural": "1 345",
-        "properties": { "Value": "1345" }
+        "properties": {
+          "Value": "1345"
+        }
       },
       {
         "input": "1,345",
@@ -269,7 +303,9 @@
         "normalized": "1345",
         "masked": "*** st",
         "natural": "1 345",
-        "properties": { "Value": "1345" }
+        "properties": {
+          "Value": "1345"
+        }
       },
       {
         "input": "1,5",
@@ -304,7 +340,9 @@
         "normalized": "0",
         "masked": "*** st",
         "natural": "0",
-        "properties": { "Value": "0" }
+        "properties": {
+          "Value": "0"
+        }
       },
       {
         "input": "1000000000",
@@ -319,7 +357,9 @@
         "normalized": "1000000000",
         "masked": "*** st",
         "natural": "1 000 000 000",
-        "properties": { "Value": "1000000000" }
+        "properties": {
+          "Value": "1000000000"
+        }
       },
       {
         "input": "1000000001",
@@ -384,7 +424,9 @@
         "normalized": "1234567",
         "masked": "*** st",
         "natural": "1 234 567",
-        "properties": { "Value": "1234567" }
+        "properties": {
+          "Value": "1234567"
+        }
       },
       {
         "input": "  42  ",
@@ -399,7 +441,9 @@
         "normalized": "42",
         "masked": "*** st",
         "natural": "42",
-        "properties": { "Value": "42" }
+        "properties": {
+          "Value": "42"
+        }
       },
       {
         "input": "1 000 000",
@@ -414,7 +458,9 @@
         "normalized": "1000000",
         "masked": "*** st",
         "natural": "1 000 000",
-        "properties": { "Value": "1000000" }
+        "properties": {
+          "Value": "1000000"
+        }
       },
       {
         "input": "12.34",
@@ -439,7 +485,9 @@
         "normalized": "1234567",
         "masked": "*** st",
         "natural": "1 234 567",
-        "properties": { "Value": "1234567" }
+        "properties": {
+          "Value": "1234567"
+        }
       },
       {
         "input": "5 kg",
@@ -448,6 +496,87 @@
         "formatFallback": "5 kg",
         "normalize": null,
         "normalizeFallback": "5 kg",
+        "isNormalized": false,
+        "isValid": false
+      },
+      {
+        "input": "1 st + förare",
+        "valid": true,
+        "format": "1 st",
+        "formatFallback": "1 st",
+        "normalize": "1",
+        "normalizeFallback": "1",
+        "isNormalized": false,
+        "isValid": true,
+        "toString": "1 st",
+        "normalized": "1",
+        "masked": "*** st",
+        "natural": "1",
+        "properties": {
+          "Value": "1"
+        }
+      },
+      {
+        "input": "4 st + förare",
+        "valid": true,
+        "format": "4 st",
+        "formatFallback": "4 st",
+        "normalize": "4",
+        "normalizeFallback": "4",
+        "isNormalized": false,
+        "isValid": true,
+        "toString": "4 st",
+        "normalized": "4",
+        "masked": "*** st",
+        "natural": "4",
+        "properties": {
+          "Value": "4"
+        }
+      },
+      {
+        "input": "2+förare",
+        "valid": true,
+        "format": "2 st",
+        "formatFallback": "2 st",
+        "normalize": "2",
+        "normalizeFallback": "2",
+        "isNormalized": false,
+        "isValid": true,
+        "toString": "2 st",
+        "normalized": "2",
+        "masked": "*** st",
+        "natural": "2",
+        "properties": {
+          "Value": "2"
+        }
+      },
+      {
+        "input": "flera",
+        "valid": false,
+        "format": null,
+        "formatFallback": "flera",
+        "normalize": null,
+        "normalizeFallback": "flera",
+        "isNormalized": false,
+        "isValid": false
+      },
+      {
+        "input": "1 st + passagerare",
+        "valid": false,
+        "format": null,
+        "formatFallback": "1 st + passagerare",
+        "normalize": null,
+        "normalizeFallback": "1 st + passagerare",
+        "isNormalized": false,
+        "isValid": false
+      },
+      {
+        "input": "+ förare",
+        "valid": false,
+        "format": null,
+        "formatFallback": "+ förare",
+        "normalize": null,
+        "normalizeFallback": "+ förare",
         "isNormalized": false,
         "isValid": false
       }
@@ -470,7 +599,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -485,7 +617,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -500,7 +635,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -515,7 +653,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -530,7 +671,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -545,7 +689,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -560,7 +707,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -575,7 +725,10 @@
         "toString": "85%",
         "normalized": "0.85",
         "masked": "***%",
-        "properties": { "Value": "0.85", "Percent": "85.00" },
+        "properties": {
+          "Value": "0.85",
+          "Percent": "85.00"
+        },
         "format1": "85%"
       },
       {
@@ -590,7 +743,10 @@
         "toString": "100%",
         "normalized": "1",
         "masked": "***%",
-        "properties": { "Value": "1", "Percent": "100" },
+        "properties": {
+          "Value": "1",
+          "Percent": "100"
+        },
         "format1": "100%"
       },
       {
@@ -625,7 +781,10 @@
         "toString": "100%",
         "normalized": "1",
         "masked": "***%",
-        "properties": { "Value": "1", "Percent": "100" },
+        "properties": {
+          "Value": "1",
+          "Percent": "100"
+        },
         "format1": "100%"
       },
       {
@@ -640,7 +799,10 @@
         "toString": "1.5%",
         "normalized": "0.015",
         "masked": "***%",
-        "properties": { "Value": "0.015", "Percent": "1.500" },
+        "properties": {
+          "Value": "0.015",
+          "Percent": "1.500"
+        },
         "format1": "1.5%"
       },
       {
@@ -655,7 +817,10 @@
         "toString": "100%",
         "normalized": "1",
         "masked": "***%",
-        "properties": { "Value": "1", "Percent": "100" },
+        "properties": {
+          "Value": "1",
+          "Percent": "100"
+        },
         "format1": "100%"
       },
       {
@@ -680,7 +845,10 @@
         "toString": "0%",
         "normalized": "0",
         "masked": "***%",
-        "properties": { "Value": "0", "Percent": "0" },
+        "properties": {
+          "Value": "0",
+          "Percent": "0"
+        },
         "format1": "0%"
       },
       {
@@ -695,7 +863,10 @@
         "toString": "0%",
         "normalized": "0",
         "masked": "***%",
-        "properties": { "Value": "0", "Percent": "0" },
+        "properties": {
+          "Value": "0",
+          "Percent": "0"
+        },
         "format1": "0%"
       },
       {
@@ -740,7 +911,10 @@
         "toString": "50.5%",
         "normalized": "0.505",
         "masked": "***%",
-        "properties": { "Value": "0.505", "Percent": "50.500" },
+        "properties": {
+          "Value": "0.505",
+          "Percent": "50.500"
+        },
         "format1": "50.5%"
       },
       {
@@ -755,7 +929,10 @@
         "toString": "12.5%",
         "normalized": "0.125",
         "masked": "***%",
-        "properties": { "Value": "0.125", "Percent": "12.500" },
+        "properties": {
+          "Value": "0.125",
+          "Percent": "12.500"
+        },
         "format1": "12.5%"
       },
       {
@@ -770,7 +947,10 @@
         "toString": "30%",
         "normalized": "0.3",
         "masked": "***%",
-        "properties": { "Value": "0.3", "Percent": "30.0" },
+        "properties": {
+          "Value": "0.3",
+          "Percent": "30.0"
+        },
         "format1": "30%"
       },
       {
@@ -785,7 +965,10 @@
         "toString": "75%",
         "normalized": "0.75",
         "masked": "***%",
-        "properties": { "Value": "0.75", "Percent": "75.00" },
+        "properties": {
+          "Value": "0.75",
+          "Percent": "75.00"
+        },
         "format1": "75%"
       },
       {
@@ -800,7 +983,10 @@
         "toString": "100%",
         "normalized": "1",
         "masked": "***%",
-        "properties": { "Value": "1.0", "Percent": "100.0" },
+        "properties": {
+          "Value": "1.0",
+          "Percent": "100.0"
+        },
         "format1": "100%"
       },
       {
@@ -815,7 +1001,10 @@
         "toString": "0.1%",
         "normalized": "0.001",
         "masked": "***%",
-        "properties": { "Value": "0.001", "Percent": "0.100" },
+        "properties": {
+          "Value": "0.001",
+          "Percent": "0.100"
+        },
         "format1": "0.1%"
       },
       {
@@ -830,7 +1019,10 @@
         "toString": "99.99%",
         "normalized": "0.9999",
         "masked": "***%",
-        "properties": { "Value": "0.9999", "Percent": "99.9900" },
+        "properties": {
+          "Value": "0.9999",
+          "Percent": "99.9900"
+        },
         "format1": "100%"
       }
     ],
@@ -872,7 +1064,10 @@
           }
         ]
       },
-      { "text": "Inga tal alls.", "candidates": [] }
+      {
+        "text": "Inga tal alls.",
+        "candidates": []
+      }
     ],
     "hasScan": true,
     "properties": ["Value", "Percent"]
@@ -891,7 +1086,11 @@
         "toString": "85 dB",
         "normalized": "85 dB",
         "masked": "*** dB",
-        "properties": { "Value": "85 dB", "Decibels": "85", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "85 dB",
+          "Decibels": "85",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "69 dB(A)",
@@ -905,7 +1104,11 @@
         "toString": "69 dB(A)",
         "normalized": "69 dB(A)",
         "masked": "*** dB(A)",
-        "properties": { "Value": "69 dB(A)", "Decibels": "69", "Weighting": "A" }
+        "properties": {
+          "Value": "69 dB(A)",
+          "Decibels": "69",
+          "Weighting": "A"
+        }
       },
       {
         "input": "69dBA",
@@ -919,7 +1122,11 @@
         "toString": "69 dB(A)",
         "normalized": "69 dB(A)",
         "masked": "*** dB(A)",
-        "properties": { "Value": "69 dB(A)", "Decibels": "69", "Weighting": "A" }
+        "properties": {
+          "Value": "69 dB(A)",
+          "Decibels": "69",
+          "Weighting": "A"
+        }
       },
       {
         "input": "69 dB A",
@@ -933,7 +1140,11 @@
         "toString": "69 dB(A)",
         "normalized": "69 dB(A)",
         "masked": "*** dB(A)",
-        "properties": { "Value": "69 dB(A)", "Decibels": "69", "Weighting": "A" }
+        "properties": {
+          "Value": "69 dB(A)",
+          "Decibels": "69",
+          "Weighting": "A"
+        }
       },
       {
         "input": "-3 dB",
@@ -947,7 +1158,11 @@
         "toString": "-3 dB",
         "normalized": "-3 dB",
         "masked": "*** dB",
-        "properties": { "Value": "-3 dB", "Decibels": "-3", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "-3 dB",
+          "Decibels": "-3",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "85",
@@ -961,7 +1176,11 @@
         "toString": "85 dB",
         "normalized": "85 dB",
         "masked": "*** dB",
-        "properties": { "Value": "85 dB", "Decibels": "85", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "85 dB",
+          "Decibels": "85",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "85 dBZ",
@@ -975,7 +1194,11 @@
         "toString": "85 dB(Z)",
         "normalized": "85 dB(Z)",
         "masked": "*** dB(Z)",
-        "properties": { "Value": "85 dB(Z)", "Decibels": "85", "Weighting": "Z" }
+        "properties": {
+          "Value": "85 dB(Z)",
+          "Decibels": "85",
+          "Weighting": "Z"
+        }
       },
       {
         "input": "70 dB(c)",
@@ -989,7 +1212,11 @@
         "toString": "70 dB(C)",
         "normalized": "70 dB(C)",
         "masked": "*** dB(C)",
-        "properties": { "Value": "70 dB(C)", "Decibels": "70", "Weighting": "C" }
+        "properties": {
+          "Value": "70 dB(C)",
+          "Decibels": "70",
+          "Weighting": "C"
+        }
       },
       {
         "input": "70 dB( a )",
@@ -1003,7 +1230,11 @@
         "toString": "70 dB(A)",
         "normalized": "70 dB(A)",
         "masked": "*** dB(A)",
-        "properties": { "Value": "70 dB(A)", "Decibels": "70", "Weighting": "A" }
+        "properties": {
+          "Value": "70 dB(A)",
+          "Decibels": "70",
+          "Weighting": "A"
+        }
       },
       {
         "input": "",
@@ -1047,7 +1278,11 @@
         "toString": "1234 dB",
         "normalized": "1234 dB",
         "masked": "*** dB",
-        "properties": { "Value": "1234 dB", "Decibels": "1234", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "1234 dB",
+          "Decibels": "1234",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "0 dB",
@@ -1061,7 +1296,11 @@
         "toString": "0 dB",
         "normalized": "0 dB",
         "masked": "*** dB",
-        "properties": { "Value": "0 dB", "Decibels": "0", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "0 dB",
+          "Decibels": "0",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "  55,5 dB(B)  ",
@@ -1075,7 +1314,11 @@
         "toString": "55.5 dB(B)",
         "normalized": "55.5 dB(B)",
         "masked": "*** dB(B)",
-        "properties": { "Value": "55.5 dB(B)", "Decibels": "55.5", "Weighting": "B" }
+        "properties": {
+          "Value": "55.5 dB(B)",
+          "Decibels": "55.5",
+          "Weighting": "B"
+        }
       },
       {
         "input": "40dB",
@@ -1089,7 +1332,11 @@
         "toString": "40 dB",
         "normalized": "40 dB",
         "masked": "*** dB",
-        "properties": { "Value": "40 dB", "Decibels": "40", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "40 dB",
+          "Decibels": "40",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "40 db",
@@ -1103,7 +1350,11 @@
         "toString": "40 dB",
         "normalized": "40 dB",
         "masked": "*** dB",
-        "properties": { "Value": "40 dB", "Decibels": "40", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "40 dB",
+          "Decibels": "40",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "40 DB",
@@ -1117,7 +1368,11 @@
         "toString": "40 dB",
         "normalized": "40 dB",
         "masked": "*** dB",
-        "properties": { "Value": "40 dB", "Decibels": "40", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "40 dB",
+          "Decibels": "40",
+          "Weighting": "Unweighted"
+        }
       },
       {
         "input": "12 dB(X)",
@@ -1141,7 +1396,11 @@
         "toString": "7 dB",
         "normalized": "7 dB",
         "masked": "*** dB",
-        "properties": { "Value": "7 dB", "Decibels": "7", "Weighting": "Unweighted" }
+        "properties": {
+          "Value": "7 dB",
+          "Decibels": "7",
+          "Weighting": "Unweighted"
+        }
       }
     ],
     "scans": [
@@ -1182,7 +1441,10 @@
           }
         ]
       },
-      { "text": "Tyst.", "candidates": [] }
+      {
+        "text": "Tyst.",
+        "candidates": []
+      }
     ],
     "hasScan": true,
     "properties": ["Value", "Decibels", "Weighting"]
@@ -1201,7 +1463,9 @@
         "toString": "2024",
         "normalized": "2024",
         "masked": "****",
-        "properties": { "Value": "2024" }
+        "properties": {
+          "Value": "2024"
+        }
       },
       {
         "input": "  2024  ",
@@ -1215,7 +1479,9 @@
         "toString": "2024",
         "normalized": "2024",
         "masked": "****",
-        "properties": { "Value": "2024" }
+        "properties": {
+          "Value": "2024"
+        }
       },
       {
         "input": "999",
@@ -1289,7 +1555,9 @@
         "toString": "1000",
         "normalized": "1000",
         "masked": "****",
-        "properties": { "Value": "1000" }
+        "properties": {
+          "Value": "1000"
+        }
       },
       {
         "input": "9999",
@@ -1303,7 +1571,9 @@
         "toString": "9999",
         "normalized": "9999",
         "masked": "****",
-        "properties": { "Value": "9999" }
+        "properties": {
+          "Value": "9999"
+        }
       },
       {
         "input": "1999",
@@ -1317,7 +1587,9 @@
         "toString": "1999",
         "normalized": "1999",
         "masked": "****",
-        "properties": { "Value": "1999" }
+        "properties": {
+          "Value": "1999"
+        }
       },
       {
         "input": "2024a",
@@ -1368,7 +1640,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1384,7 +1659,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1400,7 +1678,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1416,7 +1697,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1432,7 +1716,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1448,7 +1735,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1464,7 +1754,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1500,7 +1793,10 @@
         "toString": "2026-02",
         "normalized": "2026-02",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "2" },
+        "properties": {
+          "Year": "2026",
+          "Month": "2"
+        },
         "firstDay": "2026-02-01",
         "lastDay": "2026-02-28"
       },
@@ -1516,7 +1812,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1532,7 +1831,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1548,7 +1850,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1564,7 +1869,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1580,7 +1888,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1596,7 +1907,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1612,7 +1926,10 @@
         "toString": "2026-07",
         "normalized": "2026-07",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "7" },
+        "properties": {
+          "Year": "2026",
+          "Month": "7"
+        },
         "firstDay": "2026-07-01",
         "lastDay": "2026-07-31"
       },
@@ -1678,7 +1995,10 @@
         "toString": "2026-09",
         "normalized": "2026-09",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "9" },
+        "properties": {
+          "Year": "2026",
+          "Month": "9"
+        },
         "firstDay": "2026-09-01",
         "lastDay": "2026-09-30"
       },
@@ -1694,7 +2014,10 @@
         "toString": "2026-09",
         "normalized": "2026-09",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "9" },
+        "properties": {
+          "Year": "2026",
+          "Month": "9"
+        },
         "firstDay": "2026-09-01",
         "lastDay": "2026-09-30"
       },
@@ -1710,7 +2033,10 @@
         "toString": "2026-10",
         "normalized": "2026-10",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "10" },
+        "properties": {
+          "Year": "2026",
+          "Month": "10"
+        },
         "firstDay": "2026-10-01",
         "lastDay": "2026-10-31"
       },
@@ -1726,7 +2052,10 @@
         "toString": "2026-10",
         "normalized": "2026-10",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "10" },
+        "properties": {
+          "Year": "2026",
+          "Month": "10"
+        },
         "firstDay": "2026-10-01",
         "lastDay": "2026-10-31"
       },
@@ -1742,7 +2071,10 @@
         "toString": "2026-05",
         "normalized": "2026-05",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "5" },
+        "properties": {
+          "Year": "2026",
+          "Month": "5"
+        },
         "firstDay": "2026-05-01",
         "lastDay": "2026-05-31"
       },
@@ -1758,7 +2090,10 @@
         "toString": "2026-05",
         "normalized": "2026-05",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "5" },
+        "properties": {
+          "Year": "2026",
+          "Month": "5"
+        },
         "firstDay": "2026-05-01",
         "lastDay": "2026-05-31"
       },
@@ -1774,7 +2109,10 @@
         "toString": "2026-01",
         "normalized": "2026-01",
         "masked": "****-**",
-        "properties": { "Year": "2026", "Month": "1" },
+        "properties": {
+          "Year": "2026",
+          "Month": "1"
+        },
         "firstDay": "2026-01-01",
         "lastDay": "2026-01-31"
       },

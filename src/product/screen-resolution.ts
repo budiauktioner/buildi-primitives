@@ -31,6 +31,7 @@ const PIXELS_BY_NAME: readonly (readonly [string, number, number])[] = [
   ["8K", 7680, 4320],
   ["4320p", 7680, 4320],
   ["WQXGA", 2560, 1600],
+  ["WQXGA+", 3200, 1800],
   ["UWQHD", 3440, 1440],
 ];
 

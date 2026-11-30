@@ -217,6 +217,13 @@ describe.each(typeNames)("%s against .NET vectors", (typeName) => {
     }
   });
 
+  it("resolves every .NET lookup key to the same member", () => {
+    const statics = type as unknown as Record<string, unknown>;
+    for (const [key, member] of meta.lookup) {
+      expect(type.tryParse(key), key).toBe(statics[member]);
+    }
+  });
+
   it("treats null and undefined as invalid", () => {
     expect(type.tryParse(null)).toBeNull();
     expect(type.tryParse(undefined)).toBeNull();

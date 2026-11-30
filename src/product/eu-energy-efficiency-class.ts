@@ -11,6 +11,9 @@ export interface EuEnergyEfficiencyClassFormatOptions {
 /**
  * EU energy efficiency class (`energimärkning`) for appliance labels, covering both the
  * pre-2021 `A+++` scale and the rescaled A–G (2021) scale.
+ *
+ * A bare label is read on the pre-2021 scale. An `OLD:` or `NEW:` prefix, as used in
+ * catalogue exports (e.g. `OLD:A+`, `NEW:B`), selects the scale explicitly.
  */
 export class EuEnergyEfficiencyClass {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -67,14 +70,25 @@ export class EuEnergyEfficiencyClass {
     return this.label;
   }
 
-  /** Resolves a label. Parsing always yields a value on the pre-2021 scale. */
+  /**
+   * Resolves a label. A bare label is read on the pre-2021 scale; a `NEW:` prefix selects the
+   * rescaled 2021 scale.
+   */
   static tryParse(input: string | null | undefined): EuEnergyEfficiencyClass | null {
     if (input == null) return null;
 
-    const trimmed = sanitizeInput(input).trim();
-    if (trimmed.length < 1 || trimmed.length > 4) return null;
+    let label = sanitizeInput(input).trim();
+    let newScale = false;
+    const prefixed = SCALE_PREFIX_PATTERN.exec(label);
+    if (prefixed) {
+      newScale = prefixed.groups!.scale!.toLowerCase() === "new";
+      label = prefixed.groups!.label!.trim();
+    }
+    if (label.length < 1 || label.length > 4) return null;
 
-    return BY_LABEL.get(trimmed.toUpperCase()) ?? null;
+    const upper = label.toUpperCase();
+    if (newScale) return NEW_BY_LABEL.get(upper) ?? null;
+    return BY_LABEL.get(upper) ?? null;
   }
 
   static parse(input: string): EuEnergyEfficiencyClass {
@@ -97,13 +111,16 @@ export class EuEnergyEfficiencyClass {
     return fallback(input, options);
   }
 
-  /** Returns the canonical label, e.g. `A+++` or `B`. */
+  /**
+   * Returns the canonical label, e.g. `A+++` or `B` on the pre-2021 scale and `NEW:B` on the
+   * rescaled 2021 scale, so the scale survives a round-trip.
+   */
   static normalize(
     input: string | null | undefined,
     options?: EuEnergyEfficiencyClassFormatOptions,
   ): string | null {
     const r = EuEnergyEfficiencyClass.tryParse(input);
-    if (r !== null) return r.label;
+    if (r !== null) return r.toNormalizedString();
     return fallback(input, options);
   }
 
@@ -111,22 +128,24 @@ export class EuEnergyEfficiencyClass {
     return input != null && EuEnergyEfficiencyClass.normalize(input) === input;
   }
 
+  /** Returns the canonical label, e.g. `A+++`, or `NEW:B` for the rescaled 2021 scale. */
   toNormalizedString(): string {
-    return this.label;
+    return this.scale === EnergyScale.New ? `NEW:${this.label}` : this.label;
   }
 
+  /** Returns the label as printed, e.g. `B`. */
   toString(): string {
     return this.label;
   }
 
-  /** Ranks compare across scales, so old `A` and new `D` are treated as equivalent. */
   equals(other: EuEnergyEfficiencyClass | null | undefined): boolean {
-    return other != null && this.numericRank === other.numericRank;
+    return other != null && this.scale === other.scale && this.numericRank === other.numericRank;
   }
 
+  /** Orders by scale (pre-2021 before rescaled), then by rank where lower is better. */
   compareTo(other: EuEnergyEfficiencyClass | null | undefined): number {
     if (other == null) return 1;
-    return this.numericRank < other.numericRank ? -1 : this.numericRank > other.numericRank ? 1 : 0;
+    return compare(this.scale, other.scale) || compare(this.numericRank, other.numericRank);
   }
 }
 
@@ -144,6 +163,16 @@ const ALL: readonly EuEnergyEfficiencyClass[] = [
 ];
 
 const BY_LABEL = new Map<string, EuEnergyEfficiencyClass>(ALL.map((c) => [c.label, c]));
+const NEW_BY_LABEL = new Map<string, EuEnergyEfficiencyClass>([
+  ["A", EuEnergyEfficiencyClass.NewA],
+  ["B", EuEnergyEfficiencyClass.NewB],
+  ["C", EuEnergyEfficiencyClass.NewC],
+  ["D", EuEnergyEfficiencyClass.NewD],
+  ["E", EuEnergyEfficiencyClass.NewE],
+  ["F", EuEnergyEfficiencyClass.NewF],
+  ["G", EuEnergyEfficiencyClass.NewG],
+]);
+const SCALE_PREFIX_PATTERN = /^(?<scale>old|new)\s*[:-]?\s*(?<label>.+)$/i;
 
 function fallback(
   input: string | null | undefined,
@@ -152,4 +181,8 @@ function fallback(
   if (!options?.fallbackToTrimmedInputWhenInvalid || input == null) return null;
   const trimmed = input.trim();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+function compare(a: number, b: number): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }

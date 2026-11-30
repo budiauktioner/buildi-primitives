@@ -22,6 +22,10 @@ export {
   type SwedishEcoVehicleClassificationFormatOptions,
 } from "./swedish-eco-vehicle-classification.js";
 export {
+  SwedishEnvironmentalClass,
+  type SwedishEnvironmentalClassFormatOptions,
+} from "./swedish-environmental-class.js";
+export {
   SwedishVehicleStatus,
   type SwedishVehicleStatusFormatOptions,
 } from "./swedish-vehicle-status.js";
@@ -56,6 +60,7 @@ export {
 export { BoltPattern, maskBoltPattern, type BoltPatternFormatOptions } from "./bolt-pattern.js";
 export {
   EuTypeApprovalNumber,
+  TypeApprovalScheme,
   maskEuTypeApprovalNumber,
   type EuTypeApprovalNumberFormatOptions,
 } from "./eu-type-approval-number.js";
@@ -68,6 +73,7 @@ export {
 export {
   TireDimension,
   maskTireDimension,
+  TireSizeNotation,
   type TireDimensionFormatOptions,
 } from "./tire-dimension.js";
 export {
@@ -97,6 +103,7 @@ export {
   maskFuelConsumptionNorm,
   maskSuspensionType,
   maskSwedishEcoVehicleClassification,
+  maskSwedishEnvironmentalClass,
   maskTireType,
   maskTrackType,
 } from "./vehicle-masking.js";

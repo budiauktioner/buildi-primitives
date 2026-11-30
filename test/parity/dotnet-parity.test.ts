@@ -59,6 +59,7 @@ import type {
   SuspensionTypeFormatOptions,
   SwedishDrivingLicenseCategoryFormatOptions,
   SwedishEcoVehicleClassificationFormatOptions,
+  SwedishEnvironmentalClassFormatOptions,
   SwedishVehicleRegistrationNumberFormatOptions,
   SwedishVehicleStatusFormatOptions,
   SwedishVehicleTypeFormatOptions,
@@ -145,6 +146,7 @@ type VehicleFormatOptions =
   | SuspensionTypeFormatOptions
   | SwedishDrivingLicenseCategoryFormatOptions
   | SwedishEcoVehicleClassificationFormatOptions
+  | SwedishEnvironmentalClassFormatOptions
   | SwedishVehicleRegistrationNumberFormatOptions
   | SwedishVehicleStatusFormatOptions
   | SwedishVehicleTypeFormatOptions

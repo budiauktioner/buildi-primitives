@@ -65,6 +65,7 @@ import { FuelConsumption } from "./vehicle/fuel-consumption.js";
 import { OperatingHours } from "./vehicle/operating-hours.js";
 import { SwedishDrivingLicenseCategory } from "./vehicle/swedish-driving-license-category.js";
 import { SwedishEcoVehicleClassification } from "./vehicle/swedish-eco-vehicle-classification.js";
+import { SwedishEnvironmentalClass } from "./vehicle/swedish-environmental-class.js";
 import { SwedishVehicleRegistrationNumber } from "./vehicle/swedish-vehicle-registration-number.js";
 import { TireDimension } from "./vehicle/tire-dimension.js";
 import { VehicleIdentificationNumber } from "./vehicle/vehicle-identification-number.js";
@@ -252,6 +253,7 @@ export function registerDefaultTextScanners(): void {
     ["OperatingHours", OperatingHours],
     ["SwedishDrivingLicenseCategory", SwedishDrivingLicenseCategory],
     ["SwedishEcoVehicleClassification", SwedishEcoVehicleClassification],
+    ["SwedishEnvironmentalClass", SwedishEnvironmentalClass],
     ["SwedishVehicleRegistrationNumber", SwedishVehicleRegistrationNumber],
     ["TireDimension", TireDimension],
     ["VehicleIdentificationNumber", VehicleIdentificationNumber],

@@ -7,10 +7,10 @@ exactly how much of that surface is implemented here.
 
 |                   |                            |
 | ----------------- | -------------------------- |
-| .NET baseline     | `Buildi.Primitives` 0.24.0 |
-| This package      | `0.5.0`                    |
+| .NET baseline     | `Buildi.Primitives` 0.25.0 |
+| This package      | `0.6.0`                    |
 | Namespaces ported | 13 of 13                   |
-| Types ported      | 201 of 201                 |
+| Types ported      | 202 of 202                 |
 
 Type counts follow the catalog in the .NET README — the value-object types a
 consumer works with directly, excluding extension-method containers and internal
@@ -145,7 +145,7 @@ from .NET. Consumer-facing accessors such as `length.meters` still return
 
 ## Porting `Vehicle`
 
-The namespace splits three ways. Sixteen types are closed sets of named members
+The namespace splits three ways. Seventeen types are closed sets of named members
 (`FuelType`, `BodyType`, `EuroEmissionClass` and so on), seven wrap a
 `Measurement` quantity or an exact decimal (`EngineDisplacement` over `Volume`,
 `EnginePower` over `Power`, `OdometerReading` over `Length`, plus
@@ -174,6 +174,14 @@ Three details do not follow the .NET source line for line:
   `findCandidatesInText`, but the .NET `TextScanner` does not run it, and
   neither do we. Applications that want it can register it on their own
   `TextScanner`.
+- **No Unicode case folding where .NET has none.** With the `iu` flags,
+  JavaScript folds the long s (`ſ`) to `s` and the Kelvin sign to `k`; .NET's
+  culture-invariant `IgnoreCase` does not. Patterns that only need ASCII letters
+  (`WheelRimDimension`, `EuTypeApprovalNumber`, `OperatingSystemVersion`) use
+  `i` without `u`. Scan patterns that need `\p{L}` keep `u`, and rely on
+  `tryParse` to reject the folded match. They also spell whitespace as
+  `[\s\u0085]`, because .NET's `\s` includes U+0085 (next line) and
+  JavaScript's does not.
 
 ## Porting `Product`
 

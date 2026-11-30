@@ -68,6 +68,7 @@ import type { FuelConsumption } from "../vehicle/fuel-consumption.js";
 import type { OperatingHours } from "../vehicle/operating-hours.js";
 import type { SwedishDrivingLicenseCategory } from "../vehicle/swedish-driving-license-category.js";
 import type { SwedishEcoVehicleClassification } from "../vehicle/swedish-eco-vehicle-classification.js";
+import type { SwedishEnvironmentalClass } from "../vehicle/swedish-environmental-class.js";
 import type { SwedishVehicleRegistrationNumber } from "../vehicle/swedish-vehicle-registration-number.js";
 import type { TireDimension } from "../vehicle/tire-dimension.js";
 import type { VehicleIdentificationNumber } from "../vehicle/vehicle-identification-number.js";
@@ -301,6 +302,9 @@ export class TextScanResult {
   }
   get swedishEcoVehicleClassifications(): TextCandidate<SwedishEcoVehicleClassification>[] {
     return this.byTypeName<SwedishEcoVehicleClassification>("SwedishEcoVehicleClassification");
+  }
+  get swedishEnvironmentalClasses(): TextCandidate<SwedishEnvironmentalClass>[] {
+    return this.byTypeName<SwedishEnvironmentalClass>("SwedishEnvironmentalClass");
   }
   get drivingLicenseCategories(): TextCandidate<SwedishDrivingLicenseCategory>[] {
     return this.byTypeName<SwedishDrivingLicenseCategory>("SwedishDrivingLicenseCategory");

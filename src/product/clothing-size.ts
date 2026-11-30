@@ -2,6 +2,7 @@ import { sanitizeInput } from "../internal/input-sanitization.js";
 import type { PrimitiveTypeInfo } from "../primitive-type-info.js";
 import { AdultClothingSize } from "./adult-clothing-size.js";
 import { ChildClothingSize } from "./child-clothing-size.js";
+import { ClothingSizeSystem } from "./clothing-size-system.js";
 
 /** Options shared by the string-in, string-out helpers. */
 export interface ClothingSizeFormatOptions {
@@ -18,7 +19,9 @@ const CHILD_PREFIXES: readonly string[] = ["child", "barn"];
  * `child`/`barn` prefix.
  *
  * Letter sizes such as `M` and adult EU/US/UK ranges resolve as adult; child height in
- * centimetres such as `128` resolves as child when adult parsing does not apply.
+ * centimetres such as `128` resolves as child when adult parsing does not apply. A dual
+ * catalogue size that starts with a letter size, such as `XS/S` or `XS/34`, parses as its first
+ * size; child ranges such as `120/130` keep their own meaning.
  */
 export class ClothingSize {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -83,7 +86,9 @@ export class ClothingSize {
     if (adult !== null) return new ClothingSize(adult, null);
 
     const child = ChildClothingSize.tryParse(text);
-    return child === null ? null : new ClothingSize(null, child);
+    if (child !== null) return new ClothingSize(null, child);
+
+    return tryParseFirstOfDualSize(text);
   }
 
   static parse(input: string): ClothingSize {
@@ -111,7 +116,14 @@ export class ClothingSize {
     const childBody = stripPrefixes(text, CHILD_PREFIXES);
     if (childBody !== null) return ChildClothingSize.format(childBody, options);
 
-    return AdultClothingSize.format(text, options) ?? ChildClothingSize.format(text, options);
+    const formatted =
+      AdultClothingSize.format(text) ??
+      ChildClothingSize.format(text) ??
+      tryParseDualSizeInput(text)?.toString() ??
+      null;
+    if (formatted !== null) return formatted;
+
+    return options?.fallbackToTrimmedInputWhenInvalid === true ? text : null;
   }
 
   /** Returns the canonical EU form of the resolved kind, e.g. `EU 40` or `EU 128`. */
@@ -129,7 +141,11 @@ export class ClothingSize {
     const childBody = stripPrefixes(text, CHILD_PREFIXES);
     if (childBody !== null) return ChildClothingSize.normalize(childBody);
 
-    const normalized = AdultClothingSize.normalize(text) ?? ChildClothingSize.normalize(text);
+    const normalized =
+      AdultClothingSize.normalize(text) ??
+      ChildClothingSize.normalize(text) ??
+      tryParseDualSizeInput(text)?.toNormalizedString() ??
+      null;
     if (normalized !== null) return normalized;
 
     return options?.fallbackToTrimmedInputWhenInvalid === true ? text : null;
@@ -166,6 +182,23 @@ export class ClothingSize {
     if (this.adult !== null && other.adult !== null) return this.adult.compareTo(other.adult);
     return this.child !== null ? -1 : 1;
   }
+}
+
+/**
+ * Reads a dual catalogue size such as `XS/S` or `XS/34` as its first size when the first half is a
+ * letter size and the second half is valid. Numeric pairs such as jeans `32/34` are rejected.
+ */
+function tryParseFirstOfDualSize(text: string): ClothingSize | null {
+  const parts = text.split("/").map((part) => part.trim());
+  if (parts.length !== 2 || parts[0]!.length === 0 || parts[1]!.length === 0) return null;
+  const first = AdultClothingSize.tryParse(parts[0]);
+  if (first === null || first.system !== ClothingSizeSystem.Letter) return null;
+  if (ClothingSize.tryParse(parts[1]) === null) return null;
+  return ClothingSize.tryParse(parts[0]);
+}
+
+function tryParseDualSizeInput(text: string): ClothingSize | null {
+  return tryParseFirstOfDualSize(sanitizeInput(text).trim());
 }
 
 /**

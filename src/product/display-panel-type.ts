@@ -292,7 +292,7 @@ function normalizeLookupKey(value: string): string {
 }
 
 const ALIASES: readonly (readonly [DisplayPanelType, readonly string[]])[] = [
-  [DisplayPanelType.Lcd, ["flytandekristall", "lcd", "liquidcrystaldisplay"]],
+  [DisplayPanelType.Lcd, ["ledlcd", "led", "flytandekristall", "lcd", "liquidcrystaldisplay"]],
   [DisplayPanelType.Tn, ["tn", "tntwistednematic", "twistednematic"]],
   [DisplayPanelType.Ips, ["inplaneswitching", "ips", "ipsinplaneswitching"]],
   [DisplayPanelType.Va, ["mva", "pva", "va", "vaverticalalignment", "verticalalignment"]],

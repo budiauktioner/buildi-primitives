@@ -222,3 +222,74 @@ describe.each(ported)("%s against .NET vectors", (typeName) => {
     });
   }
 });
+
+describe("review fixes match .NET", () => {
+  const {
+    ClothingSize,
+    EuEnergyEfficiencyClass,
+    OperatingSystemVersion,
+    ElectricalPhase,
+    ScreenResolution,
+  } = product;
+
+  it.each([
+    ["XS/34", "XS", "EU 34"],
+    ["XS/S", "XS", "EU 34"],
+    ["M / L", "M", "EU 38"],
+  ])("formats dual size %j by its first size", (input, formatted, normalized) => {
+    expect(ClothingSize.format(input)).toBe(formatted);
+    expect(ClothingSize.normalize(input)).toBe(normalized);
+  });
+
+  it.each(["32/34", "34/32", "EU 34/S"])("rejects numeric dual size %j", (input) => {
+    expect(ClothingSize.isValid(input)).toBe(false);
+    expect(ClothingSize.format(input)).toBeNull();
+    expect(ClothingSize.normalize(input)).toBeNull();
+  });
+
+  it("formats valid child sizes even with fallback", () => {
+    expect(ClothingSize.format("128", { fallbackToTrimmedInputWhenInvalid: true })).toBe("EU 128");
+  });
+
+  it("keeps the energy label scale in equality, ordering and normalized form", () => {
+    const newA = EuEnergyEfficiencyClass.parse("NEW:A");
+    expect(newA.equals(EuEnergyEfficiencyClass.APlusPlusPlus)).toBe(false);
+    expect(newA.equals(EuEnergyEfficiencyClass.NewA)).toBe(true);
+    expect(EuEnergyEfficiencyClass.G.compareTo(newA)).toBe(-1);
+    expect(EuEnergyEfficiencyClass.normalize("new-b")).toBe("NEW:B");
+    expect(EuEnergyEfficiencyClass.format("NEW:B")).toBe("B");
+    expect(EuEnergyEfficiencyClass.isNormalized("NEW:B")).toBe(true);
+    expect(EuEnergyEfficiencyClass.parse(newA.toNormalizedString()).equals(newA)).toBe(true);
+  });
+
+  it.each([
+    ["BigSur 11.7", "Big Sur", null],
+    ["Catalina 10.15.7", "Catalina", null],
+    ["10 Enterprise LTSC", null, "Enterprise LTSC"],
+    ["11 IoT Enterprise", null, "IoT Enterprise"],
+  ])("parses OS version %j", (input, codename, edition) => {
+    const parsed = OperatingSystemVersion.parse(input);
+    expect(parsed.codename).toBe(codename);
+    expect(parsed.edition).toBe(edition);
+  });
+
+  it.each([
+    "Tahoe 10.3",
+    "Sonoma 15",
+    "Catalina 10.14",
+    "11 Home Deluxe",
+    "10 Pro Home Enterprise",
+    "\u212Aavericks 10.9",
+    "ſonoma 14",
+  ])("rejects OS version %j", (input) => {
+    expect(OperatingSystemVersion.isValid(input)).toBe(false);
+  });
+
+  it.each(["3N", "3+N", "3N~"])("reads %j as three-phase", (input) => {
+    expect(ElectricalPhase.tryParse(input)).toBe(ElectricalPhase.ThreePhase);
+  });
+
+  it("does not treat QHD+ as a resolution name", () => {
+    expect(ScreenResolution.isValid("QHD+")).toBe(false);
+  });
+});

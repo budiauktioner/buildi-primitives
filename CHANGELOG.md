@@ -4,7 +4,81 @@ All notable changes to the TypeScript port of `Buildi.Primitives` will be
 documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this package adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.5.0] - Unreleased
+## [0.6.0] - 2026-11-30
+
+Tracks `Buildi.Primitives` 0.25.0. Accepts the Swedish vehicle register and
+catalogue wording reported in
+[Buildi.Primitives issue #13](https://github.com/budiauktioner/Buildi.Primitives/issues/13).
+
+### Added
+
+- `SwedishEnvironmentalClass` (`miljöklass`), e.g. `2005`, `MK1`, `EEV` or
+  `Miljöklass 2005`, with `maskSwedishEnvironmentalClass`. It orders by register
+  order and is found in text when written with the `Miljöklass` label
+  (`findCandidatesInText`, registered on the default scanner, and
+  `TextScanResult.swedishEnvironmentalClasses`).
+- `TireSizeNotation` and `TireDimension.notation`, `widthInches` and
+  `overallDiameterInches`. `TireDimension` parses `155R13`, `185R14C`,
+  `12R22.5`, `11.00-28`, `8.5-14`, `25x8-12`, `31x10.50R15`, `130/60-13`,
+  `155/80Rx13` and `195/65 R15 (95)T`, plus agricultural radial sizes such as
+  `480/70R38` and `650/65R42`. Whole-inch widths need an `R` and a rim of at
+  least 15 inches (`12R22.5`), so `10D12` is rejected. Text scanning skips
+  hyphenated sizes, which look like times, prices and ranges in prose.
+- `WheelRimDimension.humpCode` and `offsetMm`. Parses `6Jx15H2`,
+  `6.5Jx16 ET51`, the register form `6.00J15 - 44`, `6.50J15` and swapped truck
+  sizes such as `11.75x22.5`. A ` - 44` offset needs a width-first size with a
+  flange letter, and a size such as `10x20` is not swapped into a 20-inch rim.
+- `TypeApprovalScheme` and `EuTypeApprovalNumber.scheme` and
+  `nationalVehicleCategory`. Parses small series (`e5*NKS*1234*00`), legacy EEC
+  (`E1-74/150-1234`) and Swedish national approvals (`VV-LB-1234-56`).
+- `BodyType`: twelve new members (`Caravan`, `Motorcycle`, `RecoveryVehicle`,
+  `Forwarder`, `WorkPlatform`, `TractorUnit`, `Flatbed`, `HookLift`,
+  `ContainerChassis`, `Tank`, `Closed`, `Other`) and register wording such as
+  `Stationsvagn kombivagn`, `Skåp - Kylaggregat` and `Täckt, Taklucka`.
+- `SwedishVehicleType`: `Tractor` (`TR`) and `PowerVehicle` (`MRED`), plus the
+  aliases `MOPED`, `TGHJUL`, `TGSK`, `TGSNÖ` and `TGV`.
+- `OperatingSystemVersion.codename` and `edition`, so `Tahoe 26.3.1`,
+  `BigSur 11.7`, `11 Pro` and `10 Enterprise LTSC` parse. The release name must
+  match the version (`Sonoma 15` is rejected). The normalized form stays the
+  bare version.
+
+### Changed
+
+- New aliases: `TransmissionType` (`/tillsats` forms), `DrivetrainType`
+  (`Flerhjulsdrift`), `SuspensionType` (`Blad/Luft`), `FuelType` (`LNG`),
+  `SwedishVehicleStatus` (`AVSTÄLD`), `EuroEmissionClass` (bare `1` to `7`),
+  `SwedishEcoVehicleClassification` (`2007`, `2013`), `Refrigerant` (`R404`),
+  `DisplayPanelType` (`LED`) and `ElectricalPhase` (`1N`, `3N`, `3+N`).
+- `EmissionRate` accepts zero, e.g. `0 g/km` for electric vehicles, but not `-0`.
+- `Count` accepts a trailing `+ förare`, so `1 st + förare` is 1.
+- `Color` and `ClothingSize` parse the first part of a combination such as
+  `Svart/Vit`, `Röd och vit` or `XS/34`. For `ClothingSize` the first part must
+  be a letter size, so jeans sizes such as `32/34` stay invalid; `format` and
+  `normalize` return the first size too.
+- `EuEnergyEfficiencyClass` accepts an `OLD:` or `NEW:` scale prefix, and keeps
+  the scale in `equals`, `compareTo` and the normalized form (`NEW:B`).
+- `Refrigerant` ignores a trailing charge in parentheses, e.g. `R134a (20g)`.
+- `ScreenResolution` recognizes `WQXGA+` (3200×1800) by name.
+- The default text scanner finds environmental classes, the new tire notations
+  and rim offsets, so the mask, redact and replace helpers cover more of the
+  same text. See [BREAKING_CHANGES.md](BREAKING_CHANGES.md).
+- `TireDimension.equals` compares the normalized size without the load suffix
+  and `C`, and `compareTo` starts with `notation`.
+- `TireDimension.widthMm` / `aspectRatio` and `EuTypeApprovalNumber.directive` /
+  `extension` are nullable, and the masks follow the new notations. See
+  [BREAKING_CHANGES.md](BREAKING_CHANGES.md).
+- Regexes that used Unicode case folding no longer match the long s (`ſ`) or
+  the Kelvin sign as `s` and `k` in `EuTypeApprovalNumber`,
+  `OperatingSystemVersion`, `WheelRimDimension` and `Count`, matching .NET.
+
+### Fixed
+
+- `ClothingSize.format` with `fallbackToTrimmedInputWhenInvalid` returned the raw
+  input for valid child sizes (`128` instead of `EU 128`).
+- `EuTypeApprovalNumber` accepted a long s (`ſ`) in the Swedish national
+  category, e.g. `VV-ſB-1234-56`.
+
+## [0.5.0] - 2026-11-11
 
 Tracks `Buildi.Primitives` 0.24.0.
 

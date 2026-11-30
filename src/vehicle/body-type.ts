@@ -18,7 +18,12 @@ interface BodyTypeDef {
 /**
  * A passenger or commercial vehicle body type (`karosstyp`), e.g. `Sedan`, `Hatchback`,
  * `Stationwagon`, `SUV`, `Pickup`, `Truck`, `LightTruck`, `Trailer`, `Motorhome`, `Tractor`,
- * `Dumper`, `Tipper`, `OffRoad`.
+ * `Dumper`, `Tipper`, `OffRoad`, `Flatbed`, `Caravan`.
+ *
+ * Accepts the Transportstyrelsen vehicle register wording (`Stationsvagn kombivagn`, `Öppet`,
+ * `Täckt`, `Husvagn`, `Rullflaksväxlare/Krokarm`, ...). A detail the register appends after
+ * ` - ` or `,` is ignored, so `Skåp - Kylaggregat` parses as `Van` and `Täckt, Taklucka` as
+ * `Closed`.
  */
 export class BodyType {
   static readonly typeInfo: PrimitiveTypeInfo = Object.freeze({
@@ -49,98 +54,98 @@ export class BodyType {
     value: "Sedan",
     englishName: "Sedan",
     localizedName: "Sedan",
-    rank: 16,
+    rank: 25,
   });
 
   static readonly Hatchback = new BodyType({
     value: "Hatchback",
     englishName: "Hatchback",
     localizedName: "Halvkombi",
-    rank: 5,
+    rank: 10,
   });
 
   static readonly Stationwagon = new BodyType({
     value: "Stationwagon",
     englishName: "Station wagon",
     localizedName: "Kombi",
-    rank: 17,
+    rank: 26,
   });
 
   static readonly Suv = new BodyType({
     value: "SUV",
     englishName: "SUV",
     localizedName: "Suvkombi",
-    rank: 15,
+    rank: 24,
   });
 
   static readonly Crossover = new BodyType({
     value: "Crossover",
     englishName: "Crossover",
     localizedName: "Crossover",
-    rank: 3,
+    rank: 6,
   });
 
   static readonly Coupe = new BodyType({
     value: "Coupe",
     englishName: "Coupé",
     localizedName: "Coupé",
-    rank: 2,
+    rank: 5,
   });
 
   static readonly Convertible = new BodyType({
     value: "Convertible",
     englishName: "Convertible",
     localizedName: "Cabriolet",
-    rank: 1,
+    rank: 4,
   });
 
   static readonly Roadster = new BodyType({
     value: "Roadster",
     englishName: "Roadster",
     localizedName: "Roadster",
-    rank: 14,
+    rank: 23,
   });
 
   static readonly Mpv = new BodyType({
     value: "MPV",
     englishName: "MPV",
     localizedName: "Familjebuss",
-    rank: 8,
+    rank: 14,
   });
 
   static readonly Minivan = new BodyType({
     value: "Minivan",
     englishName: "Minivan",
     localizedName: "Minivan",
-    rank: 10,
+    rank: 16,
   });
 
   static readonly Van = new BodyType({
     value: "Van",
     englishName: "Van",
     localizedName: "Skåpbil",
-    rank: 23,
+    rank: 34,
   });
 
   static readonly Pickup = new BodyType({
     value: "Pickup",
     englishName: "Pickup",
     localizedName: "Pickup",
-    rank: 13,
+    rank: 21,
   });
 
   static readonly Truck = new BodyType({
     value: "Truck",
     englishName: "Truck",
     localizedName: "Lastbil",
-    rank: 22,
+    rank: 33,
   });
 
   static readonly LightTruck = new BodyType({
     value: "Light truck",
     englishName: "Light truck",
     localizedName: "Lätt lastbil",
-    rank: 6,
+    rank: 12,
   });
 
   static readonly Bus = new BodyType({
@@ -154,66 +159,150 @@ export class BodyType {
     value: "Microcar",
     englishName: "Microcar",
     localizedName: "Mikrobil",
-    rank: 9,
+    rank: 15,
   });
 
   static readonly Limousine = new BodyType({
     value: "Limousine",
     englishName: "Limousine",
     localizedName: "Limousin",
-    rank: 7,
+    rank: 13,
   });
 
   static readonly Targa = new BodyType({
     value: "Targa",
     englishName: "Targa",
     localizedName: "Targa",
-    rank: 18,
+    rank: 28,
   });
 
   static readonly Trailer = new BodyType({
     value: "Trailer",
     englishName: "Trailer",
     localizedName: "Släp",
-    rank: 21,
+    rank: 32,
   });
 
   static readonly Motorhome = new BodyType({
     value: "Motorhome",
     englishName: "Motorhome",
     localizedName: "Husbil",
-    rank: 11,
+    rank: 18,
   });
 
   static readonly Tractor = new BodyType({
     value: "Tractor",
     englishName: "Tractor",
     localizedName: "Traktor",
-    rank: 20,
+    rank: 30,
   });
 
   static readonly Tipper = new BodyType({
     value: "Tipper",
     englishName: "Tipper",
     localizedName: "Tippbil",
-    rank: 19,
+    rank: 29,
   });
 
   static readonly Dumper = new BodyType({
     value: "Dumper",
     englishName: "Dumper",
     localizedName: "Dumper",
-    rank: 4,
+    rank: 7,
   });
 
   static readonly OffRoad = new BodyType({
     value: "Off-road",
     englishName: "Off-road vehicle",
     localizedName: "Terrängbil",
-    rank: 12,
+    rank: 19,
   });
 
-  /** All 24 values, in canonical order. */
+  static readonly Caravan = new BodyType({
+    value: "Caravan",
+    englishName: "Caravan",
+    localizedName: "Husvagn",
+    rank: 1,
+  });
+
+  static readonly Motorcycle = new BodyType({
+    value: "Motorcycle",
+    englishName: "Motorcycle",
+    localizedName: "Motorcykel",
+    rank: 17,
+  });
+
+  static readonly RecoveryVehicle = new BodyType({
+    value: "Recovery vehicle",
+    englishName: "Recovery vehicle",
+    localizedName: "Bärgningsfordon",
+    rank: 22,
+  });
+
+  static readonly Forwarder = new BodyType({
+    value: "Forwarder",
+    englishName: "Forwarder",
+    localizedName: "Skotare",
+    rank: 9,
+  });
+
+  static readonly WorkPlatform = new BodyType({
+    value: "Work platform",
+    englishName: "Work platform",
+    localizedName: "Arbetsplattform",
+    rank: 35,
+  });
+
+  static readonly TractorUnit = new BodyType({
+    value: "Tractor unit",
+    englishName: "Tractor unit",
+    localizedName: "Dragbil",
+    rank: 31,
+  });
+
+  static readonly Flatbed = new BodyType({
+    value: "Flatbed",
+    englishName: "Flatbed",
+    localizedName: "Flak",
+    rank: 8,
+  });
+
+  static readonly HookLift = new BodyType({
+    value: "Hook lift",
+    englishName: "Hook lift",
+    localizedName: "Lastväxlare",
+    rank: 11,
+  });
+
+  static readonly ContainerChassis = new BodyType({
+    value: "Container chassis",
+    englishName: "Container chassis",
+    localizedName: "Containerchassi",
+    rank: 3,
+  });
+
+  static readonly Tank = new BodyType({
+    value: "Tank",
+    englishName: "Tank",
+    localizedName: "Tank",
+    rank: 27,
+  });
+
+  static readonly Closed = new BodyType({
+    value: "Closed",
+    englishName: "Closed body",
+    localizedName: "Täckt",
+    rank: 2,
+  });
+
+  static readonly Other = new BodyType({
+    value: "Other",
+    englishName: "Other",
+    localizedName: "Övrigt",
+    rank: 20,
+  });
+
+  /** All 36 values, in canonical order. */
   static get all(): readonly BodyType[] {
     return ALL;
   }
@@ -226,9 +315,12 @@ export class BodyType {
   /** Resolves a value from its canonical name, localized name, code or any known alias. */
   static tryParse(input: string | null | undefined): BodyType | null {
     if (input == null) return null;
-    const key = normalizeLookupKey(sanitizeInput(input).trim());
-    if (key.length === 0) return null;
-    return LOOKUP.get(key) ?? null;
+    const trimmed = sanitizeInput(input).trim();
+    if (trimmed.length === 0) return null;
+    const direct = find(trimmed);
+    if (direct !== null) return direct;
+    const detail = DETAIL_SUFFIX_PATTERN.exec(trimmed);
+    return detail ? find(detail.groups!.base!) : null;
   }
 
   static parse(input: string): BodyType {
@@ -316,6 +408,18 @@ const ALL: readonly BodyType[] = [
   BodyType.Tipper,
   BodyType.Dumper,
   BodyType.OffRoad,
+  BodyType.Caravan,
+  BodyType.Motorcycle,
+  BodyType.RecoveryVehicle,
+  BodyType.Forwarder,
+  BodyType.WorkPlatform,
+  BodyType.TractorUnit,
+  BodyType.Flatbed,
+  BodyType.HookLift,
+  BodyType.ContainerChassis,
+  BodyType.Tank,
+  BodyType.Closed,
+  BodyType.Other,
 ];
 
 function fallback(
@@ -328,6 +432,15 @@ function fallback(
 }
 
 const KEY_PATTERN = /[\s\-_/()]+/g;
+const DETAIL_SUFFIX_PATTERN = /^(?<base>[^,]+?)(?:\s+-\s+|\s*,)/u;
+const TRANSPORT_PREFIX_KEY = "fortransportav";
+
+function find(text: string): BodyType | null {
+  const key = normalizeLookupKey(text);
+  const found = LOOKUP.get(key);
+  if (found !== undefined) return found;
+  return key.startsWith(TRANSPORT_PREFIX_KEY) ? BodyType.Other : null;
+}
 
 function normalizeLookupKey(value: string): string {
   let folded = value.trim().toLowerCase();
@@ -343,26 +456,77 @@ function normalizeLookupKey(value: string): string {
 const ALIASES: readonly (readonly [BodyType, readonly string[]])[] = [
   [BodyType.Sedan, ["saloon", "sedan"]],
   [BodyType.Hatchback, ["3dorrars", "5dorrars", "halvkombi", "hatch", "hatchback"]],
-  [BodyType.Stationwagon, ["estate", "herrgardsvagn", "kombi", "stationwagon", "wagon"]],
+  [
+    BodyType.Stationwagon,
+    [
+      "kombivagn",
+      "stationsvagnkombivagn",
+      "stationsvagn",
+      "estate",
+      "herrgardsvagn",
+      "kombi",
+      "stationwagon",
+      "wagon",
+    ],
+  ],
   [BodyType.Suv, ["sportutilityvehicle", "stadsjeep", "suv", "suvkombi"]],
   [BodyType.Crossover, ["crossover", "crossoversuv", "cuv"]],
-  [BodyType.Coupe, ["2doorcoupe", "coupe"]],
-  [BodyType.Convertible, ["cabrio", "cabriolet", "convertible", "drophead", "softtop"]],
+  [BodyType.Coupe, ["kupe", "2doorcoupe", "coupe"]],
+  [
+    BodyType.Convertible,
+    ["oppen", "oppet", "cabrio", "cabriolet", "convertible", "drophead", "softtop"],
+  ],
   [BodyType.Roadster, ["roadster", "spider", "spyder"]],
-  [BodyType.Mpv, ["familjebuss", "mpv", "multipurposevehicle", "peoplecarrier"]],
+  [
+    BodyType.Mpv,
+    [
+      "fordonavsettforfleraandamal",
+      "fordonavsettforflerandamal",
+      "familjebuss",
+      "mpv",
+      "multipurposevehicle",
+      "peoplecarrier",
+    ],
+  ],
   [BodyType.Minivan, ["minivan", "mpvminivan"]],
-  [BodyType.Van, ["cargovan", "skapbil", "transportbil", "van"]],
+  [BodyType.Van, ["skap", "cargovan", "skapbil", "transportbil", "van"]],
   [BodyType.Pickup, ["flatbedpickup", "pickup", "pickupbil"]],
   [BodyType.Truck, ["heavytruck", "hgv", "lastbil", "lorry", "truck", "tunglastbil"]],
   [BodyType.LightTruck, ["lattlastbil", "lcv", "lightcommercialvehicle", "lighttruck", "n1"]],
-  [BodyType.Bus, ["bus", "buss", "coach", "minibus", "minibuss"]],
+  [BodyType.Bus, ["envaningslaggolvsbuss", "bus", "buss", "coach", "minibus", "minibuss"]],
   [BodyType.Microcar, ["microcar", "mikrobil", "mopedbil", "quadricycle"]],
   [BodyType.Limousine, ["limo", "limousin", "limousine", "stretch"]],
   [BodyType.Targa, ["targa", "targatop"]],
-  [BodyType.Trailer, ["pahangsvagn", "semitrailer", "slap", "slapkarra", "slapvagn", "trailer"]],
-  [BodyType.Motorhome, ["camper", "campervan", "husbil", "motorhome", "recreationalvehicle", "rv"]],
+  [
+    BodyType.Trailer,
+    [
+      "slapvagnmeddragstang",
+      "pahangsvagn",
+      "semitrailer",
+      "slap",
+      "slapkarra",
+      "slapvagn",
+      "trailer",
+    ],
+  ],
+  [
+    BodyType.Motorhome,
+    [
+      "bostadsinredning",
+      "campingbil",
+      "camper",
+      "campervan",
+      "husbil",
+      "motorhome",
+      "recreationalvehicle",
+      "rv",
+    ],
+  ],
   [BodyType.Tractor, ["farmtractor", "jordbrukstraktor", "lantbrukstraktor", "tractor", "traktor"]],
-  [BodyType.Tipper, ["dumptruck", "tippbil", "tipper", "tippertruck", "tipplastbil"]],
+  [
+    BodyType.Tipper,
+    ["bergsdumpertippbil", "dumptruck", "tippbil", "tipper", "tippertruck", "tipplastbil"],
+  ],
   [
     BodyType.Dumper,
     ["adt", "articulateddumper", "articulateddumptruck", "bergsdumper", "dumper", "ramstyrddumper"],
@@ -371,6 +535,31 @@ const ALIASES: readonly (readonly [BodyType, readonly string[]])[] = [
     BodyType.OffRoad,
     ["offroad", "offroader", "offroadvehicle", "orv", "terrangbil", "terrangfordon"],
   ],
+  [BodyType.Caravan, ["caravan", "husvagn"]],
+  [BodyType.Motorcycle, ["mc", "motorcycle", "motorcykel"]],
+  [BodyType.RecoveryVehicle, ["bargningsbil", "bargningsfordon", "recoveryvehicle", "towtruck"]],
+  [BodyType.Forwarder, ["forwarder", "skogsskotare", "skotare"]],
+  [BodyType.WorkPlatform, ["aerialworkplatform", "arbetsplattform", "skylift", "workplatform"]],
+  [BodyType.TractorUnit, ["dragbil", "dragfordonforpahangsvagn", "semitractor", "tractorunit"]],
+  [BodyType.Flatbed, ["flak", "flakbil", "flatbed"]],
+  [
+    BodyType.HookLift,
+    [
+      "hooklift",
+      "krokarm",
+      "lastvaxlare",
+      "rullflaksfasten",
+      "rullflaksvaxlare",
+      "rullflaksvaxlarekrokarm",
+    ],
+  ],
+  [
+    BodyType.ContainerChassis,
+    ["containerchassi", "containerchassis", "containerunderrede", "underredeforisocontainer"],
+  ],
+  [BodyType.Tank, ["tank", "tankbil"]],
+  [BodyType.Closed, ["closed", "closedbody", "tackt"]],
+  [BodyType.Other, ["other", "ovriga", "ovrigt"]],
 ];
 
 const LOOKUP = new Map<string, BodyType>();

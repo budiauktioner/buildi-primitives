@@ -7,10 +7,26 @@
       "sources": []
     },
     "properties": [
-      { "name": "Displacement", "type": "Volume", "nullable": true },
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "CubicCentimeters", "type": "Decimal", "nullable": false },
-      { "name": "Liters", "type": "Decimal", "nullable": false }
+      {
+        "name": "Displacement",
+        "type": "Volume",
+        "nullable": true
+      },
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "CubicCentimeters",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "Liters",
+        "type": "Decimal",
+        "nullable": false
+      }
     ],
     "statics": [
       "Create(Decimal value, VolumeUnit unit) -> EngineDisplacement",
@@ -869,11 +885,31 @@
       "sources": []
     },
     "properties": [
-      { "name": "PowerValue", "type": "Power", "nullable": true },
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Horsepower", "type": "Decimal", "nullable": false },
-      { "name": "Kilowatts", "type": "Decimal", "nullable": false },
-      { "name": "Watts", "type": "Decimal", "nullable": false }
+      {
+        "name": "PowerValue",
+        "type": "Power",
+        "nullable": true
+      },
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Horsepower",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "Kilowatts",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "Watts",
+        "type": "Decimal",
+        "nullable": false
+      }
     ],
     "statics": [
       "Create(Decimal value, PowerUnit unit) -> EnginePower",
@@ -2640,11 +2676,31 @@
       "sources": []
     },
     "properties": [
-      { "name": "Distance", "type": "Length", "nullable": true },
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Kilometers", "type": "Decimal", "nullable": false },
-      { "name": "Miles", "type": "Decimal", "nullable": false },
-      { "name": "SwedishMiles", "type": "Decimal", "nullable": false }
+      {
+        "name": "Distance",
+        "type": "Length",
+        "nullable": true
+      },
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Kilometers",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "Miles",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "SwedishMiles",
+        "type": "Decimal",
+        "nullable": false
+      }
     ],
     "statics": [
       "Create(Decimal value, LengthUnit unit) -> OdometerReading",
@@ -4025,8 +4081,16 @@
       "sources": []
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Hours", "type": "Decimal", "nullable": false }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Hours",
+        "type": "Decimal",
+        "nullable": false
+      }
     ],
     "statics": [
       "Create(Decimal hours) -> OperatingHours",
@@ -4096,7 +4160,10 @@
         "toNormalizedString": "0 h",
         "masked": "* h",
         "toStringSv": "0 h",
-        "properties": { "Value": "0 h", "Hours": "0" }
+        "properties": {
+          "Value": "0 h",
+          "Hours": "0"
+        }
       },
       {
         "input": "-1",
@@ -4121,7 +4188,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "  1234 ",
@@ -4136,7 +4206,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234 h",
@@ -4151,7 +4224,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234 H",
@@ -4166,7 +4242,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "  1234 h ",
@@ -4181,7 +4260,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234h",
@@ -4196,7 +4278,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "5600 timmar",
@@ -4211,7 +4296,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "5600 TIMMAR",
@@ -4226,7 +4314,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "  5600 timmar ",
@@ -4241,7 +4332,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "5600timmar",
@@ -4256,7 +4350,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "100 tim",
@@ -4271,7 +4368,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "100 TIM",
@@ -4286,7 +4386,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "  100 tim ",
@@ -4301,7 +4404,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "100tim",
@@ -4316,7 +4422,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "50 hours",
@@ -4331,7 +4440,10 @@
         "toNormalizedString": "50 h",
         "masked": "** h",
         "toStringSv": "50 h",
-        "properties": { "Value": "50 h", "Hours": "50" }
+        "properties": {
+          "Value": "50 h",
+          "Hours": "50"
+        }
       },
       {
         "input": "50 HOURS",
@@ -4346,7 +4458,10 @@
         "toNormalizedString": "50 h",
         "masked": "** h",
         "toStringSv": "50 h",
-        "properties": { "Value": "50 h", "Hours": "50" }
+        "properties": {
+          "Value": "50 h",
+          "Hours": "50"
+        }
       },
       {
         "input": "  50 hours ",
@@ -4361,7 +4476,10 @@
         "toNormalizedString": "50 h",
         "masked": "** h",
         "toStringSv": "50 h",
-        "properties": { "Value": "50 h", "Hours": "50" }
+        "properties": {
+          "Value": "50 h",
+          "Hours": "50"
+        }
       },
       {
         "input": "50hours",
@@ -4376,7 +4494,10 @@
         "toNormalizedString": "50 h",
         "masked": "** h",
         "toStringSv": "50 h",
-        "properties": { "Value": "50 h", "Hours": "50" }
+        "properties": {
+          "Value": "50 h",
+          "Hours": "50"
+        }
       },
       {
         "input": "  0 ",
@@ -4391,7 +4512,10 @@
         "toNormalizedString": "0 h",
         "masked": "* h",
         "toStringSv": "0 h",
-        "properties": { "Value": "0 h", "Hours": "0" }
+        "properties": {
+          "Value": "0 h",
+          "Hours": "0"
+        }
       },
       {
         "input": "12345.5 h",
@@ -4406,7 +4530,10 @@
         "toNormalizedString": "12345.5 h",
         "masked": "******* h",
         "toStringSv": "12345.5 h",
-        "properties": { "Value": "12345.5 h", "Hours": "12345.5" }
+        "properties": {
+          "Value": "12345.5 h",
+          "Hours": "12345.5"
+        }
       },
       {
         "input": "12345.5 H",
@@ -4421,7 +4548,10 @@
         "toNormalizedString": "12345.5 h",
         "masked": "******* h",
         "toStringSv": "12345.5 h",
-        "properties": { "Value": "12345.5 h", "Hours": "12345.5" }
+        "properties": {
+          "Value": "12345.5 h",
+          "Hours": "12345.5"
+        }
       },
       {
         "input": "  12345.5 h ",
@@ -4436,7 +4566,10 @@
         "toNormalizedString": "12345.5 h",
         "masked": "******* h",
         "toStringSv": "12345.5 h",
-        "properties": { "Value": "12345.5 h", "Hours": "12345.5" }
+        "properties": {
+          "Value": "12345.5 h",
+          "Hours": "12345.5"
+        }
       },
       {
         "input": "12345.5h",
@@ -4451,7 +4584,10 @@
         "toNormalizedString": "12345.5 h",
         "masked": "******* h",
         "toStringSv": "12345.5 h",
-        "properties": { "Value": "12345.5 h", "Hours": "12345.5" }
+        "properties": {
+          "Value": "12345.5 h",
+          "Hours": "12345.5"
+        }
       },
       {
         "input": "12345,5 h",
@@ -4466,7 +4602,10 @@
         "toNormalizedString": "12345.5 h",
         "masked": "******* h",
         "toStringSv": "12345.5 h",
-        "properties": { "Value": "12345.5 h", "Hours": "12345.5" }
+        "properties": {
+          "Value": "12345.5 h",
+          "Hours": "12345.5"
+        }
       },
       {
         "input": "    ",
@@ -4621,7 +4760,10 @@
         "toNormalizedString": "5 h",
         "masked": "* h",
         "toStringSv": "5 h",
-        "properties": { "Value": "5 h", "Hours": "5" }
+        "properties": {
+          "Value": "5 h",
+          "Hours": "5"
+        }
       },
       {
         "input": "-100 h",
@@ -4676,7 +4818,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "5600 h",
@@ -4691,7 +4836,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "5600 H",
@@ -4706,7 +4854,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "  5600 h ",
@@ -4721,7 +4872,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "5600h",
@@ -4736,7 +4890,10 @@
         "toNormalizedString": "5600 h",
         "masked": "**** h",
         "toStringSv": "5600 h",
-        "properties": { "Value": "5600 h", "Hours": "5600" }
+        "properties": {
+          "Value": "5600 h",
+          "Hours": "5600"
+        }
       },
       {
         "input": "100 H",
@@ -4751,7 +4908,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "  100 h ",
@@ -4766,7 +4926,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "100h",
@@ -4781,7 +4944,10 @@
         "toNormalizedString": "100 h",
         "masked": "*** h",
         "toStringSv": "100 h",
-        "properties": { "Value": "100 h", "Hours": "100" }
+        "properties": {
+          "Value": "100 h",
+          "Hours": "100"
+        }
       },
       {
         "input": "  1234  h  ",
@@ -4796,7 +4962,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "  1234  H  ",
@@ -4811,7 +4980,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "    1234  h   ",
@@ -4826,7 +4998,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234 timmar",
@@ -4841,7 +5016,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234 TIMMAR",
@@ -4856,7 +5034,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "  1234 timmar ",
@@ -4871,7 +5052,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "1234timmar",
@@ -4886,7 +5070,10 @@
         "toNormalizedString": "1234 h",
         "masked": "**** h",
         "toStringSv": "1234 h",
-        "properties": { "Value": "1234 h", "Hours": "1234" }
+        "properties": {
+          "Value": "1234 h",
+          "Hours": "1234"
+        }
       },
       {
         "input": "5,5 h",
@@ -4901,7 +5088,10 @@
         "toNormalizedString": "5.5 h",
         "masked": "*** h",
         "toStringSv": "5.5 h",
-        "properties": { "Value": "5.5 h", "Hours": "5.5" }
+        "properties": {
+          "Value": "5.5 h",
+          "Hours": "5.5"
+        }
       },
       {
         "input": "5,5 H",
@@ -4916,7 +5106,10 @@
         "toNormalizedString": "5.5 h",
         "masked": "*** h",
         "toStringSv": "5.5 h",
-        "properties": { "Value": "5.5 h", "Hours": "5.5" }
+        "properties": {
+          "Value": "5.5 h",
+          "Hours": "5.5"
+        }
       },
       {
         "input": "  5,5 h ",
@@ -4931,7 +5124,10 @@
         "toNormalizedString": "5.5 h",
         "masked": "*** h",
         "toStringSv": "5.5 h",
-        "properties": { "Value": "5.5 h", "Hours": "5.5" }
+        "properties": {
+          "Value": "5.5 h",
+          "Hours": "5.5"
+        }
       },
       {
         "input": "5,5h",
@@ -4946,7 +5142,10 @@
         "toNormalizedString": "5.5 h",
         "masked": "*** h",
         "toStringSv": "5.5 h",
-        "properties": { "Value": "5.5 h", "Hours": "5.5" }
+        "properties": {
+          "Value": "5.5 h",
+          "Hours": "5.5"
+        }
       },
       {
         "input": "5.5 h",
@@ -4961,7 +5160,10 @@
         "toNormalizedString": "5.5 h",
         "masked": "*** h",
         "toStringSv": "5.5 h",
-        "properties": { "Value": "5.5 h", "Hours": "5.5" }
+        "properties": {
+          "Value": "5.5 h",
+          "Hours": "5.5"
+        }
       },
       {
         "input": "2.5 timmar",
@@ -4976,7 +5178,10 @@
         "toNormalizedString": "2.5 h",
         "masked": "*** h",
         "toStringSv": "2.5 h",
-        "properties": { "Value": "2.5 h", "Hours": "2.5" }
+        "properties": {
+          "Value": "2.5 h",
+          "Hours": "2.5"
+        }
       },
       {
         "input": "2.5 TIMMAR",
@@ -4991,7 +5196,10 @@
         "toNormalizedString": "2.5 h",
         "masked": "*** h",
         "toStringSv": "2.5 h",
-        "properties": { "Value": "2.5 h", "Hours": "2.5" }
+        "properties": {
+          "Value": "2.5 h",
+          "Hours": "2.5"
+        }
       },
       {
         "input": "  2.5 timmar ",
@@ -5006,7 +5214,10 @@
         "toNormalizedString": "2.5 h",
         "masked": "*** h",
         "toStringSv": "2.5 h",
-        "properties": { "Value": "2.5 h", "Hours": "2.5" }
+        "properties": {
+          "Value": "2.5 h",
+          "Hours": "2.5"
+        }
       },
       {
         "input": "2.5timmar",
@@ -5021,7 +5232,10 @@
         "toNormalizedString": "2.5 h",
         "masked": "*** h",
         "toStringSv": "2.5 h",
-        "properties": { "Value": "2.5 h", "Hours": "2.5" }
+        "properties": {
+          "Value": "2.5 h",
+          "Hours": "2.5"
+        }
       },
       {
         "input": "2,5 timmar",
@@ -5036,7 +5250,10 @@
         "toNormalizedString": "2.5 h",
         "masked": "*** h",
         "toStringSv": "2.5 h",
-        "properties": { "Value": "2.5 h", "Hours": "2.5" }
+        "properties": {
+          "Value": "2.5 h",
+          "Hours": "2.5"
+        }
       },
       {
         "input": "1 000 h",
@@ -5051,7 +5268,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "1 000 H",
@@ -5066,7 +5286,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "  1 000 h ",
@@ -5081,7 +5304,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "1000h",
@@ -5096,7 +5322,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "1 000",
@@ -5111,7 +5340,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "  1 000 ",
@@ -5126,7 +5358,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       },
       {
         "input": "1000",
@@ -5141,7 +5376,10 @@
         "toNormalizedString": "1000 h",
         "masked": "**** h",
         "toStringSv": "1000 h",
-        "properties": { "Value": "1000 h", "Hours": "1000" }
+        "properties": {
+          "Value": "1000 h",
+          "Hours": "1000"
+        }
       }
     ],
     "scans": [
@@ -5214,10 +5452,26 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "GramsPerKm", "type": "Decimal", "nullable": false },
-      { "name": "MilligramsPerKm", "type": "Decimal", "nullable": false },
-      { "name": "GramsPerMile", "type": "Decimal", "nullable": false }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "GramsPerKm",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "MilligramsPerKm",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "GramsPerMile",
+        "type": "Decimal",
+        "nullable": false
+      }
     ],
     "statics": [
       "FromGramsPerKm(Decimal value) -> EmissionRate",
@@ -5274,13 +5528,23 @@
       },
       {
         "input": "0",
-        "valid": false,
-        "isValid": false,
-        "format": null,
-        "formatFallback": "0",
-        "normalize": null,
-        "normalizeFallback": "0",
-        "isNormalized": false
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
+        "formatFallback": "0 g/km",
+        "normalize": "0 g/km",
+        "normalizeFallback": "0 g/km",
+        "isNormalized": false,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "-1",
@@ -6024,43 +6288,83 @@
       },
       {
         "input": "0 g/km",
-        "valid": false,
-        "isValid": false,
-        "format": null,
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
         "formatFallback": "0 g/km",
-        "normalize": null,
+        "normalize": "0 g/km",
         "normalizeFallback": "0 g/km",
-        "isNormalized": false
+        "isNormalized": true,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "0 G/KM",
-        "valid": false,
-        "isValid": false,
-        "format": null,
-        "formatFallback": "0 G/KM",
-        "normalize": null,
-        "normalizeFallback": "0 G/KM",
-        "isNormalized": false
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
+        "formatFallback": "0 g/km",
+        "normalize": "0 g/km",
+        "normalizeFallback": "0 g/km",
+        "isNormalized": false,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "  0 g/km ",
-        "valid": false,
-        "isValid": false,
-        "format": null,
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
         "formatFallback": "0 g/km",
-        "normalize": null,
+        "normalize": "0 g/km",
         "normalizeFallback": "0 g/km",
-        "isNormalized": false
+        "isNormalized": false,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "0g/km",
-        "valid": false,
-        "isValid": false,
-        "format": null,
-        "formatFallback": "0g/km",
-        "normalize": null,
-        "normalizeFallback": "0g/km",
-        "isNormalized": false
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
+        "formatFallback": "0 g/km",
+        "normalize": "0 g/km",
+        "normalizeFallback": "0 g/km",
+        "isNormalized": false,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "0 g / km",
@@ -6144,13 +6448,23 @@
       },
       {
         "input": "  0 ",
-        "valid": false,
-        "isValid": false,
-        "format": null,
-        "formatFallback": "0",
-        "normalize": null,
-        "normalizeFallback": "0",
-        "isNormalized": false
+        "valid": true,
+        "isValid": true,
+        "format": "0 g/km",
+        "formatFallback": "0 g/km",
+        "normalize": "0 g/km",
+        "normalizeFallback": "0 g/km",
+        "isNormalized": false,
+        "toString": "0 g/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** g/km",
+        "toStringSv": "0 g/km",
+        "properties": {
+          "Value": "0 g/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
       },
       {
         "input": "not-emission",
@@ -6381,6 +6695,56 @@
         "normalize": null,
         "normalizeFallback": "g / km",
         "isNormalized": false
+      },
+      {
+        "input": "-1 g/km",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "-1 g/km",
+        "normalize": null,
+        "normalizeFallback": "-1 g/km",
+        "isNormalized": false
+      },
+      {
+        "input": "0 mg/km",
+        "valid": true,
+        "isValid": true,
+        "format": "0 mg/km",
+        "formatFallback": "0 mg/km",
+        "normalize": "0 g/km",
+        "normalizeFallback": "0 g/km",
+        "isNormalized": false,
+        "toString": "0 mg/km",
+        "toNormalizedString": "0 g/km",
+        "masked": "*** mg/km",
+        "toStringSv": "0 mg/km",
+        "properties": {
+          "Value": "0 mg/km",
+          "GramsPerKm": "0",
+          "MilligramsPerKm": "0",
+          "GramsPerMile": "0.00000"
+        }
+      },
+      {
+        "input": "-0 g/km",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "-0 g/km",
+        "normalize": null,
+        "normalizeFallback": "-0 g/km",
+        "isNormalized": false
+      },
+      {
+        "input": "-0",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "-0",
+        "normalize": null,
+        "normalizeFallback": "-0",
+        "isNormalized": false
       }
     ],
     "scans": [
@@ -6406,7 +6770,19 @@
       },
       {
         "text": "Tesla Model 3 Long Range, 15.7 kWh/100km, 0 g/km, däck 235/45R18 98Y, fälg 18 x 8 J.",
-        "candidates": []
+        "candidates": [
+          {
+            "text": "0 g/km",
+            "start": 42,
+            "length": 6,
+            "normalized": "0 g/km",
+            "formatted": "0 g/km",
+            "masked": "*** g/km",
+            "category": "Vehicle",
+            "typeName": "EmissionRate",
+            "confidence": "Medium"
+          }
+        ]
       },
       {
         "text": "Traktor med 4200 h drifttid, bultmönster 5 x 114.3, typgodkännande e9*2007/46*6364*09.",
@@ -6441,13 +6817,41 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "KwhPer100Km", "type": "Decimal", "nullable": false },
-      { "name": "KwhPerKm", "type": "Decimal", "nullable": false },
-      { "name": "WhPerKm", "type": "Decimal", "nullable": false },
-      { "name": "MilesPerKwh", "type": "Decimal", "nullable": false },
-      { "name": "KwhPerMile", "type": "Decimal", "nullable": false },
-      { "name": "OriginalUnit", "type": "String", "nullable": true }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "KwhPer100Km",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "KwhPerKm",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "WhPerKm",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "MilesPerKwh",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "KwhPerMile",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "OriginalUnit",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "FromKwhPer100Km(Decimal value) -> EnergyConsumption",
@@ -8591,13 +8995,41 @@
       "sources": ["https://en.wikipedia.org/wiki/Fuel_economy_in_automobiles"]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "LitersPer100Km", "type": "Decimal", "nullable": false },
-      { "name": "KilometersPerLiter", "type": "Decimal", "nullable": false },
-      { "name": "MilesPerGallonUs", "type": "Decimal", "nullable": false },
-      { "name": "MilesPerGallonImp", "type": "Decimal", "nullable": false },
-      { "name": "KwhPer100Km", "type": "Decimal", "nullable": false },
-      { "name": "IsElectric", "type": "Boolean", "nullable": false }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "LitersPer100Km",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "KilometersPerLiter",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "MilesPerGallonUs",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "MilesPerGallonImp",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "KwhPer100Km",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "IsElectric",
+        "type": "Boolean",
+        "nullable": false
+      }
     ],
     "statics": [
       "FromLitersPer100Km(Decimal value) -> FuelConsumption",
@@ -10402,9 +10834,21 @@
       "sources": ["https://en.wikipedia.org/wiki/Bolt_pattern"]
     },
     "properties": [
-      { "name": "BoltCount", "type": "Int32", "nullable": false },
-      { "name": "PitchCircleDiameter", "type": "Decimal", "nullable": false },
-      { "name": "Value", "type": "String", "nullable": true }
+      {
+        "name": "BoltCount",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "PitchCircleDiameter",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out BoltPattern result) -> Boolean",
@@ -10490,7 +10934,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5X114.3",
@@ -10505,7 +10953,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5x114.3 ",
@@ -10520,7 +10972,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5x114,3",
@@ -10535,7 +10991,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "4x100",
@@ -10550,7 +11010,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "4X100",
@@ -10565,7 +11029,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "  4x100 ",
@@ -10580,7 +11048,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "6x139.7",
@@ -10595,7 +11067,11 @@
         "toNormalizedString": "6x139.7",
         "masked": "* x *****",
         "toStringSv": "6 x 139.7",
-        "properties": { "BoltCount": 6, "PitchCircleDiameter": "139.7", "Value": "6x139.7" }
+        "properties": {
+          "BoltCount": 6,
+          "PitchCircleDiameter": "139.7",
+          "Value": "6x139.7"
+        }
       },
       {
         "input": "6X139.7",
@@ -10610,7 +11086,11 @@
         "toNormalizedString": "6x139.7",
         "masked": "* x *****",
         "toStringSv": "6 x 139.7",
-        "properties": { "BoltCount": 6, "PitchCircleDiameter": "139.7", "Value": "6x139.7" }
+        "properties": {
+          "BoltCount": 6,
+          "PitchCircleDiameter": "139.7",
+          "Value": "6x139.7"
+        }
       },
       {
         "input": "  6x139.7 ",
@@ -10625,7 +11105,11 @@
         "toNormalizedString": "6x139.7",
         "masked": "* x *****",
         "toStringSv": "6 x 139.7",
-        "properties": { "BoltCount": 6, "PitchCircleDiameter": "139.7", "Value": "6x139.7" }
+        "properties": {
+          "BoltCount": 6,
+          "PitchCircleDiameter": "139.7",
+          "Value": "6x139.7"
+        }
       },
       {
         "input": "6x139,7",
@@ -10640,7 +11124,11 @@
         "toNormalizedString": "6x139.7",
         "masked": "* x *****",
         "toStringSv": "6 x 139.7",
-        "properties": { "BoltCount": 6, "PitchCircleDiameter": "139.7", "Value": "6x139.7" }
+        "properties": {
+          "BoltCount": 6,
+          "PitchCircleDiameter": "139.7",
+          "Value": "6x139.7"
+        }
       },
       {
         "input": "5x112",
@@ -10655,7 +11143,11 @@
         "toNormalizedString": "5x112",
         "masked": "* x ***",
         "toStringSv": "5 x 112",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "112", "Value": "5x112" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "112",
+          "Value": "5x112"
+        }
       },
       {
         "input": "5X112",
@@ -10670,7 +11162,11 @@
         "toNormalizedString": "5x112",
         "masked": "* x ***",
         "toStringSv": "5 x 112",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "112", "Value": "5x112" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "112",
+          "Value": "5x112"
+        }
       },
       {
         "input": "  5x112 ",
@@ -10685,7 +11181,11 @@
         "toNormalizedString": "5x112",
         "masked": "* x ***",
         "toStringSv": "5 x 112",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "112", "Value": "5x112" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "112",
+          "Value": "5x112"
+        }
       },
       {
         "input": "4x108",
@@ -10700,7 +11200,11 @@
         "toNormalizedString": "4x108",
         "masked": "* x ***",
         "toStringSv": "4 x 108",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "108", "Value": "4x108" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "108",
+          "Value": "4x108"
+        }
       },
       {
         "input": "4X108",
@@ -10715,7 +11219,11 @@
         "toNormalizedString": "4x108",
         "masked": "* x ***",
         "toStringSv": "4 x 108",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "108", "Value": "4x108" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "108",
+          "Value": "4x108"
+        }
       },
       {
         "input": "  4x108 ",
@@ -10730,7 +11238,11 @@
         "toNormalizedString": "4x108",
         "masked": "* x ***",
         "toStringSv": "4 x 108",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "108", "Value": "4x108" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "108",
+          "Value": "4x108"
+        }
       },
       {
         "input": "5 x 114.3",
@@ -10745,7 +11257,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5 X 114.3",
@@ -10760,7 +11276,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5 x 114.3 ",
@@ -10775,7 +11295,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5 x 114,3",
@@ -10790,7 +11314,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5X114.3 ",
@@ -10805,7 +11333,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5X114,3",
@@ -10820,7 +11352,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5×114.3",
@@ -10835,7 +11371,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5×114.3 ",
@@ -10850,7 +11390,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "5×114,3",
@@ -10865,7 +11409,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5x114,3 ",
@@ -10880,7 +11428,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "    ",
@@ -11115,7 +11667,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "4 X 100",
@@ -11130,7 +11686,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "  4 x 100 ",
@@ -11145,7 +11705,11 @@
         "toNormalizedString": "4x100",
         "masked": "* x ***",
         "toStringSv": "4 x 100",
-        "properties": { "BoltCount": 4, "PitchCircleDiameter": "100", "Value": "4x100" }
+        "properties": {
+          "BoltCount": 4,
+          "PitchCircleDiameter": "100",
+          "Value": "4x100"
+        }
       },
       {
         "input": "  5X114,3 ",
@@ -11160,7 +11724,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5x114.3  ",
@@ -11175,7 +11743,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5X114.3  ",
@@ -11190,7 +11762,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "    5x114.3   ",
@@ -11205,7 +11781,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "  5x114,3  ",
@@ -11220,7 +11800,11 @@
         "toNormalizedString": "5x114.3",
         "masked": "* x *****",
         "toStringSv": "5 x 114.3",
-        "properties": { "BoltCount": 5, "PitchCircleDiameter": "114.3", "Value": "5x114.3" }
+        "properties": {
+          "BoltCount": 5,
+          "PitchCircleDiameter": "114.3",
+          "Value": "5x114.3"
+        }
       },
       {
         "input": "invalid",
@@ -11295,7 +11879,11 @@
         "toNormalizedString": "3x50",
         "masked": "* x **",
         "toStringSv": "3 x 50",
-        "properties": { "BoltCount": 3, "PitchCircleDiameter": "50", "Value": "3x50" }
+        "properties": {
+          "BoltCount": 3,
+          "PitchCircleDiameter": "50",
+          "Value": "3x50"
+        }
       },
       {
         "input": "3X50",
@@ -11310,7 +11898,11 @@
         "toNormalizedString": "3x50",
         "masked": "* x **",
         "toStringSv": "3 x 50",
-        "properties": { "BoltCount": 3, "PitchCircleDiameter": "50", "Value": "3x50" }
+        "properties": {
+          "BoltCount": 3,
+          "PitchCircleDiameter": "50",
+          "Value": "3x50"
+        }
       },
       {
         "input": "  3x50 ",
@@ -11325,7 +11917,11 @@
         "toNormalizedString": "3x50",
         "masked": "* x **",
         "toStringSv": "3 x 50",
-        "properties": { "BoltCount": 3, "PitchCircleDiameter": "50", "Value": "3x50" }
+        "properties": {
+          "BoltCount": 3,
+          "PitchCircleDiameter": "50",
+          "Value": "3x50"
+        }
       },
       {
         "input": "10x250",
@@ -11340,7 +11936,11 @@
         "toNormalizedString": "10x250",
         "masked": "** x ***",
         "toStringSv": "10 x 250",
-        "properties": { "BoltCount": 10, "PitchCircleDiameter": "250", "Value": "10x250" }
+        "properties": {
+          "BoltCount": 10,
+          "PitchCircleDiameter": "250",
+          "Value": "10x250"
+        }
       },
       {
         "input": "10X250",
@@ -11355,7 +11955,11 @@
         "toNormalizedString": "10x250",
         "masked": "** x ***",
         "toStringSv": "10 x 250",
-        "properties": { "BoltCount": 10, "PitchCircleDiameter": "250", "Value": "10x250" }
+        "properties": {
+          "BoltCount": 10,
+          "PitchCircleDiameter": "250",
+          "Value": "10x250"
+        }
       },
       {
         "input": "  10x250 ",
@@ -11370,7 +11974,11 @@
         "toNormalizedString": "10x250",
         "masked": "** x ***",
         "toStringSv": "10 x 250",
-        "properties": { "BoltCount": 10, "PitchCircleDiameter": "250", "Value": "10x250" }
+        "properties": {
+          "BoltCount": 10,
+          "PitchCircleDiameter": "250",
+          "Value": "10x250"
+        }
       }
     ],
     "scans": [
@@ -11432,12 +12040,46 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "ApprovalCountryCode", "type": "Int32", "nullable": false },
-      { "name": "ApprovalCountryName", "type": "String", "nullable": true },
-      { "name": "Directive", "type": "String", "nullable": true },
-      { "name": "TypeNumber", "type": "String", "nullable": true },
-      { "name": "Extension", "type": "String", "nullable": true }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Scheme",
+        "type": "TypeApprovalScheme",
+        "nullable": false
+      },
+      {
+        "name": "ApprovalCountryCode",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "ApprovalCountryName",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Directive",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "TypeNumber",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Extension",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "NationalVehicleCategory",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out EuTypeApprovalNumber result) -> Boolean",
@@ -11525,11 +12167,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11547,11 +12191,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11569,11 +12215,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11601,11 +12249,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11623,11 +12273,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11645,11 +12297,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11677,11 +12331,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11709,11 +12365,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11731,11 +12389,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11753,11 +12413,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11785,11 +12447,13 @@
         "toStringSv": "e15*2007/46*1234*01",
         "properties": {
           "Value": "e15*2007/46*1234*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 15,
           "ApprovalCountryName": null,
           "Directive": "2007/46",
           "TypeNumber": "1234",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11807,11 +12471,13 @@
         "toStringSv": "e15*2007/46*1234*01",
         "properties": {
           "Value": "e15*2007/46*1234*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 15,
           "ApprovalCountryName": null,
           "Directive": "2007/46",
           "TypeNumber": "1234",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11829,11 +12495,13 @@
         "toStringSv": "e15*2007/46*1234*01",
         "properties": {
           "Value": "e15*2007/46*1234*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 15,
           "ApprovalCountryName": null,
           "Directive": "2007/46",
           "TypeNumber": "1234",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11861,11 +12529,13 @@
         "toStringSv": "e42*2018/858*999*03",
         "properties": {
           "Value": "e42*2018/858*999*03",
+          "Scheme": 1,
           "ApprovalCountryCode": 42,
           "ApprovalCountryName": "EU",
           "Directive": "2018/858",
           "TypeNumber": "999",
-          "Extension": "03"
+          "Extension": "03",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11883,11 +12553,13 @@
         "toStringSv": "e42*2018/858*999*03",
         "properties": {
           "Value": "e42*2018/858*999*03",
+          "Scheme": 1,
           "ApprovalCountryCode": 42,
           "ApprovalCountryName": "EU",
           "Directive": "2018/858",
           "TypeNumber": "999",
-          "Extension": "03"
+          "Extension": "03",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11905,11 +12577,13 @@
         "toStringSv": "e42*2018/858*999*03",
         "properties": {
           "Value": "e42*2018/858*999*03",
+          "Scheme": 1,
           "ApprovalCountryCode": 42,
           "ApprovalCountryName": "EU",
           "Directive": "2018/858",
           "TypeNumber": "999",
-          "Extension": "03"
+          "Extension": "03",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11937,11 +12611,13 @@
         "toStringSv": "e58*2007/46*1*1",
         "properties": {
           "Value": "e58*2007/46*1*1",
+          "Scheme": 1,
           "ApprovalCountryCode": 58,
           "ApprovalCountryName": "Tunisia",
           "Directive": "2007/46",
           "TypeNumber": "1",
-          "Extension": "1"
+          "Extension": "1",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11959,11 +12635,13 @@
         "toStringSv": "e58*2007/46*1*1",
         "properties": {
           "Value": "e58*2007/46*1*1",
+          "Scheme": 1,
           "ApprovalCountryCode": 58,
           "ApprovalCountryName": "Tunisia",
           "Directive": "2007/46",
           "TypeNumber": "1",
-          "Extension": "1"
+          "Extension": "1",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -11981,11 +12659,13 @@
         "toStringSv": "e58*2007/46*1*1",
         "properties": {
           "Value": "e58*2007/46*1*1",
+          "Scheme": 1,
           "ApprovalCountryCode": 58,
           "ApprovalCountryName": "Tunisia",
           "Directive": "2007/46",
           "TypeNumber": "1",
-          "Extension": "1"
+          "Extension": "1",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12523,11 +13203,13 @@
         "toStringSv": "e1*2007/46*100*02",
         "properties": {
           "Value": "e1*2007/46*100*02",
+          "Scheme": 1,
           "ApprovalCountryCode": 1,
           "ApprovalCountryName": "Germany",
           "Directive": "2007/46",
           "TypeNumber": "100",
-          "Extension": "02"
+          "Extension": "02",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12545,11 +13227,13 @@
         "toStringSv": "e1*2007/46*100*02",
         "properties": {
           "Value": "e1*2007/46*100*02",
+          "Scheme": 1,
           "ApprovalCountryCode": 1,
           "ApprovalCountryName": "Germany",
           "Directive": "2007/46",
           "TypeNumber": "100",
-          "Extension": "02"
+          "Extension": "02",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12567,11 +13251,13 @@
         "toStringSv": "e1*2007/46*100*02",
         "properties": {
           "Value": "e1*2007/46*100*02",
+          "Scheme": 1,
           "ApprovalCountryCode": 1,
           "ApprovalCountryName": "Germany",
           "Directive": "2007/46",
           "TypeNumber": "100",
-          "Extension": "02"
+          "Extension": "02",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12769,11 +13455,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12791,11 +13479,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12813,11 +13503,13 @@
         "toStringSv": "e5*2018/858*12345*01",
         "properties": {
           "Value": "e5*2018/858*12345*01",
+          "Scheme": 1,
           "ApprovalCountryCode": 5,
           "ApprovalCountryName": "Sweden",
           "Directive": "2018/858",
           "TypeNumber": "12345",
-          "Extension": "01"
+          "Extension": "01",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12905,11 +13597,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12927,11 +13621,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12949,11 +13645,13 @@
         "toStringSv": "e9*2007/46*6364*09",
         "properties": {
           "Value": "e9*2007/46*6364*09",
+          "Scheme": 1,
           "ApprovalCountryCode": 9,
           "ApprovalCountryName": "Spain",
           "Directive": "2007/46",
           "TypeNumber": "6364",
-          "Extension": "09"
+          "Extension": "09",
+          "NationalVehicleCategory": null
         }
       },
       {
@@ -12964,6 +13662,240 @@
         "formatFallback": "e09*2007 / 46*6364*09",
         "normalize": null,
         "normalizeFallback": "e09*2007 / 46*6364*09",
+        "isNormalized": false
+      },
+      {
+        "input": "VV-LB-1234-56",
+        "valid": true,
+        "isValid": true,
+        "format": "VV-LB-1234-56",
+        "formatFallback": "VV-LB-1234-56",
+        "normalize": "VV-LB-1234-56",
+        "normalizeFallback": "VV-LB-1234-56",
+        "isNormalized": true,
+        "toString": "VV-LB-1234-56",
+        "toNormalizedString": "VV-LB-1234-56",
+        "masked": "VV-LB-*******",
+        "toStringSv": "VV-LB-1234-56",
+        "properties": {
+          "Value": "VV-LB-1234-56",
+          "Scheme": 4,
+          "ApprovalCountryCode": 5,
+          "ApprovalCountryName": "Sweden",
+          "Directive": null,
+          "TypeNumber": "1234",
+          "Extension": "56",
+          "NationalVehicleCategory": "LB"
+        }
+      },
+      {
+        "input": "vv-sl-1234-56",
+        "valid": true,
+        "isValid": true,
+        "format": "VV-SL-1234-56",
+        "formatFallback": "VV-SL-1234-56",
+        "normalize": "VV-SL-1234-56",
+        "normalizeFallback": "VV-SL-1234-56",
+        "isNormalized": false,
+        "toString": "VV-SL-1234-56",
+        "toNormalizedString": "VV-SL-1234-56",
+        "masked": "VV-SL-*******",
+        "toStringSv": "VV-SL-1234-56",
+        "properties": {
+          "Value": "VV-SL-1234-56",
+          "Scheme": 4,
+          "ApprovalCountryCode": 5,
+          "ApprovalCountryName": "Sweden",
+          "Directive": null,
+          "TypeNumber": "1234",
+          "Extension": "56",
+          "NationalVehicleCategory": "SL"
+        }
+      },
+      {
+        "input": "e5*NKS*1234*00",
+        "valid": true,
+        "isValid": true,
+        "format": "e5*NKS*1234*00",
+        "formatFallback": "e5*NKS*1234*00",
+        "normalize": "e5*NKS*1234*00",
+        "normalizeFallback": "e5*NKS*1234*00",
+        "isNormalized": true,
+        "toString": "e5*NKS*1234*00",
+        "toNormalizedString": "e5*NKS*1234*00",
+        "masked": "e5************",
+        "toStringSv": "e5*NKS*1234*00",
+        "properties": {
+          "Value": "e5*NKS*1234*00",
+          "Scheme": 2,
+          "ApprovalCountryCode": 5,
+          "ApprovalCountryName": "Sweden",
+          "Directive": "NKS",
+          "TypeNumber": "1234",
+          "Extension": "00",
+          "NationalVehicleCategory": null
+        }
+      },
+      {
+        "input": "e2*ks07/46*0001*00",
+        "valid": true,
+        "isValid": true,
+        "format": "e2*KS07/46*0001*00",
+        "formatFallback": "e2*KS07/46*0001*00",
+        "normalize": "e2*KS07/46*0001*00",
+        "normalizeFallback": "e2*KS07/46*0001*00",
+        "isNormalized": false,
+        "toString": "e2*KS07/46*0001*00",
+        "toNormalizedString": "e2*KS07/46*0001*00",
+        "masked": "e2****************",
+        "toStringSv": "e2*KS07/46*0001*00",
+        "properties": {
+          "Value": "e2*KS07/46*0001*00",
+          "Scheme": 2,
+          "ApprovalCountryCode": 2,
+          "ApprovalCountryName": "France",
+          "Directive": "KS07/46",
+          "TypeNumber": "0001",
+          "Extension": "00",
+          "NationalVehicleCategory": null
+        }
+      },
+      {
+        "input": "E1-74/150-1234",
+        "valid": true,
+        "isValid": true,
+        "format": "e1-74/150-1234",
+        "formatFallback": "e1-74/150-1234",
+        "normalize": "e1-74/150-1234",
+        "normalizeFallback": "e1-74/150-1234",
+        "isNormalized": false,
+        "toString": "e1-74/150-1234",
+        "toNormalizedString": "e1-74/150-1234",
+        "masked": "e1************",
+        "toStringSv": "e1-74/150-1234",
+        "properties": {
+          "Value": "e1-74/150-1234",
+          "Scheme": 3,
+          "ApprovalCountryCode": 1,
+          "ApprovalCountryName": "Germany",
+          "Directive": "74/150",
+          "TypeNumber": "1234",
+          "Extension": null,
+          "NationalVehicleCategory": null
+        }
+      },
+      {
+        "input": "e9*ABC*1*1",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "e9*ABC*1*1",
+        "normalize": null,
+        "normalizeFallback": "e9*ABC*1*1",
+        "isNormalized": false
+      },
+      {
+        "input": "VV-1234-56",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "VV-1234-56",
+        "normalize": null,
+        "normalizeFallback": "VV-1234-56",
+        "isNormalized": false
+      },
+      {
+        "input": "VV-LB-1234",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "VV-LB-1234",
+        "normalize": null,
+        "normalizeFallback": "VV-LB-1234",
+        "isNormalized": false
+      },
+      {
+        "input": "E0-74/150-1234",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "E0-74/150-1234",
+        "normalize": null,
+        "normalizeFallback": "E0-74/150-1234",
+        "isNormalized": false
+      },
+      {
+        "input": "E1-74/150",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "E1-74/150",
+        "normalize": null,
+        "normalizeFallback": "E1-74/150",
+        "isNormalized": false
+      },
+      {
+        "input": "e1-74/150-1234",
+        "valid": true,
+        "isValid": true,
+        "format": "e1-74/150-1234",
+        "formatFallback": "e1-74/150-1234",
+        "normalize": "e1-74/150-1234",
+        "normalizeFallback": "e1-74/150-1234",
+        "isNormalized": true,
+        "toString": "e1-74/150-1234",
+        "toNormalizedString": "e1-74/150-1234",
+        "masked": "e1************",
+        "toStringSv": "e1-74/150-1234",
+        "properties": {
+          "Value": "e1-74/150-1234",
+          "Scheme": 3,
+          "ApprovalCountryCode": 1,
+          "ApprovalCountryName": "Germany",
+          "Directive": "74/150",
+          "TypeNumber": "1234",
+          "Extension": null,
+          "NationalVehicleCategory": null
+        }
+      },
+      {
+        "input": "e1-٧4/150-1",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "e1-٧4/150-1",
+        "normalize": null,
+        "normalizeFallback": "e1-٧4/150-1",
+        "isNormalized": false
+      },
+      {
+        "input": "VV-LB-١-2",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "VV-LB-١-2",
+        "normalize": null,
+        "normalizeFallback": "VV-LB-١-2",
+        "isNormalized": false
+      },
+      {
+        "input": "e9*2007/46*٦*09",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "e9*2007/46*٦*09",
+        "normalize": null,
+        "normalizeFallback": "e9*2007/46*٦*09",
+        "isNormalized": false
+      },
+      {
+        "input": "e٥*2007/46*1*00",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "e٥*2007/46*1*00",
+        "normalize": null,
+        "normalizeFallback": "e٥*2007/46*1*00",
         "isNormalized": false
       }
     ],
@@ -13011,6 +13943,44 @@
       {
         "text": "Inget av intresse här, bara text utan siffror eller identifierare.",
         "candidates": []
+      },
+      {
+        "text": "Typgodkännande e9*2007/46*6364*09, äldre e1-74/150-1234 och nationellt VV-LB-1234-56.",
+        "candidates": [
+          {
+            "text": "e9*2007/46*6364*09",
+            "start": 15,
+            "length": 18,
+            "normalized": "e9*2007/46*6364*09",
+            "formatted": "e9*2007/46*6364*09",
+            "masked": "e9****************",
+            "category": "Vehicle",
+            "typeName": "EuTypeApprovalNumber",
+            "confidence": "High"
+          },
+          {
+            "text": "e1-74/150-1234",
+            "start": 41,
+            "length": 14,
+            "normalized": "e1-74/150-1234",
+            "formatted": "e1-74/150-1234",
+            "masked": "e1************",
+            "category": "Vehicle",
+            "typeName": "EuTypeApprovalNumber",
+            "confidence": "High"
+          },
+          {
+            "text": "VV-LB-1234-56",
+            "start": 71,
+            "length": 13,
+            "normalized": "VV-LB-1234-56",
+            "formatted": "VV-LB-1234-56",
+            "masked": "VV-LB-*******",
+            "category": "Vehicle",
+            "typeName": "EuTypeApprovalNumber",
+            "confidence": "High"
+          }
+        ]
       }
     ]
   },
@@ -13025,14 +13995,46 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "BaseCategory", "type": "String", "nullable": true },
-      { "name": "CategoryNumber", "type": "Int32", "nullable": false },
-      { "name": "Suffix", "type": "String", "nullable": true },
-      { "name": "EnglishDescription", "type": "String", "nullable": true },
-      { "name": "LocalizedDescription", "type": "String", "nullable": true },
-      { "name": "IsOffRoad", "type": "Boolean", "nullable": false },
-      { "name": "Description", "type": "String", "nullable": true }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "BaseCategory",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "CategoryNumber",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "Suffix",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "EnglishDescription",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "LocalizedDescription",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "IsOffRoad",
+        "type": "Boolean",
+        "nullable": false
+      },
+      {
+        "name": "Description",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out EuVehicleCategory result) -> Boolean",
@@ -15841,13 +16843,41 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Formatted", "type": "String", "nullable": true },
-      { "name": "Letters", "type": "String", "nullable": true },
-      { "name": "Suffix", "type": "String", "nullable": true },
-      { "name": "IsNewFormat", "type": "Boolean", "nullable": false },
-      { "name": "TaxPaymentDigit", "type": "Int32", "nullable": false },
-      { "name": "TaxPaymentMonth", "type": "Int32", "nullable": false }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Formatted",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Letters",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Suffix",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "IsNewFormat",
+        "type": "Boolean",
+        "nullable": false
+      },
+      {
+        "name": "TaxPaymentDigit",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "TaxPaymentMonth",
+        "type": "Int32",
+        "nullable": false
+      }
     ],
     "statics": [
       "TryParse(String input, out SwedishVehicleRegistrationNumber result) -> Boolean",
@@ -18624,15 +19654,66 @@
       ]
     },
     "properties": [
-      { "name": "WidthMm", "type": "Int32", "nullable": false },
-      { "name": "AspectRatio", "type": "Int32", "nullable": false },
-      { "name": "Construction", "type": "Char", "nullable": false },
-      { "name": "RimDiameterInches", "type": "Decimal", "nullable": false },
-      { "name": "IsCommercial", "type": "Boolean", "nullable": false },
-      { "name": "LoadIndex", "type": "Int32", "nullable": true },
-      { "name": "DualLoadIndex", "type": "Int32", "nullable": true },
-      { "name": "SpeedRating", "type": "Char", "nullable": true },
-      { "name": "Value", "type": "String", "nullable": true }
+      {
+        "name": "WidthMm",
+        "type": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "WidthInches",
+        "type": "Decimal",
+        "nullable": true
+      },
+      {
+        "name": "AspectRatio",
+        "type": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "OverallDiameterInches",
+        "type": "Decimal",
+        "nullable": true
+      },
+      {
+        "name": "Notation",
+        "type": "TireSizeNotation",
+        "nullable": false
+      },
+      {
+        "name": "Construction",
+        "type": "Char",
+        "nullable": false
+      },
+      {
+        "name": "RimDiameterInches",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "IsCommercial",
+        "type": "Boolean",
+        "nullable": false
+      },
+      {
+        "name": "LoadIndex",
+        "type": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "DualLoadIndex",
+        "type": "Int32",
+        "nullable": true
+      },
+      {
+        "name": "SpeedRating",
+        "type": "Char",
+        "nullable": true
+      },
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out TireDimension result) -> Boolean",
@@ -18720,7 +19801,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18745,7 +19829,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18770,7 +19857,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18805,7 +19895,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18830,7 +19923,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18855,7 +19951,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -18890,7 +19989,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -18915,7 +20017,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -18940,7 +20045,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -18975,7 +20083,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19000,7 +20111,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19025,7 +20139,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19050,7 +20167,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19085,7 +20205,10 @@
         "toStringSv": "205/55 R 16",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -19120,7 +20243,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -19145,7 +20271,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -19170,7 +20299,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -19205,7 +20337,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19230,7 +20365,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19255,7 +20393,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19280,7 +20421,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19305,7 +20449,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -19340,7 +20487,10 @@
         "toStringSv": "205/55 R 16 91",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -19365,7 +20515,10 @@
         "toStringSv": "205/55 R 16 91",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -19390,7 +20543,10 @@
         "toStringSv": "205/55 R 16 91",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -19415,7 +20571,10 @@
         "toStringSv": "205/55 R 16 91",
         "properties": {
           "WidthMm": 205,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": false,
@@ -19450,7 +20609,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19475,7 +20637,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19500,7 +20665,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19525,7 +20693,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19560,7 +20731,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19585,7 +20759,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19620,7 +20797,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19645,7 +20825,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19670,7 +20853,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19695,7 +20881,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19720,7 +20909,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19755,7 +20947,10 @@
         "toStringSv": "315/80 R 22.5 156K",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19780,7 +20975,10 @@
         "toStringSv": "315/80 R 22.5 156K",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19805,7 +21003,10 @@
         "toStringSv": "315/80 R 22.5 156K",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19830,7 +21031,10 @@
         "toStringSv": "315/80 R 22.5 156K",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19855,7 +21059,10 @@
         "toStringSv": "315/80 R 22.5 156K",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19890,7 +21097,10 @@
         "toStringSv": "315/70 R 22.5 154/150",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19915,7 +21125,10 @@
         "toStringSv": "315/70 R 22.5 154/150",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19940,7 +21153,10 @@
         "toStringSv": "315/70 R 22.5 154/150",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19965,7 +21181,10 @@
         "toStringSv": "315/70 R 22.5 154/150",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -19990,7 +21209,10 @@
         "toStringSv": "315/70 R 22.5 154/150",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20025,7 +21247,10 @@
         "toStringSv": "255/60 R 18 112H",
         "properties": {
           "WidthMm": 255,
+          "WidthInches": null,
           "AspectRatio": 60,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "18",
           "IsCommercial": false,
@@ -20050,7 +21275,10 @@
         "toStringSv": "255/60 R 18 112H",
         "properties": {
           "WidthMm": 255,
+          "WidthInches": null,
           "AspectRatio": 60,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "18",
           "IsCommercial": false,
@@ -20075,7 +21303,10 @@
         "toStringSv": "255/60 R 18 112H",
         "properties": {
           "WidthMm": 255,
+          "WidthInches": null,
           "AspectRatio": 60,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "18",
           "IsCommercial": false,
@@ -20100,7 +21331,10 @@
         "toStringSv": "255/60 R 18 112H",
         "properties": {
           "WidthMm": 255,
+          "WidthInches": null,
           "AspectRatio": 60,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "18",
           "IsCommercial": false,
@@ -20135,7 +21369,10 @@
         "toStringSv": "225/65 R 16 C 112/110R",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": true,
@@ -20170,7 +21407,10 @@
         "toStringSv": "225/65 R 16 C 112/110R",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": true,
@@ -20195,7 +21435,10 @@
         "toStringSv": "225/65 R 16 C 112/110R",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": true,
@@ -20230,7 +21473,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20255,7 +21501,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20280,7 +21529,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20305,7 +21557,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20330,7 +21585,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -20985,7 +22243,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -21010,7 +22271,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -21035,7 +22299,10 @@
         "toStringSv": "225/45 R 17",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 45,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "17",
           "IsCommercial": false,
@@ -21070,7 +22337,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21095,7 +22365,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21120,7 +22393,10 @@
         "toStringSv": "195/65 R 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21155,7 +22431,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21180,7 +22459,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21205,7 +22487,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21230,7 +22515,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21255,7 +22543,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21290,7 +22581,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21315,7 +22609,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21350,7 +22647,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21375,7 +22675,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21400,7 +22703,10 @@
         "toStringSv": "195/65 D 15 91H",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "D",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21865,7 +23171,10 @@
         "toStringSv": "195/65 R 15",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21890,7 +23199,10 @@
         "toStringSv": "195/65 R 15",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21915,7 +23227,10 @@
         "toStringSv": "195/65 R 15",
         "properties": {
           "WidthMm": 195,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "15",
           "IsCommercial": false,
@@ -21950,7 +23265,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -21975,7 +23293,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22000,7 +23321,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22025,7 +23349,10 @@
         "toStringSv": "385/65 R 22.5",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22060,7 +23387,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22085,7 +23415,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22110,7 +23443,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22135,7 +23471,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22160,7 +23499,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22195,7 +23537,10 @@
         "toStringSv": "225/65 R 16 C 112/110R",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": true,
@@ -22230,7 +23575,10 @@
         "toStringSv": "225/65 R 16 C 112/110R",
         "properties": {
           "WidthMm": 225,
+          "WidthInches": null,
           "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "16",
           "IsCommercial": true,
@@ -22265,7 +23613,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22290,7 +23641,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22315,7 +23669,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22340,7 +23697,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22365,7 +23725,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22400,7 +23763,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22425,7 +23791,10 @@
         "toStringSv": "315/70 R 22.5 154/150L",
         "properties": {
           "WidthMm": 315,
+          "WidthInches": null,
           "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22460,7 +23829,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22485,7 +23857,10 @@
         "toStringSv": "385/55 R 22.5 160",
         "properties": {
           "WidthMm": 385,
+          "WidthInches": null,
           "AspectRatio": 55,
+          "OverallDiameterInches": null,
+          "Notation": 1,
           "Construction": "R",
           "RimDiameterInches": "22.5",
           "IsCommercial": false,
@@ -22503,6 +23878,890 @@
         "formatFallback": "385 / 55R22.5 160",
         "normalize": null,
         "normalizeFallback": "385 / 55R22.5 160",
+        "isNormalized": false
+      },
+      {
+        "input": "155R13",
+        "valid": true,
+        "isValid": true,
+        "format": "155 R 13",
+        "formatFallback": "155 R 13",
+        "normalize": "155R13",
+        "normalizeFallback": "155R13",
+        "isNormalized": true,
+        "toString": "155 R 13",
+        "toNormalizedString": "155R13",
+        "masked": "***R**",
+        "toStringSv": "155 R 13",
+        "properties": {
+          "WidthMm": 155,
+          "WidthInches": null,
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 2,
+          "Construction": "R",
+          "RimDiameterInches": "13",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "155R13"
+        }
+      },
+      {
+        "input": "155/80Rx13",
+        "valid": true,
+        "isValid": true,
+        "format": "155/80 R 13",
+        "formatFallback": "155/80 R 13",
+        "normalize": "155/80R13",
+        "normalizeFallback": "155/80R13",
+        "isNormalized": false,
+        "toString": "155/80 R 13",
+        "toNormalizedString": "155/80R13",
+        "masked": "***/**R**",
+        "toStringSv": "155/80 R 13",
+        "properties": {
+          "WidthMm": 155,
+          "WidthInches": null,
+          "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "13",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "155/80R13"
+        }
+      },
+      {
+        "input": "185R14C",
+        "valid": true,
+        "isValid": true,
+        "format": "185 R 14 C",
+        "formatFallback": "185 R 14 C",
+        "normalize": "185R14C",
+        "normalizeFallback": "185R14C",
+        "isNormalized": true,
+        "toString": "185 R 14 C",
+        "toNormalizedString": "185R14C",
+        "masked": "***R**C",
+        "toStringSv": "185 R 14 C",
+        "properties": {
+          "WidthMm": 185,
+          "WidthInches": null,
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 2,
+          "Construction": "R",
+          "RimDiameterInches": "14",
+          "IsCommercial": true,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "185R14C"
+        }
+      },
+      {
+        "input": "195/65 R15 (95)T",
+        "valid": true,
+        "isValid": true,
+        "format": "195/65 R 15 95T",
+        "formatFallback": "195/65 R 15 95T",
+        "normalize": "195/65R15 95T",
+        "normalizeFallback": "195/65R15 95T",
+        "isNormalized": false,
+        "toString": "195/65 R 15 95T",
+        "toNormalizedString": "195/65R15 95T",
+        "masked": "***/**R******",
+        "toStringSv": "195/65 R 15 95T",
+        "properties": {
+          "WidthMm": 195,
+          "WidthInches": null,
+          "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "15",
+          "IsCommercial": false,
+          "LoadIndex": 95,
+          "DualLoadIndex": null,
+          "SpeedRating": "T",
+          "Value": "195/65R15 95T"
+        }
+      },
+      {
+        "input": "12R22,5",
+        "valid": true,
+        "isValid": true,
+        "format": "12 R 22.5",
+        "formatFallback": "12 R 22.5",
+        "normalize": "12R22.5",
+        "normalizeFallback": "12R22.5",
+        "isNormalized": false,
+        "toString": "12 R 22.5",
+        "toNormalizedString": "12R22.5",
+        "masked": "**R****",
+        "toStringSv": "12 R 22.5",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "12",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "R",
+          "RimDiameterInches": "22.5",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "12R22.5"
+        }
+      },
+      {
+        "input": "11.00-28",
+        "valid": true,
+        "isValid": true,
+        "format": "11.00-28",
+        "formatFallback": "11.00-28",
+        "normalize": "11.00-28",
+        "normalizeFallback": "11.00-28",
+        "isNormalized": true,
+        "toString": "11.00-28",
+        "toNormalizedString": "11.00-28",
+        "masked": "*****-**",
+        "toStringSv": "11.00-28",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "11.00",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "D",
+          "RimDiameterInches": "28",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "11.00-28"
+        }
+      },
+      {
+        "input": "25X8-12",
+        "valid": true,
+        "isValid": true,
+        "format": "25x8-12",
+        "formatFallback": "25x8-12",
+        "normalize": "25x8-12",
+        "normalizeFallback": "25x8-12",
+        "isNormalized": false,
+        "toString": "25x8-12",
+        "toNormalizedString": "25x8-12",
+        "masked": "**x*-**",
+        "toStringSv": "25x8-12",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "8",
+          "AspectRatio": null,
+          "OverallDiameterInches": "25",
+          "Notation": 4,
+          "Construction": "D",
+          "RimDiameterInches": "12",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "25x8-12"
+        }
+      },
+      {
+        "input": "8,5-14",
+        "valid": true,
+        "isValid": true,
+        "format": "8.5-14",
+        "formatFallback": "8.5-14",
+        "normalize": "8.5-14",
+        "normalizeFallback": "8.5-14",
+        "isNormalized": false,
+        "toString": "8.5-14",
+        "toNormalizedString": "8.5-14",
+        "masked": "***-**",
+        "toStringSv": "8.5-14",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "8.5",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "D",
+          "RimDiameterInches": "14",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "8.5-14"
+        }
+      },
+      {
+        "input": "130/60-13",
+        "valid": true,
+        "isValid": true,
+        "format": "130/60-13",
+        "formatFallback": "130/60-13",
+        "normalize": "130/60-13",
+        "normalizeFallback": "130/60-13",
+        "isNormalized": true,
+        "toString": "130/60-13",
+        "toNormalizedString": "130/60-13",
+        "masked": "***/**-**",
+        "toStringSv": "130/60-13",
+        "properties": {
+          "WidthMm": 130,
+          "WidthInches": null,
+          "AspectRatio": 60,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "D",
+          "RimDiameterInches": "13",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "130/60-13"
+        }
+      },
+      {
+        "input": "90/90-21",
+        "valid": true,
+        "isValid": true,
+        "format": "90/90-21",
+        "formatFallback": "90/90-21",
+        "normalize": "90/90-21",
+        "normalizeFallback": "90/90-21",
+        "isNormalized": true,
+        "toString": "90/90-21",
+        "toNormalizedString": "90/90-21",
+        "masked": "**/**-**",
+        "toStringSv": "90/90-21",
+        "properties": {
+          "WidthMm": 90,
+          "WidthInches": null,
+          "AspectRatio": 90,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "D",
+          "RimDiameterInches": "21",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "90/90-21"
+        }
+      },
+      {
+        "input": "31x10.50R15 109Q",
+        "valid": true,
+        "isValid": true,
+        "format": "31x10.50 R 15 109Q",
+        "formatFallback": "31x10.50 R 15 109Q",
+        "normalize": "31x10.50R15 109Q",
+        "normalizeFallback": "31x10.50R15 109Q",
+        "isNormalized": true,
+        "toString": "31x10.50 R 15 109Q",
+        "toNormalizedString": "31x10.50R15 109Q",
+        "masked": "**x*****R*******",
+        "toStringSv": "31x10.50 R 15 109Q",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "10.50",
+          "AspectRatio": null,
+          "OverallDiameterInches": "31",
+          "Notation": 4,
+          "Construction": "R",
+          "RimDiameterInches": "15",
+          "IsCommercial": false,
+          "LoadIndex": 109,
+          "DualLoadIndex": null,
+          "SpeedRating": "Q",
+          "Value": "31x10.50R15 109Q"
+        }
+      },
+      {
+        "input": "12R22.5 152/148L",
+        "valid": true,
+        "isValid": true,
+        "format": "12 R 22.5 152/148L",
+        "formatFallback": "12 R 22.5 152/148L",
+        "normalize": "12R22.5 152/148L",
+        "normalizeFallback": "12R22.5 152/148L",
+        "isNormalized": true,
+        "toString": "12 R 22.5 152/148L",
+        "toNormalizedString": "12R22.5 152/148L",
+        "masked": "**R*************",
+        "toStringSv": "12 R 22.5 152/148L",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "12",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "R",
+          "RimDiameterInches": "22.5",
+          "IsCommercial": false,
+          "LoadIndex": 152,
+          "DualLoadIndex": 148,
+          "SpeedRating": "L",
+          "Value": "12R22.5 152/148L"
+        }
+      },
+      {
+        "input": "11-28",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "11-28",
+        "normalize": null,
+        "normalizeFallback": "11-28",
+        "isNormalized": false
+      },
+      {
+        "input": "8x25-12",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "8x25-12",
+        "normalize": null,
+        "normalizeFallback": "8x25-12",
+        "isNormalized": false
+      },
+      {
+        "input": "12R60",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "12R60",
+        "normalize": null,
+        "normalizeFallback": "12R60",
+        "isNormalized": false
+      },
+      {
+        "input": "2.00-10",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "2.00-10",
+        "normalize": null,
+        "normalizeFallback": "2.00-10",
+        "isNormalized": false
+      },
+      {
+        "input": "099R13",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "099R13",
+        "normalize": null,
+        "normalizeFallback": "099R13",
+        "isNormalized": false
+      },
+      {
+        "input": "155R13 T",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "155R13 T",
+        "normalize": null,
+        "normalizeFallback": "155R13 T",
+        "isNormalized": false
+      },
+      {
+        "input": "50/60-13",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "50/60-13",
+        "normalize": null,
+        "normalizeFallback": "50/60-13",
+        "isNormalized": false
+      },
+      {
+        "input": "25x8-12",
+        "valid": true,
+        "isValid": true,
+        "format": "25x8-12",
+        "formatFallback": "25x8-12",
+        "normalize": "25x8-12",
+        "normalizeFallback": "25x8-12",
+        "isNormalized": true,
+        "toString": "25x8-12",
+        "toNormalizedString": "25x8-12",
+        "masked": "**x*-**",
+        "toStringSv": "25x8-12",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "8",
+          "AspectRatio": null,
+          "OverallDiameterInches": "25",
+          "Notation": 4,
+          "Construction": "D",
+          "RimDiameterInches": "12",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "25x8-12"
+        }
+      },
+      {
+        "input": "185R14C 102Q",
+        "valid": true,
+        "isValid": true,
+        "format": "185 R 14 C 102Q",
+        "formatFallback": "185 R 14 C 102Q",
+        "normalize": "185R14C 102Q",
+        "normalizeFallback": "185R14C 102Q",
+        "isNormalized": true,
+        "toString": "185 R 14 C 102Q",
+        "toNormalizedString": "185R14C 102Q",
+        "masked": "***R**C*****",
+        "toStringSv": "185 R 14 C 102Q",
+        "properties": {
+          "WidthMm": 185,
+          "WidthInches": null,
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 2,
+          "Construction": "R",
+          "RimDiameterInches": "14",
+          "IsCommercial": true,
+          "LoadIndex": 102,
+          "DualLoadIndex": null,
+          "SpeedRating": "Q",
+          "Value": "185R14C 102Q"
+        }
+      },
+      {
+        "input": "155/80R13",
+        "valid": true,
+        "isValid": true,
+        "format": "155/80 R 13",
+        "formatFallback": "155/80 R 13",
+        "normalize": "155/80R13",
+        "normalizeFallback": "155/80R13",
+        "isNormalized": true,
+        "toString": "155/80 R 13",
+        "toNormalizedString": "155/80R13",
+        "masked": "***/**R**",
+        "toStringSv": "155/80 R 13",
+        "properties": {
+          "WidthMm": 155,
+          "WidthInches": null,
+          "AspectRatio": 80,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "13",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "155/80R13"
+        }
+      },
+      {
+        "input": "Visning lördag 10.00-14.00, hämtning söndag 09.00-17.00.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Visning lördag 10.00-14.00, hämtning söndag 09.00-17.00.",
+        "normalize": null,
+        "normalizeFallback": "Visning lördag 10.00-14.00, hämtning söndag 09.00-17.00.",
+        "isNormalized": false
+      },
+      {
+        "input": "Öppet kl 12.30-16 idag, kl. 8.30-12 i morgon.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Öppet kl 12.30-16 idag, kl. 8.30-12 i morgon.",
+        "normalize": null,
+        "normalizeFallback": "Öppet kl 12.30-16 idag, kl. 8.30-12 i morgon.",
+        "isNormalized": false
+      },
+      {
+        "input": "Pris 12,50-15 kr per styck.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Pris 12,50-15 kr per styck.",
+        "normalize": null,
+        "normalizeFallback": "Pris 12,50-15 kr per styck.",
+        "isNormalized": false
+      },
+      {
+        "input": "Version 3.10-15 släpptes.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Version 3.10-15 släpptes.",
+        "normalize": null,
+        "normalizeFallback": "Version 3.10-15 släpptes.",
+        "isNormalized": false
+      },
+      {
+        "input": "Datum 75/80-12 och 130/60-13.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Datum 75/80-12 och 130/60-13.",
+        "normalize": null,
+        "normalizeFallback": "Datum 75/80-12 och 130/60-13.",
+        "isNormalized": false
+      },
+      {
+        "input": "Mått 50x20-30 cm, fyrhjulingen 25x8-12.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Mått 50x20-30 cm, fyrhjulingen 25x8-12.",
+        "normalize": null,
+        "normalizeFallback": "Mått 50x20-30 cm, fyrhjulingen 25x8-12.",
+        "isNormalized": false
+      },
+      {
+        "input": "Bild 10x20 cm, ram 12x18.",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Bild 10x20 cm, ram 12x18.",
+        "normalize": null,
+        "normalizeFallback": "Bild 10x20 cm, ram 12x18.",
+        "isNormalized": false
+      },
+      {
+        "input": "Kurs 1.205/55R16 rad",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "Kurs 1.205/55R16 rad",
+        "normalize": null,
+        "normalizeFallback": "Kurs 1.205/55R16 rad",
+        "isNormalized": false
+      },
+      {
+        "input": "11.0-28",
+        "valid": true,
+        "isValid": true,
+        "format": "11.0-28",
+        "formatFallback": "11.0-28",
+        "normalize": "11.0-28",
+        "normalizeFallback": "11.0-28",
+        "isNormalized": true,
+        "toString": "11.0-28",
+        "toNormalizedString": "11.0-28",
+        "masked": "****-**",
+        "toStringSv": "11.0-28",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "11.0",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "D",
+          "RimDiameterInches": "28",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "11.0-28"
+        }
+      },
+      {
+        "input": "8.5-14",
+        "valid": true,
+        "isValid": true,
+        "format": "8.5-14",
+        "formatFallback": "8.5-14",
+        "normalize": "8.5-14",
+        "normalizeFallback": "8.5-14",
+        "isNormalized": true,
+        "toString": "8.5-14",
+        "toNormalizedString": "8.5-14",
+        "masked": "***-**",
+        "toStringSv": "8.5-14",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "8.5",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "D",
+          "RimDiameterInches": "14",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "8.5-14"
+        }
+      },
+      {
+        "input": "12R22.5",
+        "valid": true,
+        "isValid": true,
+        "format": "12 R 22.5",
+        "formatFallback": "12 R 22.5",
+        "normalize": "12R22.5",
+        "normalizeFallback": "12R22.5",
+        "isNormalized": true,
+        "toString": "12 R 22.5",
+        "toNormalizedString": "12R22.5",
+        "masked": "**R****",
+        "toStringSv": "12 R 22.5",
+        "properties": {
+          "WidthMm": null,
+          "WidthInches": "12",
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 3,
+          "Construction": "R",
+          "RimDiameterInches": "22.5",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "12R22.5"
+        }
+      },
+      {
+        "input": "185R14",
+        "valid": true,
+        "isValid": true,
+        "format": "185 R 14",
+        "formatFallback": "185 R 14",
+        "normalize": "185R14",
+        "normalizeFallback": "185R14",
+        "isNormalized": true,
+        "toString": "185 R 14",
+        "toNormalizedString": "185R14",
+        "masked": "***R**",
+        "toStringSv": "185 R 14",
+        "properties": {
+          "WidthMm": 185,
+          "WidthInches": null,
+          "AspectRatio": null,
+          "OverallDiameterInches": null,
+          "Notation": 2,
+          "Construction": "R",
+          "RimDiameterInches": "14",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "185R14"
+        }
+      },
+      {
+        "input": "480/70R38",
+        "valid": true,
+        "isValid": true,
+        "format": "480/70 R 38",
+        "formatFallback": "480/70 R 38",
+        "normalize": "480/70R38",
+        "normalizeFallback": "480/70R38",
+        "isNormalized": true,
+        "toString": "480/70 R 38",
+        "toNormalizedString": "480/70R38",
+        "masked": "***/**R**",
+        "toStringSv": "480/70 R 38",
+        "properties": {
+          "WidthMm": 480,
+          "WidthInches": null,
+          "AspectRatio": 70,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "38",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "480/70R38"
+        }
+      },
+      {
+        "input": "650/65R42",
+        "valid": true,
+        "isValid": true,
+        "format": "650/65 R 42",
+        "formatFallback": "650/65 R 42",
+        "normalize": "650/65R42",
+        "normalizeFallback": "650/65R42",
+        "isNormalized": true,
+        "toString": "650/65 R 42",
+        "toNormalizedString": "650/65R42",
+        "masked": "***/**R**",
+        "toStringSv": "650/65 R 42",
+        "properties": {
+          "WidthMm": 650,
+          "WidthInches": null,
+          "AspectRatio": 65,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "42",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "650/65R42"
+        }
+      },
+      {
+        "input": "380/85R28",
+        "valid": true,
+        "isValid": true,
+        "format": "380/85 R 28",
+        "formatFallback": "380/85 R 28",
+        "normalize": "380/85R28",
+        "normalizeFallback": "380/85R28",
+        "isNormalized": true,
+        "toString": "380/85 R 28",
+        "toNormalizedString": "380/85R28",
+        "masked": "***/**R**",
+        "toStringSv": "380/85 R 28",
+        "properties": {
+          "WidthMm": 380,
+          "WidthInches": null,
+          "AspectRatio": 85,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "28",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "380/85R28"
+        }
+      },
+      {
+        "input": "600/50R22.5",
+        "valid": true,
+        "isValid": true,
+        "format": "600/50 R 22.5",
+        "formatFallback": "600/50 R 22.5",
+        "normalize": "600/50R22.5",
+        "normalizeFallback": "600/50R22.5",
+        "isNormalized": true,
+        "toString": "600/50 R 22.5",
+        "toNormalizedString": "600/50R22.5",
+        "masked": "***/**R****",
+        "toStringSv": "600/50 R 22.5",
+        "properties": {
+          "WidthMm": 600,
+          "WidthInches": null,
+          "AspectRatio": 50,
+          "OverallDiameterInches": null,
+          "Notation": 1,
+          "Construction": "R",
+          "RimDiameterInches": "22.5",
+          "IsCommercial": false,
+          "LoadIndex": null,
+          "DualLoadIndex": null,
+          "SpeedRating": null,
+          "Value": "600/50R22.5"
+        }
+      },
+      {
+        "input": "5R10",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "5R10",
+        "normalize": null,
+        "normalizeFallback": "5R10",
+        "isNormalized": false
+      },
+      {
+        "input": "10D12",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "10D12",
+        "normalize": null,
+        "normalizeFallback": "10D12",
+        "isNormalized": false
+      },
+      {
+        "input": "8D15",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "8D15",
+        "normalize": null,
+        "normalizeFallback": "8D15",
+        "isNormalized": false
+      },
+      {
+        "input": "12-22.5",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "12-22.5",
+        "normalize": null,
+        "normalizeFallback": "12-22.5",
+        "isNormalized": false
+      },
+      {
+        "input": "480/70D38",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "480/70D38",
+        "normalize": null,
+        "normalizeFallback": "480/70D38",
+        "isNormalized": false
+      },
+      {
+        "input": "205/55R28",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "205/55R28",
+        "normalize": null,
+        "normalizeFallback": "205/55R28",
+        "isNormalized": false
+      },
+      {
+        "input": "401/55R19",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "401/55R19",
+        "normalize": null,
+        "normalizeFallback": "401/55R19",
+        "isNormalized": false
+      },
+      {
+        "input": "２０５/５５R１６",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "２０５/５５R１６",
+        "normalize": null,
+        "normalizeFallback": "２０５/５５R１６",
+        "isNormalized": false
+      },
+      {
+        "input": "205/55R١٦",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "205/55R١٦",
+        "normalize": null,
+        "normalizeFallback": "205/55R١٦",
         "isNormalized": false
       }
     ],
@@ -22616,6 +24875,49 @@
             "confidence": "High"
           }
         ]
+      },
+      {
+        "text": "Traktor med 11.00-28 bak, släpet har 155R13 och fyrhjulingen 25x8-12.",
+        "candidates": [
+          {
+            "text": "155R13",
+            "start": 37,
+            "length": 6,
+            "normalized": "155R13",
+            "formatted": "155 R 13",
+            "masked": "***R**",
+            "category": "Vehicle",
+            "typeName": "TireDimension",
+            "confidence": "Medium"
+          }
+        ]
+      },
+      {
+        "text": "Traktor med 11.00-28 bak, släpet har 155R13 och jeepen 31x10.50R15.",
+        "candidates": [
+          {
+            "text": "155R13",
+            "start": 37,
+            "length": 6,
+            "normalized": "155R13",
+            "formatted": "155 R 13",
+            "masked": "***R**",
+            "category": "Vehicle",
+            "typeName": "TireDimension",
+            "confidence": "Medium"
+          },
+          {
+            "text": "31x10.50R15",
+            "start": 55,
+            "length": 11,
+            "normalized": "31x10.50R15",
+            "formatted": "31x10.50 R 15",
+            "masked": "**x*****R**",
+            "category": "Vehicle",
+            "typeName": "TireDimension",
+            "confidence": "Medium"
+          }
+        ]
       }
     ]
   },
@@ -22631,16 +24933,56 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Wmi", "type": "String", "nullable": true },
-      { "name": "Vds", "type": "String", "nullable": true },
-      { "name": "CheckDigit", "type": "Char", "nullable": false },
-      { "name": "Vis", "type": "String", "nullable": true },
-      { "name": "ModelYearCode", "type": "Char", "nullable": false },
-      { "name": "ModelYears", "type": "IReadOnlyList`1", "nullable": true },
-      { "name": "AssemblyPlantCode", "type": "Char", "nullable": false },
-      { "name": "SequentialNumber", "type": "String", "nullable": true },
-      { "name": "HasValidCheckDigit", "type": "Boolean", "nullable": false }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Wmi",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Vds",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "CheckDigit",
+        "type": "Char",
+        "nullable": false
+      },
+      {
+        "name": "Vis",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "ModelYearCode",
+        "type": "Char",
+        "nullable": false
+      },
+      {
+        "name": "ModelYears",
+        "type": "IReadOnlyList`1",
+        "nullable": true
+      },
+      {
+        "name": "AssemblyPlantCode",
+        "type": "Char",
+        "nullable": false
+      },
+      {
+        "name": "SequentialNumber",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "HasValidCheckDigit",
+        "type": "Boolean",
+        "nullable": false
+      }
     ],
     "statics": [
       "TryParse(String input, out VehicleIdentificationNumber result) -> Boolean",
@@ -23482,17 +25824,61 @@
       ]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "Formatted", "type": "String", "nullable": true },
-      { "name": "Scheme", "type": "WatercraftIdentificationNumberScheme", "nullable": false },
-      { "name": "CountryCode", "type": "String", "nullable": true },
-      { "name": "Country", "type": "Country", "nullable": true },
-      { "name": "ManufacturerCode", "type": "String", "nullable": true },
-      { "name": "SerialNumber", "type": "String", "nullable": true },
-      { "name": "ProductionMonthCode", "type": "Char", "nullable": false },
-      { "name": "ProductionMonth", "type": "Int32", "nullable": false },
-      { "name": "ProductionYearDigit", "type": "Int32", "nullable": false },
-      { "name": "ModelYearDigits", "type": "String", "nullable": true }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Formatted",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Scheme",
+        "type": "WatercraftIdentificationNumberScheme",
+        "nullable": false
+      },
+      {
+        "name": "CountryCode",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "Country",
+        "type": "Country",
+        "nullable": true
+      },
+      {
+        "name": "ManufacturerCode",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "SerialNumber",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "ProductionMonthCode",
+        "type": "Char",
+        "nullable": false
+      },
+      {
+        "name": "ProductionMonth",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "ProductionYearDigit",
+        "type": "Int32",
+        "nullable": false
+      },
+      {
+        "name": "ModelYearDigits",
+        "type": "String",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out WatercraftIdentificationNumber result) -> Boolean",
@@ -27508,7 +29894,10 @@
         "text": "Bil med VIN ABCDEFGH123456789, 190 hk, 1969 cc och mätarställning 12 500 mil.",
         "candidates": []
       },
-      { "text": "Förbrukning 5,2 l/100km, CO2 137 g/km och inget skrovnummer.", "candidates": [] },
+      {
+        "text": "Förbrukning 5,2 l/100km, CO2 137 g/km och inget skrovnummer.",
+        "candidates": []
+      },
       {
         "text": "Inget av intresse här, bara text utan siffror eller identifierare.",
         "candidates": []
@@ -27561,8 +29950,14 @@
           }
         ]
       },
-      { "text": "Part NL-HXAB7A33G506-2", "candidates": [] },
-      { "text": "Order ZZZ00001M020", "candidates": [] },
+      {
+        "text": "Part NL-HXAB7A33G506-2",
+        "candidates": []
+      },
+      {
+        "text": "Order ZZZ00001M020",
+        "candidates": []
+      },
       {
         "text": "Två båtar: NL-HXAB7A33G506 och ZZZ00001A020, samt UK-HXAB7A33G506.",
         "candidates": [
@@ -27718,7 +30113,10 @@
           }
         ]
       },
-      { "text": "Skrov: se-kıx4567ai925 och uſ-zzz00001a020.", "candidates": [] }
+      {
+        "text": "Skrov: se-kıx4567ai925 och uſ-zzz00001a020.",
+        "candidates": []
+      }
     ]
   },
   "WheelRimDimension": {
@@ -27729,10 +30127,36 @@
       "sources": ["https://en.wikipedia.org/wiki/Wheel_sizing", "https://www.etrto.org/"]
     },
     "properties": [
-      { "name": "Value", "type": "String", "nullable": true },
-      { "name": "DiameterInches", "type": "Decimal", "nullable": false },
-      { "name": "WidthInches", "type": "Decimal", "nullable": false },
-      { "name": "FlangeType", "type": "String", "nullable": true }
+      {
+        "name": "Value",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "DiameterInches",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "WidthInches",
+        "type": "Decimal",
+        "nullable": false
+      },
+      {
+        "name": "FlangeType",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "HumpCode",
+        "type": "String",
+        "nullable": true
+      },
+      {
+        "name": "OffsetMm",
+        "type": "Int32",
+        "nullable": true
+      }
     ],
     "statics": [
       "TryParse(String input, out WheelRimDimension result) -> Boolean",
@@ -27822,7 +30246,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27842,7 +30268,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27862,7 +30290,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27882,7 +30312,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27902,7 +30334,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27922,7 +30356,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27942,7 +30378,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27962,7 +30400,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -27982,7 +30422,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9.00",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28002,7 +30444,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9.00",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28022,7 +30466,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9.00",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28042,7 +30488,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9.00",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28062,7 +30510,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28082,7 +30532,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28102,7 +30554,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28122,7 +30576,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28142,7 +30598,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28162,7 +30620,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28182,7 +30642,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28202,7 +30664,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28222,7 +30686,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28242,7 +30708,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28262,7 +30730,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28282,7 +30752,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28302,7 +30774,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28322,7 +30796,9 @@
           "Value": "18x7J",
           "DiameterInches": "18.0",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28342,7 +30818,9 @@
           "Value": "18x7J",
           "DiameterInches": "18.0",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28362,7 +30840,9 @@
           "Value": "18x7J",
           "DiameterInches": "18.0",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28382,7 +30862,9 @@
           "Value": "18x7J",
           "DiameterInches": "18.0",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28402,7 +30884,9 @@
           "Value": "18x7J",
           "DiameterInches": "18.0",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28422,7 +30906,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28442,7 +30928,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28462,7 +30950,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28482,7 +30972,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28502,7 +30994,9 @@
           "Value": "10x3",
           "DiameterInches": "10",
           "WidthInches": "3",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28522,7 +31016,9 @@
           "Value": "10x3",
           "DiameterInches": "10",
           "WidthInches": "3",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28542,7 +31038,9 @@
           "Value": "10x3",
           "DiameterInches": "10",
           "WidthInches": "3",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28562,7 +31060,9 @@
           "Value": "26x16",
           "DiameterInches": "26",
           "WidthInches": "16",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28582,7 +31082,9 @@
           "Value": "26x16",
           "DiameterInches": "26",
           "WidthInches": "16",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28602,7 +31104,9 @@
           "Value": "26x16",
           "DiameterInches": "26",
           "WidthInches": "16",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28622,7 +31126,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28642,7 +31148,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28662,7 +31170,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28682,7 +31192,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -28702,7 +31214,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29072,7 +31586,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29092,7 +31608,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29112,7 +31630,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29132,7 +31652,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29152,7 +31674,9 @@
           "Value": "18x7J",
           "DiameterInches": "18",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29172,7 +31696,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29192,7 +31718,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29212,7 +31740,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29232,7 +31762,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29252,7 +31784,9 @@
           "Value": "16x6.5J",
           "DiameterInches": "16",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29272,7 +31806,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29292,7 +31828,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29312,7 +31850,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29332,7 +31872,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29352,7 +31894,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29372,7 +31916,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29392,7 +31938,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29412,7 +31960,9 @@
           "Value": "22.5x9",
           "DiameterInches": "22.5",
           "WidthInches": "9",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29432,7 +31982,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29452,7 +32004,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29472,7 +32026,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29492,7 +32048,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29512,7 +32070,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29532,7 +32092,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29552,7 +32114,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29572,7 +32136,9 @@
           "Value": "16x7J",
           "DiameterInches": "16",
           "WidthInches": "7",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29622,7 +32188,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29642,7 +32210,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29662,7 +32232,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29682,7 +32254,9 @@
           "Value": "15x6JJ",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "JJ"
+          "FlangeType": "JJ",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29702,7 +32276,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29722,7 +32298,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29742,7 +32320,9 @@
           "Value": "20x8",
           "DiameterInches": "20",
           "WidthInches": "8",
-          "FlangeType": ""
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29762,7 +32342,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29782,7 +32364,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29802,7 +32386,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29822,7 +32408,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29842,7 +32430,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29862,7 +32452,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29882,7 +32474,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29902,7 +32496,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29922,7 +32518,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -29942,7 +32540,9 @@
           "Value": "15x6.5J",
           "DiameterInches": "15",
           "WidthInches": "6.5",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -30092,7 +32692,9 @@
           "Value": "15x6J",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -30112,7 +32714,9 @@
           "Value": "15x6J",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -30132,7 +32736,9 @@
           "Value": "15x6J",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       },
       {
@@ -30152,7 +32758,393 @@
           "Value": "15x6J",
           "DiameterInches": "15",
           "WidthInches": "6",
-          "FlangeType": "J"
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "6.5Jx16 ET51",
+        "valid": true,
+        "isValid": true,
+        "format": "16 x 6.5 J ET51",
+        "formatFallback": "16 x 6.5 J ET51",
+        "normalize": "16x6.5J ET51",
+        "normalizeFallback": "16x6.5J ET51",
+        "isNormalized": false,
+        "toString": "16 x 6.5 J ET51",
+        "toNormalizedString": "16x6.5J ET51",
+        "masked": "** x *** J ET**",
+        "toStringSv": "16 x 6.5 J ET51",
+        "properties": {
+          "Value": "16x6.5J ET51",
+          "DiameterInches": "16",
+          "WidthInches": "6.5",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": 51
+        }
+      },
+      {
+        "input": "6.50J15",
+        "valid": true,
+        "isValid": true,
+        "format": "15 x 6.5 J",
+        "formatFallback": "15 x 6.5 J",
+        "normalize": "15x6.5J",
+        "normalizeFallback": "15x6.5J",
+        "isNormalized": false,
+        "toString": "15 x 6.5 J",
+        "toNormalizedString": "15x6.5J",
+        "masked": "** x **** J",
+        "toStringSv": "15 x 6.5 J",
+        "properties": {
+          "Value": "15x6.5J",
+          "DiameterInches": "15",
+          "WidthInches": "6.50",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "6.00 J 15 - 44",
+        "valid": true,
+        "isValid": true,
+        "format": "15 x 6 J ET44",
+        "formatFallback": "15 x 6 J ET44",
+        "normalize": "15x6J ET44",
+        "normalizeFallback": "15x6J ET44",
+        "isNormalized": false,
+        "toString": "15 x 6 J ET44",
+        "toNormalizedString": "15x6J ET44",
+        "masked": "** x **** J ET**",
+        "toStringSv": "15 x 6 J ET44",
+        "properties": {
+          "Value": "15x6J ET44",
+          "DiameterInches": "15",
+          "WidthInches": "6.00",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": 44
+        }
+      },
+      {
+        "input": "6Jx15H2",
+        "valid": true,
+        "isValid": true,
+        "format": "15 x 6 J H2",
+        "formatFallback": "15 x 6 J H2",
+        "normalize": "15x6JH2",
+        "normalizeFallback": "15x6JH2",
+        "isNormalized": false,
+        "toString": "15 x 6 J H2",
+        "toNormalizedString": "15x6JH2",
+        "masked": "** x * J H2",
+        "toStringSv": "15 x 6 J H2",
+        "properties": {
+          "Value": "15x6JH2",
+          "DiameterInches": "15",
+          "WidthInches": "6",
+          "FlangeType": "J",
+          "HumpCode": "H2",
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "11.75x22.5",
+        "valid": true,
+        "isValid": true,
+        "format": "22.5 x 11.75",
+        "formatFallback": "22.5 x 11.75",
+        "normalize": "22.5x11.75",
+        "normalizeFallback": "22.5x11.75",
+        "isNormalized": false,
+        "toString": "22.5 x 11.75",
+        "toNormalizedString": "22.5x11.75",
+        "masked": "**** x *****",
+        "toStringSv": "22.5 x 11.75",
+        "properties": {
+          "Value": "22.5x11.75",
+          "DiameterInches": "22.5",
+          "WidthInches": "11.75",
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "16x6.5J ET-10",
+        "valid": true,
+        "isValid": true,
+        "format": "16 x 6.5 J ET-10",
+        "formatFallback": "16 x 6.5 J ET-10",
+        "normalize": "16x6.5J ET-10",
+        "normalizeFallback": "16x6.5J ET-10",
+        "isNormalized": true,
+        "toString": "16 x 6.5 J ET-10",
+        "toNormalizedString": "16x6.5J ET-10",
+        "masked": "** x *** J ET***",
+        "toStringSv": "16 x 6.5 J ET-10",
+        "properties": {
+          "Value": "16x6.5J ET-10",
+          "DiameterInches": "16",
+          "WidthInches": "6.5",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": -10
+        }
+      },
+      {
+        "input": "15x6JH2 ET45",
+        "valid": true,
+        "isValid": true,
+        "format": "15 x 6 J H2 ET45",
+        "formatFallback": "15 x 6 J H2 ET45",
+        "normalize": "15x6JH2 ET45",
+        "normalizeFallback": "15x6JH2 ET45",
+        "isNormalized": true,
+        "toString": "15 x 6 J H2 ET45",
+        "toNormalizedString": "15x6JH2 ET45",
+        "masked": "** x * J H2 ET**",
+        "toStringSv": "15 x 6 J H2 ET45",
+        "properties": {
+          "Value": "15x6JH2 ET45",
+          "DiameterInches": "15",
+          "WidthInches": "6",
+          "FlangeType": "J",
+          "HumpCode": "H2",
+          "OffsetMm": 45
+        }
+      },
+      {
+        "input": "16x6.5J ET500",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "16x6.5J ET500",
+        "normalize": null,
+        "normalizeFallback": "16x6.5J ET500",
+        "isNormalized": false
+      },
+      {
+        "input": "16x6.5J ET",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "16x6.5J ET",
+        "normalize": null,
+        "normalizeFallback": "16x6.5J ET",
+        "isNormalized": false
+      },
+      {
+        "input": "6.5 16",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "6.5 16",
+        "normalize": null,
+        "normalizeFallback": "6.5 16",
+        "isNormalized": false
+      },
+      {
+        "input": "18x20J ET40",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "18x20J ET40",
+        "normalize": null,
+        "normalizeFallback": "18x20J ET40",
+        "isNormalized": false
+      },
+      {
+        "input": "16x6.5J ET51",
+        "valid": true,
+        "isValid": true,
+        "format": "16 x 6.5 J ET51",
+        "formatFallback": "16 x 6.5 J ET51",
+        "normalize": "16x6.5J ET51",
+        "normalizeFallback": "16x6.5J ET51",
+        "isNormalized": true,
+        "toString": "16 x 6.5 J ET51",
+        "toNormalizedString": "16x6.5J ET51",
+        "masked": "** x *** J ET**",
+        "toStringSv": "16 x 6.5 J ET51",
+        "properties": {
+          "Value": "16x6.5J ET51",
+          "DiameterInches": "16",
+          "WidthInches": "6.5",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": 51
+        }
+      },
+      {
+        "input": "16x6.5J ET45",
+        "valid": true,
+        "isValid": true,
+        "format": "16 x 6.5 J ET45",
+        "formatFallback": "16 x 6.5 J ET45",
+        "normalize": "16x6.5J ET45",
+        "normalizeFallback": "16x6.5J ET45",
+        "isNormalized": true,
+        "toString": "16 x 6.5 J ET45",
+        "toNormalizedString": "16x6.5J ET45",
+        "masked": "** x *** J ET**",
+        "toStringSv": "16 x 6.5 J ET45",
+        "properties": {
+          "Value": "16x6.5J ET45",
+          "DiameterInches": "16",
+          "WidthInches": "6.5",
+          "FlangeType": "J",
+          "HumpCode": null,
+          "OffsetMm": 45
+        }
+      },
+      {
+        "input": "25x8-12",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "25x8-12",
+        "normalize": null,
+        "normalizeFallback": "25x8-12",
+        "isNormalized": false
+      },
+      {
+        "input": "16x6.5-44",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "16x6.5-44",
+        "normalize": null,
+        "normalizeFallback": "16x6.5-44",
+        "isNormalized": false
+      },
+      {
+        "input": "16x6.5J-44",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "16x6.5J-44",
+        "normalize": null,
+        "normalizeFallback": "16x6.5J-44",
+        "isNormalized": false
+      },
+      {
+        "input": "6.00J15-44",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "6.00J15-44",
+        "normalize": null,
+        "normalizeFallback": "6.00J15-44",
+        "isNormalized": false
+      },
+      {
+        "input": "6x15 - 44",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "6x15 - 44",
+        "normalize": null,
+        "normalizeFallback": "6x15 - 44",
+        "isNormalized": false
+      },
+      {
+        "input": "10x20",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "10x20",
+        "normalize": null,
+        "normalizeFallback": "10x20",
+        "isNormalized": false
+      },
+      {
+        "input": "12x18",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "12x18",
+        "normalize": null,
+        "normalizeFallback": "12x18",
+        "isNormalized": false
+      },
+      {
+        "input": "１６x6.5J",
+        "valid": false,
+        "isValid": false,
+        "format": null,
+        "formatFallback": "１６x6.5J",
+        "normalize": null,
+        "normalizeFallback": "１６x6.5J",
+        "isNormalized": false
+      },
+      {
+        "input": "8.25x22.5",
+        "valid": true,
+        "isValid": true,
+        "format": "22.5 x 8.25",
+        "formatFallback": "22.5 x 8.25",
+        "normalize": "22.5x8.25",
+        "normalizeFallback": "22.5x8.25",
+        "isNormalized": false,
+        "toString": "22.5 x 8.25",
+        "toNormalizedString": "22.5x8.25",
+        "masked": "**** x ****",
+        "toStringSv": "22.5 x 8.25",
+        "properties": {
+          "Value": "22.5x8.25",
+          "DiameterInches": "22.5",
+          "WidthInches": "8.25",
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "9x22.5",
+        "valid": true,
+        "isValid": true,
+        "format": "22.5 x 9",
+        "formatFallback": "22.5 x 9",
+        "normalize": "22.5x9",
+        "normalizeFallback": "22.5x9",
+        "isNormalized": false,
+        "toString": "22.5 x 9",
+        "toNormalizedString": "22.5x9",
+        "masked": "**** x *",
+        "toStringSv": "22.5 x 9",
+        "properties": {
+          "Value": "22.5x9",
+          "DiameterInches": "22.5",
+          "WidthInches": "9",
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
+        }
+      },
+      {
+        "input": "6x15",
+        "valid": true,
+        "isValid": true,
+        "format": "15 x 6",
+        "formatFallback": "15 x 6",
+        "normalize": "15x6",
+        "normalizeFallback": "15x6",
+        "isNormalized": false,
+        "toString": "15 x 6",
+        "toNormalizedString": "15x6",
+        "masked": "** x *",
+        "toStringSv": "15 x 6",
+        "properties": {
+          "Value": "15x6",
+          "DiameterInches": "15",
+          "WidthInches": "6",
+          "FlangeType": "",
+          "HumpCode": null,
+          "OffsetMm": null
         }
       }
     ],
