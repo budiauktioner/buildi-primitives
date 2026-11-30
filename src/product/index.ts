@@ -11,7 +11,8 @@ export { ClothingGender, type ClothingGenderFormatOptions } from "./clothing-gen
 export { ClothingSeason, type ClothingSeasonFormatOptions } from "./clothing-season.js";
 export { ClothingSize, type ClothingSizeFormatOptions } from "./clothing-size.js";
 export { ClothingSizeSystem } from "./clothing-size-system.js";
-export { Color, type ColorFormatOptions } from "./color.js";
+export { Color, ColorFinish, type ColorFormatOptions } from "./color.js";
+export { ColorCombination, type ColorCombinationFormatOptions } from "./color-combination.js";
 export { DisplayPanelType, type DisplayPanelTypeFormatOptions } from "./display-panel-type.js";
 export { ElectricalPhase, type ElectricalPhaseFormatOptions } from "./electrical-phase.js";
 export { EnergyScale } from "./energy-scale.js";
@@ -65,6 +66,7 @@ export {
   maskClothingFit,
   maskClothingSeason,
   maskColor,
+  maskColorCombination,
   maskDisplayPanelType,
   maskElectricalPhase,
   maskGtin12,

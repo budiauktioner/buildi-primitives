@@ -78,6 +78,7 @@ const NESTED_PROPERTY_TYPES = new Set([
   "FuelConsumptionNorm",
   "EuVehicleCategory",
   "Country",
+  "FuelType",
 ]);
 
 /** The .NET run that produced these vectors used the invariant English culture. */

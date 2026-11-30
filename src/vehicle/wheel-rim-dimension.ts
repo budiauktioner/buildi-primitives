@@ -23,6 +23,11 @@ const ET_OFFSET = String.raw`(?:\s*ET\s*(?<et>-?[0-9]{1,3}))?`;
 const OFFSET = String.raw`(?:\s*ET\s*(?<et>-?[0-9]{1,3})|\s+-\s*(?<dash>[0-9]{1,3}))?`;
 const TRUCK_RIM_DIAMETERS: readonly string[] = ["17.5", "19.5", "22.5", "24.5"];
 
+const INCH_MARKER = /["”″]|(?<!\p{L})[Tt][Uu][Mm][Ss]?(?!\p{L})/gu;
+
+const DIAMETER_ONLY_PATTERN =
+  /^\s*(?:[Rr]\s*(?<r>[0-9]{2}(?:[.,][0-9])?)|(?<marked>[0-9]{2}(?:[.,][0-9])?)\s*(?:["”″]|[Tt][Uu][Mm][Ss]?))\s*$/u;
+
 const NORMAL_PATTERN = new RegExp(
   String.raw`^\s*(?<diameter>[0-9]{2}(?:[.,][0-9]{1,2})?)\s*[x×]\s*(?<width>[0-9]{1,2}(?:[.,][0-9]{1,2})?)\s*` +
     FLANGE +
@@ -57,6 +62,10 @@ const SCAN_PATTERN =
  * flange letter, a width-first reading is only used for truck rims (`11.75x22.5`), so `6x15`
  * swaps to `15x6` while `10x20` stays a 10-inch rim that is 20 inches wide and is rejected.
  *
+ * Inch marks and the Swedish word `tum` are ignored (`17"x7"`, `17 tum x 7,5`, `17x7,5 tum`).
+ * A diameter on its own parses when it is marked as such, `R17`, `17"` or `17 tum`, and is a
+ * whole inch or a truck size such as `22.5`; then {@link WheelRimDimension.widthInches} is `null`.
+ *
  * Sources:
  * - https://en.wikipedia.org/wiki/Wheel_sizing
  * - https://www.etrto.org/
@@ -72,7 +81,7 @@ export class WheelRimDimension {
     ]),
   });
 
-  /** Normalized compact form, e.g. `18x7J`. */
+  /** Normalized compact form, e.g. `18x7J`, or `R17` when only the diameter is known. */
   readonly value: string;
 
   /** Flange type code, e.g. `J` or `JJ`, or an empty string when unspecified. */
@@ -85,11 +94,11 @@ export class WheelRimDimension {
   readonly offsetMm: number | null;
 
   private readonly exactDiameter: Decimal;
-  private readonly exactWidth: Decimal;
+  private readonly exactWidth: Decimal | null;
 
   private constructor(
     diameter: Decimal,
-    width: Decimal,
+    width: Decimal | null,
     flangeType: string,
     humpCode: string | null,
     offsetMm: number | null,
@@ -107,14 +116,27 @@ export class WheelRimDimension {
     return this.exactDiameter.toNumber();
   }
 
-  /** Rim width in inches, e.g. `7`. */
-  get widthInches(): number {
-    return this.exactWidth.toNumber();
+  /** Rim width in inches, e.g. `7`, or `null` when only the diameter is given, e.g. `R17`. */
+  get widthInches(): number | null {
+    return this.exactWidth?.toNumber() ?? null;
   }
 
   static tryParse(input: string | null | undefined): WheelRimDimension | null {
     if (input == null || input.trim().length === 0) return null;
-    const trimmed = sanitizeInput(input).trim();
+    const sanitized = sanitizeInput(input).trim();
+
+    const diameterOnly = DIAMETER_ONLY_PATTERN.exec(sanitized);
+    if (diameterOnly !== null) {
+      const d = decimalOf(diameterOnly.groups!["r"] ?? diameterOnly.groups!["marked"]!);
+      if (d === null || d.compareTo(MIN_DIAMETER) < 0 || d.compareTo(MAX_DIAMETER) > 0) return null;
+      const whole = d.compareTo(d.round(0)) === 0;
+      if (!whole && !TRUCK_RIM_DIAMETERS.some((v) => d.compareTo(Decimal.parse(v)!) === 0)) {
+        return null;
+      }
+      return new WheelRimDimension(d, null, "", null, null);
+    }
+
+    const trimmed = sanitized.replace(INCH_MARKER, " ").trim();
 
     const normal = NORMAL_PATTERN.exec(trimmed);
     const fromNormal = normal === null ? null : WheelRimDimension.create(normal);
@@ -163,7 +185,7 @@ export class WheelRimDimension {
     return WheelRimDimension.tryParse(input) !== null;
   }
 
-  /** Returns the spaced display form, e.g. `18 x 7 J`, `15 x 6 J H2` or `16 x 6.5 J ET51`. */
+  /** Returns the spaced display form, e.g. `18 x 7 J`, `15 x 6 J H2`, `16 x 6.5 J ET51` or `17"`. */
   static format(
     input: string | null | undefined,
     options?: WheelRimDimensionFormatOptions,
@@ -173,7 +195,7 @@ export class WheelRimDimension {
     return fallback(input, options);
   }
 
-  /** Returns the compact form, e.g. `18x7J`, `15x6JH2` or `16x6.5J ET51`. */
+  /** Returns the compact form, e.g. `18x7J`, `15x6JH2`, `16x6.5J ET51` or `R17`. */
   static normalize(
     input: string | null | undefined,
     options?: WheelRimDimensionFormatOptions,
@@ -217,12 +239,12 @@ export class WheelRimDimension {
     return out;
   }
 
-  /** Returns the compact form, e.g. `18x7J`. */
+  /** Returns the compact form, e.g. `18x7J` or `R17`. */
   toNormalizedString(): string {
     return this.value;
   }
 
-  /** Returns the spaced display form, e.g. `18 x 7 J` or `16 x 6.5 J ET51`. */
+  /** Returns the spaced display form, e.g. `18 x 7 J`, `16 x 6.5 J ET51` or `17"`. */
   toString(): string {
     return this.build(true);
   }
@@ -231,7 +253,9 @@ export class WheelRimDimension {
     return (
       other != null &&
       this.exactDiameter.equals(other.exactDiameter) &&
-      this.exactWidth.equals(other.exactWidth) &&
+      (this.exactWidth === null
+        ? other.exactWidth === null
+        : other.exactWidth !== null && this.exactWidth.equals(other.exactWidth)) &&
       this.flangeType === other.flangeType &&
       this.humpCode === other.humpCode &&
       this.offsetMm === other.offsetMm
@@ -242,7 +266,14 @@ export class WheelRimDimension {
     if (other == null) return 1;
     const byDiameter = this.exactDiameter.compareTo(other.exactDiameter);
     if (byDiameter !== 0) return byDiameter;
-    const byWidth = this.exactWidth.compareTo(other.exactWidth);
+    const byWidth =
+      this.exactWidth === null
+        ? other.exactWidth === null
+          ? 0
+          : -1
+        : other.exactWidth === null
+          ? 1
+          : this.exactWidth.compareTo(other.exactWidth);
     if (byWidth !== 0) return byWidth;
     return (
       compareOrdinal(this.flangeType, other.flangeType) ||
@@ -253,6 +284,7 @@ export class WheelRimDimension {
 
   private build(spaced: boolean): string {
     const d = this.exactDiameter.toTrimmedString();
+    if (this.exactWidth === null) return spaced ? `${d}"` : `R${d}`;
     const w = this.exactWidth.toTrimmedString();
     const offset = this.offsetMm === null ? null : `ET${this.offsetMm}`;
     if (spaced) {
@@ -265,18 +297,19 @@ export class WheelRimDimension {
   }
 
   /** @internal Exposes the parsed scale, which masking mirrors star for star. */
-  get _exactParts(): { diameter: Decimal; width: Decimal } {
+  get _exactParts(): { diameter: Decimal; width: Decimal | null } {
     return { diameter: this.exactDiameter, width: this.exactWidth };
   }
 }
 
 /**
  * Returns a masked rim dimension keeping the flange and hump codes, e.g. `18x7J` becomes
- * `** x * J` and `16x6.5J ET51` becomes `** x *** J ET**`.
+ * `** x * J`, `16x6.5J ET51` becomes `** x *** J ET**` and `R17` becomes `R**`.
  */
 export function maskWheelRimDimension(dimension: WheelRimDimension): string {
   const { diameter, width } = dimension._exactParts;
   const d = "*".repeat(diameter.toString().length);
+  if (width === null) return `R${d}`;
   const w = "*".repeat(width.toString().length);
   let masked =
     dimension.flangeType.length > 0 ? `${d} x ${w} ${dimension.flangeType}` : `${d} x ${w}`;

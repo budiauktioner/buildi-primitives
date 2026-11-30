@@ -273,10 +273,7 @@ function normalizeLookupKey(value: string): string {
 }
 
 const ALIASES: readonly (readonly [FuelType, readonly string[]])[] = [
-  [
-    FuelType.Petrol,
-    ["95", "98", "be", "bensin", "blyfri", "blyfri bensin", "gas", "gasoline", "petrol"],
-  ],
+  [FuelType.Petrol, ["95", "98", "be", "bensin", "blyfri", "blyfri bensin", "gasoline", "petrol"]],
   [FuelType.Diesel, ["di", "diesel", "dieselbränsle", "dieselolja"]],
   [
     FuelType.Electric,
@@ -292,6 +289,7 @@ const ALIASES: readonly (readonly [FuelType, readonly string[]])[] = [
       "cng",
       "compressed natural gas",
       "fordonsgas",
+      "gas",
       "komprimerad naturgas",
       "natural gas",
       "naturgas",

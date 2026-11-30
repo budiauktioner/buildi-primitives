@@ -11,6 +11,8 @@ const MAX_YEAR = 9999;
 
 const ISO_LIKE_PATTERN =
   /^\s*(?<year>\d{4})[-/](?<month>0?[1-9]|1[0-2])(?:[-/](?<day>0?[1-9]|[12]\d|3[01]))?\s*$/u;
+const COMPACT_PATTERN =
+  /^\s*(?<year>(?:19|20)[0-9]{2})(?<month>0[1-9]|1[0-2])(?<day>0[1-9]|[12][0-9]|3[01])?\s*$/u;
 const MONTH_YEAR_NUMERIC_PATTERN = /^\s*(?<month>0?[1-9]|1[0-2])[-/](?<year>\d{4})\s*$/u;
 const MONTH_NAME_YEAR_PATTERN = /^\s*(?<name>[A-Za-zÅÄÖåäö]+\.?)\s+(?<year>\d{4})\s*$/u;
 const YEAR_MONTH_NAME_PATTERN = /^\s*(?<year>\d{4})\s+(?<name>[A-Za-zÅÄÖåäö]+\.?)\s*$/u;
@@ -56,7 +58,9 @@ const MONTH_NAMES = new Map<string, number>([
  *
  * Accepts ISO 8601 (`2026-07`), a full ISO date read at month precision
  * (`2026-07-01`), slash-separated forms (`2026/07`, `07/2026`), and Swedish or
- * English month names (`juli 2026`, `Jul 2026`, `2026 July`).
+ * English month names (`juli 2026`, `Jul 2026`, `2026 July`), and the compact register
+ * forms `202607` and `20260715`, where the day is validated and then dropped. The compact
+ * forms are limited to the years 1900–2099, so `990807` is not read as the year 9908.
  *
  * Sources:
  * - https://www.iso.org/iso-8601-date-and-time-format.html
@@ -111,6 +115,18 @@ export class YearMonth {
         return null;
       }
       return build(iso.groups["year"]!, iso.groups["month"]!);
+    }
+
+    const compact = COMPACT_PATTERN.exec(trimmed);
+    if (compact?.groups !== undefined) {
+      const day = compact.groups["day"];
+      if (
+        day !== undefined &&
+        !isValidDay(compact.groups["year"]!, compact.groups["month"]!, day)
+      ) {
+        return null;
+      }
+      return build(compact.groups["year"]!, compact.groups["month"]!);
     }
 
     const monthYear = MONTH_YEAR_NUMERIC_PATTERN.exec(trimmed);

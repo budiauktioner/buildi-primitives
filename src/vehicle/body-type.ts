@@ -12,7 +12,6 @@ interface BodyTypeDef {
   readonly value: string;
   readonly englishName: string;
   readonly localizedName: string;
-  readonly rank: number;
 }
 
 /**
@@ -40,269 +39,235 @@ export class BodyType {
   readonly englishName: string;
   readonly localizedName: string;
 
-  /** @internal Position in the canonical .NET ordering, used by {@link compareTo}. */
-  private readonly rank: number;
-
   private constructor(def: BodyTypeDef) {
     this.value = def.value;
     this.englishName = def.englishName;
     this.localizedName = def.localizedName;
-    this.rank = def.rank;
   }
 
   static readonly Sedan = new BodyType({
     value: "Sedan",
     englishName: "Sedan",
     localizedName: "Sedan",
-    rank: 25,
   });
 
   static readonly Hatchback = new BodyType({
     value: "Hatchback",
     englishName: "Hatchback",
     localizedName: "Halvkombi",
-    rank: 10,
   });
 
   static readonly Stationwagon = new BodyType({
     value: "Stationwagon",
     englishName: "Station wagon",
     localizedName: "Kombi",
-    rank: 26,
   });
 
   static readonly Suv = new BodyType({
     value: "SUV",
     englishName: "SUV",
     localizedName: "Suvkombi",
-    rank: 24,
   });
 
   static readonly Crossover = new BodyType({
     value: "Crossover",
     englishName: "Crossover",
     localizedName: "Crossover",
-    rank: 6,
   });
 
   static readonly Coupe = new BodyType({
     value: "Coupe",
     englishName: "Coupé",
     localizedName: "Coupé",
-    rank: 5,
   });
 
   static readonly Convertible = new BodyType({
     value: "Convertible",
     englishName: "Convertible",
     localizedName: "Cabriolet",
-    rank: 4,
   });
 
   static readonly Roadster = new BodyType({
     value: "Roadster",
     englishName: "Roadster",
     localizedName: "Roadster",
-    rank: 23,
   });
 
   static readonly Mpv = new BodyType({
     value: "MPV",
     englishName: "MPV",
     localizedName: "Familjebuss",
-    rank: 14,
   });
 
   static readonly Minivan = new BodyType({
     value: "Minivan",
     englishName: "Minivan",
     localizedName: "Minivan",
-    rank: 16,
   });
 
   static readonly Van = new BodyType({
     value: "Van",
     englishName: "Van",
     localizedName: "Skåpbil",
-    rank: 34,
   });
 
   static readonly Pickup = new BodyType({
     value: "Pickup",
     englishName: "Pickup",
     localizedName: "Pickup",
-    rank: 21,
   });
 
   static readonly Truck = new BodyType({
     value: "Truck",
     englishName: "Truck",
     localizedName: "Lastbil",
-    rank: 33,
   });
 
   static readonly LightTruck = new BodyType({
     value: "Light truck",
     englishName: "Light truck",
     localizedName: "Lätt lastbil",
-    rank: 12,
   });
 
   static readonly Bus = new BodyType({
     value: "Bus",
     englishName: "Bus",
     localizedName: "Buss",
-    rank: 0,
   });
 
   static readonly Microcar = new BodyType({
     value: "Microcar",
     englishName: "Microcar",
     localizedName: "Mikrobil",
-    rank: 15,
   });
 
   static readonly Limousine = new BodyType({
     value: "Limousine",
     englishName: "Limousine",
     localizedName: "Limousin",
-    rank: 13,
   });
 
   static readonly Targa = new BodyType({
     value: "Targa",
     englishName: "Targa",
     localizedName: "Targa",
-    rank: 28,
   });
 
   static readonly Trailer = new BodyType({
     value: "Trailer",
     englishName: "Trailer",
     localizedName: "Släp",
-    rank: 32,
   });
 
   static readonly Motorhome = new BodyType({
     value: "Motorhome",
     englishName: "Motorhome",
     localizedName: "Husbil",
-    rank: 18,
   });
 
   static readonly Tractor = new BodyType({
     value: "Tractor",
     englishName: "Tractor",
     localizedName: "Traktor",
-    rank: 30,
   });
 
   static readonly Tipper = new BodyType({
     value: "Tipper",
     englishName: "Tipper",
     localizedName: "Tippbil",
-    rank: 29,
   });
 
   static readonly Dumper = new BodyType({
     value: "Dumper",
     englishName: "Dumper",
     localizedName: "Dumper",
-    rank: 7,
   });
 
   static readonly OffRoad = new BodyType({
     value: "Off-road",
     englishName: "Off-road vehicle",
     localizedName: "Terrängbil",
-    rank: 19,
   });
 
   static readonly Caravan = new BodyType({
     value: "Caravan",
     englishName: "Caravan",
     localizedName: "Husvagn",
-    rank: 1,
   });
 
   static readonly Motorcycle = new BodyType({
     value: "Motorcycle",
     englishName: "Motorcycle",
     localizedName: "Motorcykel",
-    rank: 17,
   });
 
   static readonly RecoveryVehicle = new BodyType({
     value: "Recovery vehicle",
     englishName: "Recovery vehicle",
     localizedName: "Bärgningsfordon",
-    rank: 22,
   });
 
   static readonly Forwarder = new BodyType({
     value: "Forwarder",
     englishName: "Forwarder",
     localizedName: "Skotare",
-    rank: 9,
   });
 
   static readonly WorkPlatform = new BodyType({
     value: "Work platform",
     englishName: "Work platform",
     localizedName: "Arbetsplattform",
-    rank: 35,
   });
 
   static readonly TractorUnit = new BodyType({
     value: "Tractor unit",
     englishName: "Tractor unit",
     localizedName: "Dragbil",
-    rank: 31,
   });
 
   static readonly Flatbed = new BodyType({
     value: "Flatbed",
     englishName: "Flatbed",
     localizedName: "Flak",
-    rank: 8,
   });
 
   static readonly HookLift = new BodyType({
     value: "Hook lift",
     englishName: "Hook lift",
     localizedName: "Lastväxlare",
-    rank: 11,
   });
 
   static readonly ContainerChassis = new BodyType({
     value: "Container chassis",
     englishName: "Container chassis",
     localizedName: "Containerchassi",
-    rank: 3,
   });
 
   static readonly Tank = new BodyType({
     value: "Tank",
     englishName: "Tank",
     localizedName: "Tank",
-    rank: 27,
   });
 
   static readonly Closed = new BodyType({
     value: "Closed",
     englishName: "Closed body",
     localizedName: "Täckt",
-    rank: 2,
   });
 
   static readonly Other = new BodyType({
     value: "Other",
     englishName: "Other",
     localizedName: "Övrigt",
-    rank: 20,
   });
 
-  /** All 36 values, in canonical order. */
+  static readonly Crane = new BodyType({
+    value: "Crane",
+    englishName: "Crane truck",
+    localizedName: "Kranbil",
+  });
+
+  /** All 37 values, in canonical order. */
   static get all(): readonly BodyType[] {
     return ALL;
   }
@@ -379,7 +344,7 @@ export class BodyType {
 
   compareTo(other: BodyType | null | undefined): number {
     if (other == null) return 1;
-    return this.rank < other.rank ? -1 : this.rank > other.rank ? 1 : 0;
+    return this.value < other.value ? -1 : this.value > other.value ? 1 : 0;
   }
 }
 
@@ -420,6 +385,7 @@ const ALL: readonly BodyType[] = [
   BodyType.Tank,
   BodyType.Closed,
   BodyType.Other,
+  BodyType.Crane,
 ];
 
 function fallback(
@@ -525,7 +491,7 @@ const ALIASES: readonly (readonly [BodyType, readonly string[]])[] = [
   [BodyType.Tractor, ["farmtractor", "jordbrukstraktor", "lantbrukstraktor", "tractor", "traktor"]],
   [
     BodyType.Tipper,
-    ["bergsdumpertippbil", "dumptruck", "tippbil", "tipper", "tippertruck", "tipplastbil"],
+    ["bergsdumpertippbil", "dumptruck", "tipp", "tippbil", "tipper", "tippertruck", "tipplastbil"],
   ],
   [
     BodyType.Dumper,
@@ -560,6 +526,7 @@ const ALIASES: readonly (readonly [BodyType, readonly string[]])[] = [
   [BodyType.Tank, ["tank", "tankbil"]],
   [BodyType.Closed, ["closed", "closedbody", "tackt"]],
   [BodyType.Other, ["other", "ovriga", "ovrigt"]],
+  [BodyType.Crane, ["crane", "cranetruck", "kran", "kranbil", "kranlastbil"]],
 ];
 
 const LOOKUP = new Map<string, BodyType>();

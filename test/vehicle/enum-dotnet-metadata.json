@@ -11,34 +11,13 @@
       ]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "MaxSignificantWaveHeightM",
-        "type": "Decimal"
-      },
-      {
-        "name": "MaxBeaufortWindForce",
-        "type": "Int32"
-      },
-      {
-        "name": "EnglishDescription",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedDescription",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "MaxSignificantWaveHeightM", "type": "Decimal" },
+      { "name": "MaxBeaufortWindForce", "type": "Int32" },
+      { "name": "EnglishDescription", "type": "String" },
+      { "name": "LocalizedDescription", "type": "String" }
     ],
     "members": [
       {
@@ -132,22 +111,10 @@
       "sources": ["https://www.transportstyrelsen.se/sv/sjofart/Fritidsbatar/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -285,22 +252,10 @@
       ]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -554,6 +509,13 @@
         "EnglishName": "Other",
         "LocalizedName": "Övrigt",
         "DisplayName": "Other"
+      },
+      {
+        "member": "Crane",
+        "Value": "Crane",
+        "EnglishName": "Crane truck",
+        "LocalizedName": "Kranbil",
+        "DisplayName": "Crane truck"
       }
     ],
     "order": [
@@ -592,7 +554,8 @@
       "ContainerChassis",
       "Tank",
       "Closed",
-      "Other"
+      "Other",
+      "Crane"
     ],
     "lookup": [
       ["sedan", "Sedan"],
@@ -660,6 +623,9 @@
       ["tackt", "Closed"],
       ["other", "Other"],
       ["ovrigt", "Other"],
+      ["crane", "Crane"],
+      ["cranetruck", "Crane"],
+      ["kranbil", "Crane"],
       ["saloon", "Sedan"],
       ["hatch", "Hatchback"],
       ["5dorrars", "Hatchback"],
@@ -707,6 +673,9 @@
       ["farmtractor", "Tractor"],
       ["lantbrukstraktor", "Tractor"],
       ["jordbrukstraktor", "Tractor"],
+      ["tipp", "Tipper"],
+      ["kran", "Crane"],
+      ["kranlastbil", "Crane"],
       ["tippertruck", "Tipper"],
       ["dumptruck", "Tipper"],
       ["tipplastbil", "Tipper"],
@@ -769,26 +738,11 @@
       ]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DrivenAxleCount",
-        "type": "Int32"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DrivenAxleCount", "type": "Int32" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -814,9 +768,17 @@
         "LocalizedName": "Bakhjulsdrift",
         "DrivenAxleCount": 1,
         "DisplayName": "Rear-wheel drive"
+      },
+      {
+        "member": "TwoWheelDrive",
+        "Value": "2WD",
+        "EnglishName": "Two-wheel drive",
+        "LocalizedName": "Tvåhjulsdrift",
+        "DrivenAxleCount": 1,
+        "DisplayName": "Two-wheel drive"
       }
     ],
-    "order": ["Awd", "Fwd", "Rwd"],
+    "order": ["Awd", "Fwd", "Rwd", "TwoWheelDrive"],
     "lookup": [
       ["awd", "Awd"],
       ["allwheeldrive", "Awd"],
@@ -827,6 +789,9 @@
       ["rwd", "Rwd"],
       ["rearwheeldrive", "Rwd"],
       ["bakhjulsdrift", "Rwd"],
+      ["2wd", "TwoWheelDrive"],
+      ["twowheeldrive", "TwoWheelDrive"],
+      ["tvahjulsdrift", "TwoWheelDrive"],
       ["awdsystem", "Awd"],
       ["flerhjulsdrift", "Awd"],
       ["fyrhjulsdriven", "Awd"],
@@ -842,7 +807,6 @@
       ["xdrive", "Awd"],
       ["sawc", "Awd"],
       ["symmetricalawd", "Awd"],
-      ["twincharger", "Awd"],
       ["framhjulsdriven", "Fwd"],
       ["framhjulsdrivet", "Fwd"],
       ["framhjul", "Fwd"],
@@ -854,6 +818,9 @@
       ["bakhjul", "Rwd"],
       ["bakdrift", "Rwd"],
       ["2wdrear", "Rwd"],
+      ["4x2", "TwoWheelDrive"],
+      ["tvahjulsdriven", "TwoWheelDrive"],
+      ["tvahjulsdrivet", "TwoWheelDrive"],
       ["reardrive", "Rwd"]
     ],
     "scanPattern": null,
@@ -872,30 +839,12 @@
       ]
     },
     "properties": [
-      {
-        "name": "EuroClass",
-        "type": "String"
-      },
-      {
-        "name": "Level",
-        "type": "Int32"
-      },
-      {
-        "name": "SubLevel",
-        "type": "String"
-      },
-      {
-        "name": "SwedishMiljoklass",
-        "type": "String"
-      },
-      {
-        "name": "IntroductionYear",
-        "type": "Int32"
-      },
-      {
-        "name": "Value",
-        "type": "String"
-      }
+      { "name": "EuroClass", "type": "String" },
+      { "name": "Level", "type": "Int32" },
+      { "name": "SubLevel", "type": "String" },
+      { "name": "SwedishMiljoklass", "type": "String" },
+      { "name": "IntroductionYear", "type": "Int32" },
+      { "name": "Value", "type": "String" }
     ],
     "members": [
       {
@@ -1118,26 +1067,11 @@
       ]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "Region",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "Region", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -1240,22 +1174,10 @@
       "sources": ["https://www.transportstyrelsen.se/", "https://www.energimyndigheten.se/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "Code",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "Code", "type": "String" }
     ],
     "members": [
       {
@@ -1433,7 +1355,6 @@
       ["annat", "Other"],
       ["övr", "Other"],
       ["gasoline", "Petrol"],
-      ["gas", "Petrol"],
       ["blyfri", "Petrol"],
       ["blyfri bensin", "Petrol"],
       ["95", "Petrol"],
@@ -1451,6 +1372,7 @@
       ["ffv", "Ethanol"],
       ["compressed natural gas", "NaturalGas"],
       ["fordonsgas", "NaturalGas"],
+      ["gas", "NaturalGas"],
       ["lng", "NaturalGas"],
       ["flytande naturgas", "NaturalGas"],
       ["liquefied natural gas", "NaturalGas"],
@@ -1502,22 +1424,10 @@
       "sources": ["https://en.wikipedia.org/wiki/Car_suspension"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -1722,6 +1632,8 @@
       ["fjader", "CoilSpring"],
       ["leaf", "LeafSpring"],
       ["blad", "LeafSpring"],
+      ["bladfjadring", "LeafSpring"],
+      ["bladfjadrar", "LeafSpring"],
       ["airspring", "Air"],
       ["pneumatic", "Air"],
       ["luftfjader", "Air"],
@@ -1773,46 +1685,16 @@
       ]
     },
     "properties": [
-      {
-        "name": "Code",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "Description",
-        "type": "String"
-      },
-      {
-        "name": "MinimumAge",
-        "type": "Int32"
-      },
-      {
-        "name": "VehicleGroup",
-        "type": "SwedishDrivingLicenseVehicleGroup"
-      },
-      {
-        "name": "IsTrailerCategory",
-        "type": "Boolean"
-      },
-      {
-        "name": "ValidityYears",
-        "type": "Int32"
-      },
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Code", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "Description", "type": "String" },
+      { "name": "MinimumAge", "type": "Int32" },
+      { "name": "VehicleGroup", "type": "SwedishDrivingLicenseVehicleGroup" },
+      { "name": "IsTrailerCategory", "type": "Boolean" },
+      { "name": "ValidityYears", "type": "Int32" },
+      { "name": "Value", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -2103,24 +1985,12 @@
     "typeInfo": null,
     "properties": [],
     "members": [
-      {
-        "member": "Unknown"
-      },
-      {
-        "member": "Moped"
-      },
-      {
-        "member": "Motorcycle"
-      },
-      {
-        "member": "Car"
-      },
-      {
-        "member": "Truck"
-      },
-      {
-        "member": "Bus"
-      }
+      { "member": "Unknown" },
+      { "member": "Moped" },
+      { "member": "Motorcycle" },
+      { "member": "Car" },
+      { "member": "Truck" },
+      { "member": "Bus" }
     ],
     "order": [],
     "lookup": [],
@@ -2137,34 +2007,13 @@
       "sources": ["https://www.transportstyrelsen.se/", "https://www.skatteverket.se/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "IntroductionYear",
-        "type": "Int32"
-      },
-      {
-        "name": "EndYear",
-        "type": "Int32"
-      },
-      {
-        "name": "EnglishDescription",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedDescription",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "IntroductionYear", "type": "Int32" },
+      { "name": "EndYear", "type": "Int32" },
+      { "name": "EnglishDescription", "type": "String" },
+      { "name": "LocalizedDescription", "type": "String" }
     ],
     "members": [
       {
@@ -2283,22 +2132,10 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "Code",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "Code", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" }
     ],
     "members": [
       {
@@ -2405,22 +2242,10 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "Code",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "Code", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" }
     ],
     "members": [
       {
@@ -2463,7 +2288,7 @@
         "Value": "EU-M",
         "Code": "EU-M",
         "EnglishName": "Moped class II",
-        "LocalizedName": "EU-moped"
+        "LocalizedName": "Moped klass II"
       },
       {
         "member": "Trailer",
@@ -2555,6 +2380,20 @@
         "Code": "MRED",
         "EnglishName": "Power vehicle",
         "LocalizedName": "Motorredskap"
+      },
+      {
+        "member": "TerrainTrailer",
+        "Value": "TGSL",
+        "Code": "TGSL",
+        "EnglishName": "Terrain trailer",
+        "LocalizedName": "Terrängsläp"
+      },
+      {
+        "member": "Moped",
+        "Value": "MOPED",
+        "Code": "MOPED",
+        "EnglishName": "Moped",
+        "LocalizedName": "Moped"
       }
     ],
     "order": [
@@ -2576,7 +2415,9 @@
       "PowerVehicleII",
       "LightTruck",
       "Tractor",
-      "PowerVehicle"
+      "PowerVehicle",
+      "TerrainTrailer",
+      "Moped"
     ],
     "lookup": [
       ["pb", "PassengerCar"],
@@ -2596,7 +2437,7 @@
       ["moped klass i", "MopedClassI"],
       ["eu-m", "MopedClassII"],
       ["moped class ii", "MopedClassII"],
-      ["eu-moped", "MopedClassII"],
+      ["moped klass ii", "MopedClassII"],
       ["sl", "Trailer"],
       ["trailer", "Trailer"],
       ["slapvagn", "Trailer"],
@@ -2636,6 +2477,10 @@
       ["mred", "PowerVehicle"],
       ["power vehicle", "PowerVehicle"],
       ["motorredskap", "PowerVehicle"],
+      ["tgsl", "TerrainTrailer"],
+      ["terrain trailer", "TerrainTrailer"],
+      ["terrangslap", "TerrainTrailer"],
+      ["moped", "Moped"],
       ["car", "PassengerCar"],
       ["bil", "PassengerCar"],
       ["lorry", "Truck"],
@@ -2648,9 +2493,9 @@
       ["moped i", "MopedClassI"],
       ["moped 1", "MopedClassI"],
       ["eu-moped klass i", "MopedClassI"],
+      ["eu-moped", "MopedClassI"],
+      ["eu moped", "MopedClassI"],
       ["eum", "MopedClassII"],
-      ["eu moped", "MopedClassII"],
-      ["moped klass ii", "MopedClassII"],
       ["moped klass 2", "MopedClassII"],
       ["moped ii", "MopedClassII"],
       ["moped 2", "MopedClassII"],
@@ -2673,11 +2518,11 @@
       ["motorredskap klass 2", "PowerVehicleII"],
       ["motorredskap ii", "PowerVehicleII"],
       ["skapbil", "LightTruck"],
-      ["moped", "MopedClassI"],
       ["tghjul", "Atv"],
       ["tgsk", "Snowmobile"],
       ["tgsno", "Snowmobile"],
-      ["tgv", "AllTerrainVehicle"]
+      ["tgv", "AllTerrainVehicle"],
+      ["terrangslapvagn", "TerrainTrailer"]
     ],
     "scanPattern": null,
     "scanIgnoreCase": null,
@@ -2692,22 +2537,10 @@
       "sources": ["https://www.transportstyrelsen.se/sv/vagtrafik/Fordon/Fordonsregler/Vinterdack/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -2860,22 +2693,10 @@
       "sources": ["https://en.wikipedia.org/wiki/Continuous_track"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -2966,22 +2787,10 @@
       "sources": ["https://www.transportstyrelsen.se/"]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -3087,6 +2896,7 @@
       ["sekvensiell", "Sequential"],
       ["semi automatisk", "SemiAutomatic"],
       ["semi automat", "SemiAutomatic"],
+      ["halvautomat", "SemiAutomatic"],
       ["halvautomatvaxlad", "SemiAutomatic"],
       ["automated manual", "SemiAutomatic"],
       ["automatiserad manuell", "Amt"],
@@ -3112,34 +2922,13 @@
       ]
     },
     "properties": [
-      {
-        "name": "Value",
-        "type": "String"
-      },
-      {
-        "name": "EnglishName",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedName",
-        "type": "String"
-      },
-      {
-        "name": "EnglishDescription",
-        "type": "String"
-      },
-      {
-        "name": "LocalizedDescription",
-        "type": "String"
-      },
-      {
-        "name": "IsElectrified",
-        "type": "Boolean"
-      },
-      {
-        "name": "DisplayName",
-        "type": "String"
-      }
+      { "name": "Value", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "EnglishDescription", "type": "String" },
+      { "name": "LocalizedDescription", "type": "String" },
+      { "name": "IsElectrified", "type": "Boolean" },
+      { "name": "DisplayName", "type": "String" }
     ],
     "members": [
       {
@@ -3370,6 +3159,131 @@
       ["phev", "PlugInHybrid"],
       ["pluginhybridelectricvehicle", "PlugInHybrid"],
       ["laddbarhybrid", "PlugInHybrid"]
+    ]
+  },
+  {
+    "type": "SwedishInspectionOutcome",
+    "typeInfo": {
+      "englishName": "Inspection Outcome",
+      "localizedName": "Besiktningsresultat",
+      "emoji": "🔧",
+      "sources": [
+        "https://transportstyrelsen.se/TSFS/TSFS%202017_54k.pdf",
+        "https://www.bilprovningen.se/arkiv/faq/besiktningsresultat--protokoll/vad-betyder-informationen-pa-besiktningsprotokollet"
+      ]
+    },
+    "properties": [
+      { "name": "Code", "type": "String" },
+      { "name": "EnglishName", "type": "String" },
+      { "name": "LocalizedName", "type": "String" },
+      { "name": "IsApproved", "type": "Boolean" },
+      { "name": "IsDrivingBan", "type": "Boolean" },
+      { "name": "RequiresReinspection", "type": "Boolean" },
+      { "name": "Value", "type": "String" }
+    ],
+    "members": [
+      {
+        "member": "Approved",
+        "Code": "GODK",
+        "EnglishName": "Approved",
+        "LocalizedName": "Godkänd",
+        "IsApproved": true,
+        "IsDrivingBan": false,
+        "RequiresReinspection": false,
+        "Value": "GODK"
+      },
+      {
+        "member": "ApprovedWithRemarks",
+        "Code": "PÅPEK",
+        "EnglishName": "Approved with remarks",
+        "LocalizedName": "Godkänd med anmärkning",
+        "IsApproved": true,
+        "IsDrivingBan": false,
+        "RequiresReinspection": false,
+        "Value": "PÅPEK"
+      },
+      {
+        "member": "Rejected",
+        "Code": "UAG",
+        "EnglishName": "Rejected, re-inspection required",
+        "LocalizedName": "Underkänd med krav på efterkontroll",
+        "IsApproved": false,
+        "IsDrivingBan": false,
+        "RequiresReinspection": true,
+        "Value": "UAG"
+      },
+      {
+        "member": "RejectedWithoutReinspection",
+        "Code": "UGK",
+        "EnglishName": "Rejected, no re-inspection required",
+        "LocalizedName": "Underkänd utan krav på efterkontroll",
+        "IsApproved": false,
+        "IsDrivingBan": false,
+        "RequiresReinspection": false,
+        "Value": "UGK"
+      },
+      {
+        "member": "DrivingBan",
+        "Code": "KBES",
+        "EnglishName": "Driving ban",
+        "LocalizedName": "Körförbud",
+        "IsApproved": false,
+        "IsDrivingBan": true,
+        "RequiresReinspection": true,
+        "Value": "KBES"
+      },
+      {
+        "member": "Aborted",
+        "Code": "AVBR",
+        "EnglishName": "Inspection aborted",
+        "LocalizedName": "Avbruten besiktning",
+        "IsApproved": false,
+        "IsDrivingBan": false,
+        "RequiresReinspection": true,
+        "Value": "AVBR"
+      }
+    ],
+    "order": [
+      "Approved",
+      "ApprovedWithRemarks",
+      "Rejected",
+      "RejectedWithoutReinspection",
+      "DrivingBan",
+      "Aborted"
+    ],
+    "lookup": [
+      ["godk", "Approved"],
+      ["approved", "Approved"],
+      ["godkand", "Approved"],
+      ["papek", "ApprovedWithRemarks"],
+      ["approvedwithremarks", "ApprovedWithRemarks"],
+      ["godkandmedanmarkning", "ApprovedWithRemarks"],
+      ["uag", "Rejected"],
+      ["rejectedreinspectionrequired", "Rejected"],
+      ["underkandmedkravpaefterkontroll", "Rejected"],
+      ["ugk", "RejectedWithoutReinspection"],
+      ["rejectednoreinspectionrequired", "RejectedWithoutReinspection"],
+      ["underkandutankravpaefterkontroll", "RejectedWithoutReinspection"],
+      ["kbes", "DrivingBan"],
+      ["drivingban", "DrivingBan"],
+      ["korforbud", "DrivingBan"],
+      ["avbr", "Aborted"],
+      ["inspectionaborted", "Aborted"],
+      ["avbrutenbesiktning", "Aborted"],
+      ["godkant", "Approved"],
+      ["passed", "Approved"],
+      ["godkandmedbrister", "ApprovedWithRemarks"],
+      ["godkandmedpapekande", "ApprovedWithRemarks"],
+      ["papekande", "ApprovedWithRemarks"],
+      ["underkand", "Rejected"],
+      ["underkant", "Rejected"],
+      ["underkandmedefterkontroll", "Rejected"],
+      ["failed", "Rejected"],
+      ["rejected", "Rejected"],
+      ["underkandutanefterkontroll", "RejectedWithoutReinspection"],
+      ["korforbudvidbesiktning", "DrivingBan"],
+      ["avbruten", "Aborted"],
+      ["aborted", "Aborted"]
     ]
   }
 ]

@@ -8,6 +8,11 @@ import { SwedishEcoVehicleClassification } from "./swedish-eco-vehicle-classific
 import { SwedishEnvironmentalClass } from "./swedish-environmental-class.js";
 import { TireType } from "./tire-type.js";
 import { TrackType } from "./track-type.js";
+import type { AxleConfiguration } from "./axle-configuration.js";
+import type { ChassisNumber } from "./chassis-number.js";
+import type { FuelCombination } from "./fuel-combination.js";
+import type { SwedishInspectionOutcome } from "./swedish-inspection-outcome.js";
+import type { VehicleMake } from "./vehicle-make.js";
 
 const MASK_CHAR = "*";
 
@@ -81,4 +86,32 @@ function maskExcept(value: string, keep: string): string {
   let out = "";
   for (const char of value) out += keep.includes(char) ? char : MASK_CHAR;
   return out;
+}
+
+/**
+ * Mask a fuel combination by fuel code, one star per character with the slashes kept, so
+ * `B/EL` becomes one star, a slash and two stars.
+ */
+export function maskFuelCombination(fuels: FuelCombination): string {
+  return fuels.fuels.map((f) => MASK_CHAR.repeat(f.code.length)).join("/");
+}
+
+/** Mask an axle configuration keeping the separators, e.g. `6x2*4` becomes `*x***`. */
+export function maskAxleConfiguration(axles: AxleConfiguration): string {
+  return axles.value.replace(/[0-9]/g, MASK_CHAR);
+}
+
+/** Mask a chassis number showing only the first two characters, e.g. `AB12345` becomes `AB*****`. */
+export function maskChassisNumber(chassis: ChassisNumber): string {
+  return chassis.value.slice(0, 2) + MASK_CHAR.repeat(chassis.value.length - 2);
+}
+
+/** Mask an inspection outcome by its register code, e.g. `GODK` becomes `****`. */
+export function maskSwedishInspectionOutcome(outcome: SwedishInspectionOutcome): string {
+  return MASK_CHAR.repeat(outcome.code.length);
+}
+
+/** Mask a vehicle make keeping spaces and hyphens, e.g. `Mercedes-Benz` becomes `********-****`. */
+export function maskVehicleMake(make: VehicleMake): string {
+  return make.value.replace(/[^ -]/g, MASK_CHAR);
 }

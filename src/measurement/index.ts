@@ -59,3 +59,4 @@ export { Weight, maskWeight, type WeightFormatOptions } from "./weight.js";
 export { WeightUnit } from "./weight-unit.js";
 export { Year, maskYear, type YearFormatOptions } from "./year.js";
 export { YearMonth, maskYearMonth, type YearMonthFormatOptions } from "./year-month.js";
+export { CalendarDate, maskCalendarDate, type CalendarDateFormatOptions } from "./calendar-date.js";

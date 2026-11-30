@@ -102,7 +102,7 @@ afterEach(() => {
 const typeNames = Object.keys(allVectors);
 
 it("covers every enum-like Vehicle type", () => {
-  expect(typeNames.length).toBe(16);
+  expect(typeNames.length).toBe(17);
 });
 
 describe.each(typeNames)("%s against .NET vectors", (typeName) => {

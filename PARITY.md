@@ -7,10 +7,10 @@ exactly how much of that surface is implemented here.
 
 |                   |                            |
 | ----------------- | -------------------------- |
-| .NET baseline     | `Buildi.Primitives` 0.25.0 |
-| This package      | `0.6.0`                    |
+| .NET baseline     | `Buildi.Primitives` 0.26.0 |
+| This package      | `0.7.0`                    |
 | Namespaces ported | 13 of 13                   |
-| Types ported      | 202 of 202                 |
+| Types ported      | 209 of 209                 |
 
 Type counts follow the catalog in the .NET README — the value-object types a
 consumer works with directly, excluding extension-method containers and internal
@@ -42,9 +42,9 @@ together.
 | `Property`     | Complete    | 2 types                                                               |
 | `Validation`   | Complete    | Shared `ValidationResult` infrastructure                              |
 | `TextScanning` | Complete    | Scanner, candidates, overlap resolution, typed accessors              |
-| `Measurement`  | Full parity | 19 dimensions, 133 units, 5 standalone types, plus `TemperatureDelta` |
-| `Vehicle`      | Full parity | 30 types, plus the `SwedishDrivingLicenseVehicleGroup` enum           |
-| `Product`      | Full parity | 36 types, plus 6 nested enums                                         |
+| `Measurement`  | Full parity | 19 dimensions, 133 units, 6 standalone types, plus `TemperatureDelta` |
+| `Vehicle`      | Full parity | 35 types, plus the `SwedishDrivingLicenseVehicleGroup` enum           |
+| `Product`      | Full parity | 37 types, plus 7 nested enums                                         |
 
 ## Cross-cutting features
 
@@ -52,7 +52,7 @@ together.
 | -------------------------------------------------------------------------- | --------------------------------------------------- |
 | `tryParse` / `parse` / `isValid` / `format` / `normalize` / `isNormalized` | Complete for every value-object type                |
 | `typeInfo` metadata (English + Swedish name, emoji, sources)               | Complete                                            |
-| `validate()` structured validation                                         | Complete — all 15 types that have it in .NET        |
+| `validate()` structured validation                                         | Complete — all 17 types that have it in .NET        |
 | `findCandidatesInText()` text scanning                                     | Complete — all 71 types that have it in .NET        |
 | `TextScanResult` typed accessors                                           | Complete — all 68 .NET accessors, plus `luminances` |
 | Masking (`toMaskedString` → `mask*` functions)                             | Complete                                            |
@@ -90,12 +90,13 @@ so this is transparent to consumers; see
 ## Porting `Measurement`
 
 The namespace divides into 19 quantity types, each paired with a unit class,
-five standalone types (`Count`, `Percentage`, `SoundLevel`, `Year`,
-`YearMonth`), and `TemperatureDelta`. There are 133 units in total.
+six standalone types (`CalendarDate`, `Count`, `Percentage`, `SoundLevel`,
+`Year`, `YearMonth`), and `TemperatureDelta`. There are 133 units in total.
 
-The namespace is fully ported: 19 dimensions, 133 units, five standalone types,
-plus `TemperatureDelta`. The standalone types `Count`, `Percentage`,
-`SoundLevel`, `Year` and `YearMonth` have no unit table and no conversion.
+The namespace is fully ported: 19 dimensions, 133 units, six standalone types,
+plus `TemperatureDelta`. The standalone types `CalendarDate`, `Count`,
+`Percentage`, `SoundLevel`, `Year` and `YearMonth` have no unit table and no
+conversion.
 
 Four things do not follow the common pattern:
 

@@ -20,9 +20,23 @@ export const TireSizeNotation = {
   Inch: 3,
   /** Overall diameter by width in inches, e.g. `25x8-12` or `31x10.50R15`. */
   Flotation: 4,
+  /** Small-wheel size with two alternative widths in inches, e.g. `4.80/4.00-8` for trailers and garden machines. */
+  SmallWheel: 5,
 } as const;
 
 export type TireSizeNotation = (typeof TireSizeNotation)[keyof typeof TireSizeNotation];
+
+/** US service-type prefix of a {@link TireDimension}. */
+export const TireServiceType = {
+  /** No prefix, as on European ISO metric sizes. */
+  Unknown: 0,
+  /** `P`, P-metric passenger car tire, e.g. `P215/65R15`. */
+  Passenger: 1,
+  /** `LT`, light truck tire, e.g. `LT265/70R17`. */
+  LightTruck: 2,
+} as const;
+
+export type TireServiceType = (typeof TireServiceType)[keyof typeof TireServiceType];
 
 const MIN_WIDTH_MM = 100;
 const MAX_WIDTH_MM = 400;
@@ -41,14 +55,23 @@ const MIN_WIDTH_INCHES = 3;
 const MAX_WIDTH_INCHES = 30;
 const MIN_OVERALL_DIAMETER_INCHES = 15;
 const MAX_OVERALL_DIAMETER_INCHES = 60;
+const MIN_SMALL_WHEEL_RIM_INCHES = 4;
+const MAX_SMALL_WHEEL_RIM_INCHES = 12;
 const MIN_LOAD_INDEX = 0;
 const MAX_LOAD_INDEX = 279;
 
 const RIM = String.raw`(?<rim>[0-9]{1,2}(?:[.,][0-9])?)`;
-const SUFFIX = String.raw`\s?(?<c>C)?\s?(?:[(\s]?(?<load>[0-9]{2,3})(?:\/(?<dual>[0-9]{2,3}))?\s?\)?\s?(?<speed>[A-Za-z])?\s?\)?\s?)?`;
+const SERVICE_PREFIX = String.raw`(?<svc>[Pp]|[Ll][Tt])?`;
+const FLAGS = String.raw`(?<flags>(?:\s*(?:[Xx][Ll]|[Rr][Ff]|[Rr][Ee][Ii][Nn][Ff][Oo][Rr][Cc][Ee][Dd]|[Mm]\+[Ss]|[Mm]&[Ss]|[Mm]\/[Ss]|3[Pp][Mm][Ss][Ff]))*)`;
+const SUFFIX =
+  String.raw`\s?(?<c>C)?\s?(?:[(\s]?(?<load>[0-9]{2,3})(?:\/(?<dual>[0-9]{2,3}))?\s?\)?\s?(?<speed>[A-Za-z])?\s?\)?\s?)?` +
+  FLAGS +
+  String.raw`\s*`;
 
 const METRIC_PATTERN = new RegExp(
-  String.raw`^\s*(?<width>[0-9]{3})\/(?<aspect>[0-9]{2})\s*(?<cons>[RDBrdb])\s*[xX]?\s*` +
+  String.raw`^\s*` +
+    SERVICE_PREFIX +
+    String.raw`(?<width>[0-9]{3})\/(?<aspect>[0-9]{2})\s*(?<z>[Zz](?=[Rr]))?(?<cons>[RDBrdb])\s*[xX]?\s*` +
     RIM +
     SUFFIX +
     "$",
@@ -61,7 +84,12 @@ const METRIC_HYPHEN_PATTERN = new RegExp(
 );
 
 const METRIC_WITHOUT_ASPECT_PATTERN = new RegExp(
-  String.raw`^\s*(?<width>[0-9]{3})\s*(?<cons>[RDBrdb])\s*[xX]?\s*` + RIM + SUFFIX + "$",
+  String.raw`^\s*` +
+    SERVICE_PREFIX +
+    String.raw`(?<width>[0-9]{3})\s*(?<cons>[RDBrdb])\s*[xX]?\s*` +
+    RIM +
+    SUFFIX +
+    "$",
   "u",
 );
 
@@ -74,7 +102,17 @@ const INCH_PATTERN = new RegExp(
 );
 
 const FLOTATION_PATTERN = new RegExp(
-  String.raw`^\s*(?<diameter>[0-9]{2}(?:[.,][0-9]{1,2})?)\s*[xX×]\s*(?<width>[0-9]{1,2}(?:[.,][0-9]{1,2})?)\s*(?:(?<cons>[RDBrdb])|(?<hyphen>-))\s*` +
+  String.raw`^\s*` +
+    SERVICE_PREFIX +
+    String.raw`(?<diameter>[0-9]{2}(?:[.,][0-9]{1,2})?)\s*[xX×]\s*(?<width>[0-9]{1,2}(?:[.,][0-9]{1,2})?)\s*(?:(?<cons>[RDBrdb])|(?<hyphen>-))\s*` +
+    RIM +
+    SUFFIX +
+    "$",
+  "u",
+);
+
+const SMALL_WHEEL_PATTERN = new RegExp(
+  String.raw`^\s*(?<width>[0-9][.,][0-9]{2})\/(?<alt>[0-9][.,][0-9]{2})\s*-\s*` +
     RIM +
     SUFFIX +
     "$",
@@ -82,7 +120,7 @@ const FLOTATION_PATTERN = new RegExp(
 );
 
 const SCAN_PATTERN =
-  /(?<![0-9.,:/])(?:[0-9]{3}\/[0-9]{2}\s*[RDBrdb]\s*[0-9]{2}(?:[.,][0-9])?|[0-9]{3}[Rr][0-9]{2}|[0-9]{2}[xX][0-9]{1,2}(?:[.,][0-9]{1,2})?[Rr][0-9]{2})C?(?:\s+([0-9]{2,3})(?:\/([0-9]{2,3}))?\s*([A-Za-z])?)?(?![0-9])(?![.,:][0-9])/gu;
+  /(?<![0-9.,:/])(?:(?<![A-Za-z])(?:P|LT))?(?:[0-9]{3}\/[0-9]{2}\s*Z?[RDBrdb]\s*[0-9]{2}(?:[.,][0-9])?|[0-9]{3}[Rr][0-9]{2}|[0-9]{2}[xX][0-9]{1,2}(?:[.,][0-9]{1,2})?[Rr][0-9]{2})C?(?:\s+([0-9]{2,3})(?:\/([0-9]{2,3}))?\s*([A-Za-z])?(?![A-Za-z]))?(?:\s+(?:XL|RF|M\+S|M&S|3PMSF)(?![A-Za-z0-9]))*(?![0-9])(?![.,:][0-9])/gu;
 
 /**
  * Tire size notation (`däckdimension`), e.g. `205/55R16` or `315/70R22.5 154/150L` for
@@ -95,6 +133,13 @@ const SCAN_PATTERN =
  * - `12R22.5`, `11.00-28`, `8.5-14` — width in inches.
  * - `25x8-12`, `31x10.50R15` — overall diameter × width in inches (flotation).
  * - `130/60-13` — metric bias-ply size with a hyphen instead of a construction letter.
+ * - `4.80/4.00-8` — small-wheel size with two alternative widths in inches.
+ *
+ * Markings are also read: `ZR` inside the size (`205/55ZR16`, {@link TireDimension.hasZSpeedRating}),
+ * the US service prefixes `P` and `LT` (`LT265/70R17`, {@link TireDimension.serviceType}), and
+ * trailing `XL`/`RF`/`Reinforced`, `M+S`/`M&S`/`M/S` and `3PMSF` flags
+ * ({@link TireDimension.isReinforced}, {@link TireDimension.isMudAndSnow},
+ * {@link TireDimension.isSevereSnowRated}).
  *
  * A hyphen between width and rim means bias-ply construction, so `construction` is `D`,
  * while the normalized form keeps the hyphen. `Rx` (`155/80Rx13`) and a load index in
@@ -120,6 +165,9 @@ export class TireDimension {
 
   /** Section width in inches, e.g. `11` in `11.00-28` or `8` in `25x8-12`; `null` for metric sizes. */
   readonly widthInches: number | null;
+
+  /** Second, alternative section width in inches for small-wheel sizes, e.g. `4` in `4.80/4.00-8`; otherwise `null`. */
+  readonly alternateWidthInches: number | null;
 
   /** Aspect ratio, e.g. `55`, or `null` when the notation has none, e.g. `155R13`. */
   readonly aspectRatio: number | null;
@@ -148,20 +196,37 @@ export class TireDimension {
   /** Optional speed rating letter, e.g. `H` in `205/55R16 91H`. */
   readonly speedRating: string | null;
 
+  /** Whether the size carries the `ZR` marking for tires rated above 240 km/h, e.g. `205/55ZR16`. */
+  readonly hasZSpeedRating: boolean;
+
+  /** US service-type prefix, e.g. `TireServiceType.LightTruck` for `LT265/70R17`. */
+  readonly serviceType: TireServiceType;
+
+  /** Whether the tire is marked reinforced (`XL`, `RF` or `Reinforced`). */
+  readonly isReinforced: boolean;
+
+  /** Whether the tire is marked mud and snow (`M+S`, `M&S` or `M/S`). */
+  readonly isMudAndSnow: boolean;
+
+  /** Whether the tire carries the three-peak mountain snowflake marking (`3PMSF`). */
+  readonly isSevereSnowRated: boolean;
+
   /**
    * Normalized compact form, e.g. `205/55R16`, `205/55R16 91H`, `315/70R22.5 154/150L`,
-   * `155R13`, `11.00-28` or `25x8-12`.
+   * `155R13`, `11.00-28`, `25x8-12`, `205/55ZR16`, `LT265/70R17` or `205/55R16 91V XL`.
    */
   readonly value: string;
 
   private readonly hyphen: boolean;
   private readonly widthText: string | null;
   private readonly diameterText: string | null;
+  private readonly alternateText: string | null;
 
   private constructor(parts: TireParts) {
     this.notation = parts.notation;
     this.widthMm = parts.widthMm;
     this.widthInches = parts.widthText === null ? null : Number(parts.widthText);
+    this.alternateWidthInches = parts.alternateText === null ? null : Number(parts.alternateText);
     this.aspectRatio = parts.aspectRatio;
     this.overallDiameterInches = parts.diameterText === null ? null : Number(parts.diameterText);
     this.construction = parts.construction;
@@ -173,7 +238,13 @@ export class TireDimension {
     this.hyphen = parts.hyphen;
     this.widthText = parts.widthText;
     this.diameterText = parts.diameterText;
-    this.value = this.buildCore(true) + this.buildLoadSuffix();
+    this.alternateText = parts.alternateText;
+    this.hasZSpeedRating = parts.hasZSpeedRating;
+    this.serviceType = parts.serviceType;
+    this.isReinforced = parts.isReinforced;
+    this.isMudAndSnow = parts.isMudAndSnow;
+    this.isSevereSnowRated = parts.isSevereSnowRated;
+    this.value = this.buildCore(true) + this.buildLoadSuffix() + this.buildFlagSuffix();
   }
 
   static tryParse(input: string | null | undefined): TireDimension | null {
@@ -192,6 +263,7 @@ export class TireDimension {
           TireSizeNotation.Metric,
           width,
           null,
+          null,
           aspect,
           null,
           MIN_RIM_INCHES,
@@ -206,6 +278,7 @@ export class TireDimension {
         match,
         TireSizeNotation.Metric,
         width,
+        null,
         null,
         aspect,
         null,
@@ -224,6 +297,7 @@ export class TireDimension {
         TireSizeNotation.Metric,
         width,
         null,
+        null,
         aspect,
         null,
         MIN_RIM_INCHES,
@@ -238,6 +312,7 @@ export class TireDimension {
         match,
         TireSizeNotation.MetricWithoutAspectRatio,
         width,
+        null,
         null,
         null,
         null,
@@ -260,6 +335,7 @@ export class TireDimension {
         null,
         widthText,
         null,
+        null,
         diameterText,
         MIN_INCH_RIM_INCHES,
         MAX_INCH_RIM_INCHES,
@@ -280,8 +356,29 @@ export class TireDimension {
         widthText,
         null,
         null,
+        null,
         wholeInches ? MIN_WHOLE_INCH_WIDTH_RIM_INCHES : MIN_INCH_RIM_INCHES,
         MAX_INCH_RIM_INCHES,
+      );
+    }
+
+    if ((match = SMALL_WHEEL_PATTERN.exec(trimmed)) !== null) {
+      const widthText = decimalText(group(match, "width")!);
+      const alternateText = decimalText(group(match, "alt")!);
+      const width = Number(widthText);
+      const alternate = Number(alternateText);
+      if (width < MIN_WIDTH_INCHES || width > MAX_WIDTH_INCHES) return null;
+      if (alternate < MIN_WIDTH_INCHES || alternate > width) return null;
+      return TireDimension.create(
+        match,
+        TireSizeNotation.SmallWheel,
+        null,
+        widthText,
+        alternateText,
+        null,
+        null,
+        MIN_SMALL_WHEEL_RIM_INCHES,
+        MAX_SMALL_WHEEL_RIM_INCHES,
       );
     }
 
@@ -293,6 +390,7 @@ export class TireDimension {
     notation: TireSizeNotation,
     widthMm: number | null,
     widthText: string | null,
+    alternateText: string | null,
     aspectRatio: number | null,
     diameterText: string | null,
     minRim: number,
@@ -324,10 +422,23 @@ export class TireDimension {
       return null;
     }
 
+    const prefix = group(match, "svc")?.toUpperCase();
+    const serviceType =
+      prefix === "P"
+        ? TireServiceType.Passenger
+        : prefix === "LT"
+          ? TireServiceType.LightTruck
+          : TireServiceType.Unknown;
+    if (serviceType === TireServiceType.Passenger && notation !== TireSizeNotation.Metric) {
+      return null;
+    }
+    const flags = (group(match, "flags") ?? "").toUpperCase();
+
     return new TireDimension({
       notation,
       widthMm,
       widthText,
+      alternateText,
       aspectRatio,
       diameterText,
       construction: hyphen ? "D" : cons.toUpperCase(),
@@ -337,6 +448,11 @@ export class TireDimension {
       loadIndex,
       dualLoadIndex,
       speedRating,
+      hasZSpeedRating: group(match, "z") !== undefined,
+      serviceType,
+      isReinforced: flags.includes("XL") || flags.includes("RF") || flags.includes("REINFORCED"),
+      isMudAndSnow: flags.includes("M+S") || flags.includes("M&S") || flags.includes("M/S"),
+      isSevereSnowRated: flags.includes("3PMSF"),
     });
   }
 
@@ -426,14 +542,14 @@ export class TireDimension {
     return this.value;
   }
 
-  /** Returns the display form with spaces, e.g. `205/55 R 16 91H` or `11.00-28`. */
+  /** Returns the display form with spaces, e.g. `205/55 R 16 91H`, `205/55 ZR 16 91W XL` or `11.00-28`. */
   toString(): string {
-    return this.buildCore(false) + this.buildLoadSuffix();
+    return this.buildCore(false) + this.buildLoadSuffix() + this.buildFlagSuffix();
   }
 
   /**
-   * Two tires are equal when their normalized size matches, ignoring the load suffix and the
-   * commercial `C`, e.g. `205/55R16` equals `205/55 R 16 91H` but `11.0-28` differs from `11.00-28`.
+   * Two tires are equal when their normalized size matches, ignoring the load suffix, the
+   * commercial `C`, the markings, the `Z` in `ZR` and the `P`/`LT` prefixes, e.g. `205/55R16` equals `205/55 R 16 91H` but `11.0-28` differs from `11.00-28`.
    */
   equals(other: TireDimension | null | undefined): boolean {
     return other != null && this.buildCore(true, false) === other.buildCore(true, false);
@@ -445,6 +561,7 @@ export class TireDimension {
       compare(this.notation, other.notation) ||
       compareNullable(this.widthMm, other.widthMm) ||
       compareNullable(this.widthInches, other.widthInches) ||
+      compareNullable(this.alternateWidthInches, other.alternateWidthInches) ||
       compareNullable(this.overallDiameterInches, other.overallDiameterInches) ||
       compareNullable(this.aspectRatio, other.aspectRatio) ||
       compare(this.rimDiameterInches, other.rimDiameterInches) ||
@@ -460,7 +577,16 @@ export class TireDimension {
     const rim = Number.isInteger(this.rimDiameterInches)
       ? String(this.rimDiameterInches)
       : this.rimDiameterInches.toFixed(1);
-    const separator = this.hyphen ? "-" : compact ? this.construction : ` ${this.construction} `;
+    const construction =
+      this.hasZSpeedRating && includeCommercial ? `Z${this.construction}` : this.construction;
+    const separator = this.hyphen ? "-" : compact ? construction : ` ${construction} `;
+    const prefix = !includeCommercial
+      ? ""
+      : this.serviceType === TireServiceType.Passenger
+        ? "P"
+        : this.serviceType === TireServiceType.LightTruck
+          ? "LT"
+          : "";
     const commercial = this.isCommercial && includeCommercial ? (compact ? "C" : " C") : "";
     let width: string;
     switch (this.notation) {
@@ -473,10 +599,21 @@ export class TireDimension {
       case TireSizeNotation.Flotation:
         width = `${this.diameterText}x${this.widthText}`;
         break;
+      case TireSizeNotation.SmallWheel:
+        width = `${this.widthText}/${this.alternateText}`;
+        break;
       default:
         width = this.widthText!;
     }
-    return `${width}${separator}${rim}${commercial}`;
+    return `${prefix}${width}${separator}${rim}${commercial}`;
+  }
+
+  private buildFlagSuffix(): string {
+    return (
+      (this.isReinforced ? " XL" : "") +
+      (this.isMudAndSnow ? " M+S" : "") +
+      (this.isSevereSnowRated ? " 3PMSF" : "")
+    );
   }
 
   private buildLoadSuffix(): string {
@@ -491,6 +628,7 @@ interface TireParts {
   notation: TireSizeNotation;
   widthMm: number | null;
   widthText: string | null;
+  alternateText: string | null;
   aspectRatio: number | null;
   diameterText: string | null;
   construction: string;
@@ -500,6 +638,11 @@ interface TireParts {
   loadIndex: number | null;
   dualLoadIndex: number | null;
   speedRating: string | null;
+  hasZSpeedRating: boolean;
+  serviceType: TireServiceType;
+  isReinforced: boolean;
+  isMudAndSnow: boolean;
+  isSevereSnowRated: boolean;
 }
 
 /**
