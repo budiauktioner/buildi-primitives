@@ -26,6 +26,22 @@ describe("PersonFullName", () => {
     expect(fn.value).toBe("Anna Andersson");
   });
 
+  it("splits free text at the last space, even for a multi-word family name", () => {
+    const r = PersonFullName.tryParse("Anna S:t Exempel");
+    expect(r!.givenName.value).toBe("Anna S:t");
+    expect(r!.familyName.value).toBe("Exempel");
+  });
+
+  it("create keeps a multi-word family name", () => {
+    const fn = PersonFullName.create(
+      PersonGivenName.parse("Anna"),
+      PersonFamilyName.parse("S:t Exempel"),
+    );
+    expect(fn.givenName.value).toBe("Anna");
+    expect(fn.familyName.value).toBe("S:t Exempel");
+    expect(fn.value).toBe("Anna S:t Exempel");
+  });
+
   it("supports preferredName", () => {
     const r = PersonFullName.tryParse("Anna Maria Andersson", { preferredName: "Maria" });
     expect(r!.preferredName).toBe("Maria");

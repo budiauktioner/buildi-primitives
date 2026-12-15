@@ -69,4 +69,19 @@ describe("PersonGivenName", () => {
     expect(PersonGivenName.isValid(input)).toBe(true);
     expect(PersonGivenName.normalize(input)).toBe(expected);
   });
+
+  it.each([
+    ["Anna S:t Maria", "Anna S:t Maria"],
+    ["ANNA S:T MARIA", "Anna S:t Maria"],
+  ])("accepts colon abbreviation in %s", (input, expected) => {
+    expect(PersonGivenName.isValid(input)).toBe(true);
+    expect(PersonGivenName.normalize(input)).toBe(expected);
+  });
+
+  it.each(["Anna S: Maria", "Anna :t Maria", "Anna S':t Maria"])(
+    "rejects misplaced colon in %s",
+    (input) => {
+      expect(PersonGivenName.tryParse(input)).toBeNull();
+    },
+  );
 });
