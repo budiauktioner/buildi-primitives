@@ -5,8 +5,11 @@ import { collapseWhitespace as baseCollapse } from "../internal/input-sanitizati
 // not officially valid full names in most jurisdictions, but they appear in
 // real-world data from Skatteverket, BankID and other identity providers.
 // Normalization must preserve them rather than discard the name.
+// A colon is only allowed directly between two letters, as in the Swedish
+// abbreviations "S:t" (Sankt) and "S:a" (Sankta). The lookbehind is needed
+// because the leading run may end with an apostrophe.
 export const SINGLE_PART_PATTERN =
-  /^(?:[\p{L}\p{M}]+|['\p{L}\p{M}]{2,}|[\p{Lo}])(?:['\p{Zs}-][\p{L}\p{M}]+)*$/u;
+  /^(?:[\p{L}\p{M}]+|['\p{L}\p{M}]{2,}|[\p{Lo}])(?:(?:['\p{Zs}-]|(?<=[\p{L}\p{M}]):)[\p{L}\p{M}]+)*$/u;
 
 export const FULL_NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M}']*(?:\s+[\p{L}\p{M}][\p{L}\p{M}']*)+$/u;
 

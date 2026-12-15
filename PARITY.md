@@ -7,8 +7,8 @@ exactly how much of that surface is implemented here.
 
 |                   |                            |
 | ----------------- | -------------------------- |
-| .NET baseline     | `Buildi.Primitives` 0.26.0 |
-| This package      | `0.7.0`                    |
+| .NET baseline     | `Buildi.Primitives` 0.27.0 |
+| This package      | `0.8.0`                    |
 | Namespaces ported | 13 of 13                   |
 | Types ported      | 209 of 209                 |
 
